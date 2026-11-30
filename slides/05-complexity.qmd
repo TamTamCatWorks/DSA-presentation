@@ -1,3 +1,137 @@
-## Test 5
+## Độ phức tạp: đếm số lần tính overlap {.smaller}
 
-- Test Slide 5
+<span class="ht-step">Phần 5 · Complexity Analysis</span>
+
+Gọi **n** là số chuỗi đầu vào, **k** là số chuỗi còn lại ở một vòng Greedy.
+
+:::: {.columns}
+::: {.column width="50%"}
+**A. Brute-force (`scs`)**
+
+- Thử mọi thứ tự: **n!** hoán vị.
+- Mỗi thứ tự có **n − 1** cặp liền kề cần ghép.
+
+$$
+N_B=n!\,(n-1)
+$$
+
+<div class="ht-box warn">
+  <b>Time Complexity</b>
+  $$O(n!\cdot n)$$
+  <span class="hl">Tăng theo giai thừa.</span>
+</div>
+:::
+::: {.column width="50%"}
+**B. Greedy (`greedy_scs`)**
+
+- Khi còn **k** chuỗi, xét mọi cặp có hướng: **k(k − 1)**.
+- Mỗi lần ghép, số chuỗi giảm đi 1.
+
+$$
+N_G=\sum_{k=2}^{n}k(k-1)
+$$
+
+$$
+=\frac{n^3-n}{3}
+$$
+
+<div class="ht-box">
+  <b>Time Complexity</b>
+  $$O(n^3)$$
+  <span class="good">Tăng theo đa thức.</span>
+</div>
+:::
+::::
+
+<div class="ht-box warn">Các công thức trên đếm số lần gọi <code>overlap()</code>. Nếu tính chi phí bên trong mỗi lần gọi, cần nhân thêm <code>C<sub>ov</sub></code> — chi phí tính một overlap, phụ thuộc độ dài chuỗi.</div>
+
+::: {.notes}
+Ở phần này, em phân tích hai thuật toán theo cùng một đơn vị là số lần gọi hàm overlap. Với Brute-force, có n giai thừa thứ tự. Trong mỗi thứ tự gồm n chuỗi, ta ghép từng cặp liền kề nên cần n trừ 1 lần tính overlap. Vì vậy tổng số lần gọi overlap là n giai thừa nhân n trừ 1, và theo mô hình đếm này có bậc O(n giai thừa nhân n).
+
+Với Greedy, khi còn k chuỗi, hàm pick_maximal_overlap duyệt mọi cặp có thứ tự, nên có k nhân k trừ 1 lần gọi overlap. Sau khi ghép hai chuỗi, danh sách giảm một phần tử. Cộng số lần gọi qua các vòng, ta được tổng từ k bằng n xuống 2 của k nhân k trừ 1. Rút gọn tổng này thành (n mũ 3 trừ n) chia 3, nên có bậc O(n mũ 3).
+
+Đây là số lần đánh giá overlap, không phải thời gian chạy theo giây. Một lần gọi overlap vẫn phải xử lý ký tự; chi phí đó phụ thuộc độ dài chuỗi. Vì vậy, nếu phân tích chi tiết hơn, ta ký hiệu chi phí của một lần overlap là C_ov và nhân nó vào số lần gọi.
+:::
+
+## Ví dụ trực quan: n = 5 {.smaller}
+
+<span class="ht-step">Phần 5 · Cùng một đầu vào, hai lượng công việc</span>
+
+:::: {.columns}
+::: {.column width="50%"}
+<div style="text-align:center; border:2px solid #B8460F; border-radius:12px; padding:14px 8px;">
+  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#B8460F; font-weight:700;">Brute-force</div>
+  <div style="font-size:2.5em; line-height:1.15; color:#B8460F; font-weight:800;">480</div>
+  <div style="font-size:0.72em; color:#6B7280;">overlap evaluations</div>
+  <div style="font-size:0.9em; margin-top:8px;">5! × 4 = 120 × 4</div>
+</div>
+:::
+::: {.column width="50%"}
+<div style="text-align:center; border:2px solid #1F5FBF; border-radius:12px; padding:14px 8px;">
+  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#1F5FBF; font-weight:700;">Greedy</div>
+  <div style="font-size:2.5em; line-height:1.15; color:#1F5FBF; font-weight:800;">40</div>
+  <div style="font-size:0.72em; color:#6B7280;">overlap evaluations</div>
+  <div style="font-size:0.9em; margin-top:8px;">20 + 12 + 6 + 2</div>
+</div>
+:::
+::::
+
+**Greedy qua 4 vòng ghép:**
+
+| Vòng | Số chuỗi còn lại | Số cặp có hướng |
+|:--:|--:|--:|
+| 1 | 5 | 5 × 4 = 20 |
+| 2 | 4 | 4 × 3 = 12 |
+| 3 | 3 | 3 × 2 = 6 |
+| 4 | 2 | 2 × 1 = 2 |
+
+<div class="ht-box"><b>Trong ví dụ này:</b> Greedy thực hiện <span class="good">ít hơn 12 lần đánh giá overlap</span> so với Brute-force (480 / 40 = 12).</div>
+
+::: {.notes}
+Với đúng năm chuỗi ở phần trace, Brute-force có 5 giai thừa, tức 120 hoán vị. Mỗi hoán vị cần 4 lần tính overlap, nên tổng cộng là 480.
+
+Greedy không thử các hoán vị. Ở vòng đầu có 5 chuỗi nên xét 5 nhân 4 bằng 20 cặp có hướng. Sau khi ghép, còn 4 chuỗi nên xét 12 cặp; tiếp theo còn 3 chuỗi thì xét 6 cặp; cuối cùng còn 2 chuỗi thì xét 2 cặp. Tổng là 20 cộng 12 cộng 6 cộng 2, bằng 40.
+
+Vì vậy trong ví dụ này Greedy thực hiện ít hơn 12 lần đánh giá overlap. Cần diễn đạt chính xác là ít hơn 12 lần đánh giá overlap, không phải chắc chắn chạy nhanh hơn đúng 12 lần. Thời gian thực tế còn phụ thuộc chi phí của hàm overlap, thao tác tạo chuỗi và các thao tác quản lý danh sách. Nếu thuật toán dừng sớm vì không còn overlap dương, số lần gọi thực tế cũng có thể thấp hơn tổng tối đa này.
+:::
+
+## Khả năng mở rộng: Scalability {.smaller}
+
+<span class="ht-step">Phần 5 · Khi số chuỗi tăng</span>
+
+| Số chuỗi (n) | Brute-force<br>n! × (n − 1) | Greedy<br>(n³ − n) / 3 |
+|--:|--:|--:|
+| **5** | 480 | 40 |
+| **8** | 282.240 | 168 |
+| **10** | 32.659.200 | 330 |
+
+:::: {.columns}
+::: {.column width="50%"}
+**Time Complexity**
+
+- Brute-force: <span class="hl">O(n! · n)</span>
+- Greedy: <span class="good">O(n³)</span>
+
+<small>Theo mô hình đếm overlap evaluations; chi phí xử lý ký tự nằm trong mỗi lần overlap.</small>
+:::
+::: {.column width="50%"}
+**Auxiliary Space Complexity**
+
+- Brute-force: **O(n + S)**
+- Greedy: **O(n + S)**
+
+<small>S là tổng độ dài các chuỗi; Brute-force xử lý từng hoán vị một, không lưu toàn bộ n! hoán vị.</small>
+:::
+::::
+
+<div class="ht-box warn"><b>Kết luận:</b> Brute-force đảm bảo tìm lời giải tối ưu nhưng khó mở rộng; Greedy mở rộng tốt hơn nhưng không đảm bảo tối ưu toàn cục.</div>
+
+::: {.notes}
+Bảng cho thấy khi n tăng từ 5 lên 8 rồi 10, số lần đánh giá overlap của Brute-force tăng từ 480 lên 282.240 rồi hơn 32 triệu. Trong khi đó, Greedy tăng từ 40 lên 168 rồi 330. Nguyên nhân là Brute-force tăng theo giai thừa, còn Greedy tăng theo đa thức bậc ba trong mô hình đếm overlap.
+
+Về bộ nhớ phụ trợ, hai phiên bản cơ bản có thể biểu diễn ở mức O(n cộng S), với S là tổng độ dài các chuỗi. Brute-force dùng itertools.permutations để tạo và xử lý từng hoán vị, không lưu danh sách toàn bộ n giai thừa hoán vị. Nó chỉ cần giữ hoán vị hiện tại, chuỗi đang ghép và kết quả tốt nhất. Greedy giữ danh sách chuỗi đang hoạt động cùng chuỗi ghép và kết quả trả về.
+
+Cần nhớ đây là phân tích bộ nhớ phụ trợ, không tính dữ liệu đầu vào đã có sẵn. Cũng cần phân biệt phần slide này đang so sánh hai thuật toán cơ bản trong greedySCS.py, không phải phiên bản Rolling Hash cộng Heap trong SCS.py hay Fast Greedy dùng cho DNA.
+
+Kết luận: Brute-force phù hợp với dữ liệu nhỏ khi cần đảm bảo tối ưu. Greedy phù hợp hơn khi số chuỗi tăng vì ít phép tính hơn, nhưng phải đánh đổi khả năng bảo đảm lời giải tối ưu toàn cục.
+:::
