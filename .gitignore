@@ -24,3 +24,5 @@ Thumbs.db
 **/*.quarto_ipynb
 .Rproj.user
 .positai
+
+.cph/.cph/
