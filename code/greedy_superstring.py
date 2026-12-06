@@ -1,78 +1,66 @@
+from itertools import permutations
+
+
 def remove_substrings(strings):
-    """Loại bỏ các chuỗi là chuỗi con của chuỗi khác"""
+    """Loại trùng, rồi loại các chuỗi là chuỗi con của chuỗi khác"""
+    strings = list(dict.fromkeys(strings))
     result = []
     for i, s1 in enumerate(strings):
         is_sub = any(i != j and s1 in s2 for j, s2 in enumerate(strings))
         if not is_sub:
             result.append(s1)
-            
+
     return result
 
 
-def find_max_overlap(s1, s2):
-    """Tìm độ chồng chéo lớn nhất và chuỗi kết quả khi gộp 2 chuỗi"""
-    n1 = len(s1)
-    n2 = len(s2)
-    max_i = 0
-    max_j = 0
+def overlap(a, b, k=1):
+    """Độ dài hậu tố dài nhất của a trùng với tiền tố của b (tối thiểu k).
+    Trả về 0 nếu không có."""
+    start = 0
+    while True:
+        start = a.find(b[:k], start)
+        if start == -1:
+            return 0
 
-    for i in range(1, min(n1, n2) + 1):
-        if s1[n1 - i:] == s2[:i]:
-            max_i = i
-        if s1[:i] == s2[n2 - i:]:
-            max_j = i
+        if b.startswith(a[start:]):
+            return len(a) - start
 
-    if max_i == 0 and max_j == 0:
-        return 0, ""
-
-    if max_i >= max_j:
-        return max_i, s1 + s2[max_i:]
-    
-    return max_j, s2 + s1[max_j:]
+        start += 1
 
 
-def greedy(strings):
+def pick_maximal_overlap(reads, k):
+    """Chọn cặp (a, b) có overlap lớn nhất, duyệt mọi cặp có hướng theo thứ tự danh sách.
+    So sánh lớn hơn hẳn nên khi bằng nhau, cặp được duyệt trước thắng"""
+    best_a, best_b, best_len = None, None, 0
+    for a, b in permutations(reads, 2):
+        o = overlap(a, b, k)
+        if o > best_len:
+            best_a, best_b, best_len = a, b, o
+
+    return best_a, best_b, best_len
+
+
+def greedy(strings, k=1):
     """Thuật toán Greedy tìm siêu chuỗi xấp xỉ"""
-    strings = remove_substrings(strings)
-    n = len(strings)
-    
-    if n == 0:
-        return ""
-    if n == 1:
-        return strings[0]
-    
-    while n > 1:
-        max_overlap = 0
-        best_i = 0
-        best_j = 0
-        best_merge = None
+    reads = remove_substrings(strings)
 
-        for i in range(n):
-            for j in range(i + 1, n):
-                overlap, merged = find_max_overlap(strings[i], strings[j])
-                
-                if overlap > max_overlap:
-                    max_overlap = overlap
-                    best_i = i
-                    best_j = j
-                    best_merge = merged
+    a, b, o = pick_maximal_overlap(reads, k)
+    while o > 0:
+        reads.remove(a)
+        reads.remove(b)
+        reads.append(a + b[o:])  # chuỗi gộp được đưa xuống cuối danh sách
+        a, b, o = pick_maximal_overlap(reads, k)
 
-        n -= 1
-
-        if best_merge:
-            strings[best_i] = best_merge
-            strings[best_j] = strings[n]
-        else:
-            strings[0] += strings[n]
-
-    return strings[0]
+    return "".join(reads)  # hết overlap: nối thẳng các chuỗi còn lại
 
 
 def main():
 
     strings = input().split()
-    print(len(greedy(strings)))
-    print(greedy(strings))
-    
+    result = greedy(strings)
+    print(len(result))
+    print(result)
+
+
 if __name__ == "__main__":
     main()

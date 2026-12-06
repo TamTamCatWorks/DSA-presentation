@@ -39,7 +39,7 @@ def brute_hamilton(strings):
         return strings[0]
     
     matrix = [
-        [calculate_overlap(strings[i], strings[j]) for j in range(n)]
+        [calculate_overlap(strings[i], strings[j]) if i != j else 0 for j in range(n)]
         for i in range(n)
     ]
 
@@ -66,8 +66,9 @@ def brute_hamilton(strings):
 def main():
 
     strings = input().split()
-    print(len(brute_hamilton(strings)))
-    print(brute_hamilton(strings))
+    result = brute_hamilton(strings)
+    print(len(result))
+    print(result)
     
 if __name__ == "__main__":
     main()
