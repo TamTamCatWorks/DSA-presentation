@@ -258,7 +258,7 @@ Hai hướng giải ở Phần 1 & 2 được hiện thực độc lập trong h
 def main():
 
     strings = input().split()
-    result = greedy(strings)  # hoặc brute_hamilton(strings)
+    result = greedy(strings)
     print(len(result))
     print(result)
 ```
@@ -609,7 +609,7 @@ Cuối cùng ở pha 3 từ dòng 56 đến 63, chương trình mới thực hi�
 | **Gọi hàm so khớp chuỗi** | Tính lại sau mỗi lần gộp ($\le \frac{n^3 - n}{3}$ lần) | Tiền tính 1 lần cho ma trận ($n(n - 1)$ lần), tra bảng $n!(n - 1)$ lần |
 | **Thao tác nối chuỗi** | Mỗi vòng gộp 1 lần ($\le n - 1$ lần) + `"".join` cuối | Chỉ nối **1 lần duy nhất** ở cuối theo `best_path` ($n - 1$ bước) |
 | **Test 1:** `AAA AAB ABB BBB BBA` | `7` · [`AAABBBA`]{.py3-good} | `7` · [`AAABBBA`]{.py3-good} |
-| **Test 2:** `AAA AAB ABB BBA BBB` | `9` · [`BBBAAABBA`]{.py3-hl} *(phụ thuộc thứ tự)* | `7` · [`AAABBBA`]{.py3-good} *(bất biến thứ tự)* |
+| **Test 2:** `AAA AAB ABB BBA BBB` | `9` · [`BBBAAABBA`]{.py3-hl} *(phụ thuộc thứ tự)* | `7` · [`AAABBBA`]{.py3-good} *(không phụ thuộc vào thứ tự)* |
 | **Test 3:** `ABCD CDBC BCDA` | `9` · [`CDBCABCDA`]{.py3-hl} *(bẫy tham lam)* | `8` · [`ABCDBCDA`]{.py3-good} *(tối ưu toàn cục)* |
 : {.py3-tbl}
 

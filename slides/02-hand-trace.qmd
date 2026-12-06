@@ -48,14 +48,14 @@ Lộ trình (mỗi cách giải xét **logic, trace, điểm mạnh, điểm y�
 4. Phần D: So sánh hai cách theo cùng tiêu chí
 
 ::: {.notes}
-Giới thiệu ví dụ: 5 chuỗi độ dài 3, lấy đúng từ bài giảng của Ben Langmead. Nối thẳng thì được 15 ký tự. Mục tiêu là chồng các chuỗi lên nhau để ngắn hơn. Phần trace chỉ dùng code của Langmead. Đầu tiên là nền tảng chung (overlap, đồ thị). Sau đó là greedy, rồi đường đi Hamilton (vét cạn). Với mỗi cách ta xét cùng bốn tiêu chí: logic, trace, điểm mạnh, điểm yếu, và cuối cùng so sánh. Giả định đi kèm: không chuỗi nào là chuỗi con của chuỗi khác, vì nếu có thì phải loại trước.
+Giới thiệu ví dụ: 5 chuỗi độ dài 3, lấy đúng từ bài giảng của Ben Langmead. Nối thẳng thì được 15 ký tự. Mục tiêu là chồng các chuỗi lên nhau để ngắn hơn. Phần trace dùng code greedy của Langmead. Đầu tiên là nền tảng chung (overlap, đồ thị). Sau đó là greedy, rồi đường đi Hamilton (vét cạn). Với mỗi cách ta xét cùng bốn tiêu chí: logic, trace, điểm mạnh, điểm yếu, và cuối cùng so sánh. Giả định đi kèm: không chuỗi nào là chuỗi con của chuỗi khác, vì nếu có thì phải loại trước.
 :::
 
 ## A · Tính overlap(a, b) {.smaller}
 
 <span class="ht-step">Phần A · Nền tảng chung: overlap và đồ thị</span>
 
-`overlap(a, b)` = độ dài **hậu tố dài nhất của a** trùng với **tiền tố của b** (tối thiểu k = 1). Thử k từ lớn xuống nhỏ, gặp khớp thì dừng.
+`overlap(a, b)` = độ dài **hậu tố dài nhất của a** trùng với **tiền tố của b** (tối thiểu l = 1). Thử l từ lớn xuống nhỏ, gặp khớp thì dừng.
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -452,7 +452,7 @@ Trọng số: 2 + 2 + 2 + 2 = 8
 <div class="ht-box"><b>Độ dài = 15 − tổng trọng số đường đi.</b> Ngắn nhất ⇔ đường đi Hamilton <b>nặng nhất</b>.</div>
 
 ::: {.notes}
-Đây là ý quan trọng nhất của phần A. Bất kỳ thứ tự ghép nào cũng tương ứng với một đường đi đi qua mọi đỉnh đúng một lần, gọi là đường đi Hamilton. Mỗi cạnh trên đường đi tiết kiệm đúng trọng số của nó. Thứ tự 1 có tổng trọng số 7 nên được 8 ký tự; thứ tự 2 có tổng 8 nên được 7 ký tự. Vậy bài toán superstring ngắn nhất trở thành: tìm đường đi Hamilton có tổng trọng số lớn nhất.
+Đây là ý quan trọng nhất của phần C. Bất kỳ thứ tự ghép nào cũng tương ứng với một đường đi đi qua mọi đỉnh đúng một lần, gọi là đường đi Hamilton. Mỗi cạnh trên đường đi tiết kiệm đúng trọng số của nó. Thứ tự 1 có tổng trọng số 7 nên được 8 ký tự; thứ tự 2 có tổng 8 nên được 7 ký tự. Vậy bài toán superstring ngắn nhất trở thành: tìm đường đi Hamilton có tổng trọng số lớn nhất.
 :::
 
 ## C · Trace: thử mọi thứ tự {.smaller}
@@ -488,7 +488,7 @@ Cách chính xác: duyệt mọi đường đi Hamilton trên đồ thị đã d
 **Điểm mạnh**
 
 - **Luôn tối ưu:** 7 (AAA/BBB), 8 (ABCD).
-- **Không phụ thuộc thứ tự đầu vào** và không cần luật phá hoà.
+- **Độ dài luôn tối ưu dù đổi thứ tự đầu vào**; luật phá hoà chỉ quyết định chọn chuỗi nào trong các nghiệm cùng độ dài.
 - **Dễ chứng minh đúng:** thử hết rồi lấy ngắn nhất.
 :::
 ::: {.column width="50%"}
@@ -503,7 +503,7 @@ Cách chính xác: duyệt mọi đường đi Hamilton trên đồ thị đã d
 <div class="ht-box"><b>Đảm bảo tối ưu</b> đổi lấy <b>thời gian bùng nổ</b>: ngược lại hoàn toàn với greedy.</div>
 
 ::: {.notes}
-Cách vét cạn ở đây làm trên đồ thị: tính overlap một lần cho mọi cặp để dựng bảng trọng số, rồi duyệt mọi đường đi Hamilton, cộng trọng số và giữ đường đi nặng nhất. Điểm mạnh: luôn tối ưu, và kết quả không đổi khi đổi thứ tự đầu vào vì mọi thứ tự đều được thử. Điểm yếu: số thứ tự là n giai thừa. Overlap chỉ tính n nhân (n trừ 1) lần, với 5 chuỗi là 20 lần; phần đắt là duyệt đường đi. Với 5 chuỗi là 120 đường đi, mỗi đường cộng 4 trọng số nên 480 phép cộng. Với 8 chuỗi là 40.320 đường đi, 282.240 phép cộng. Với 20 chuỗi là 2,4 nhân 10 mũ 18. Quy hoạch động theo tập con (kiểu Held-Karp) giảm còn cỡ 2 mũ n nhân n bình phương nhưng vẫn là hàm mũ. Bài toán NP-khó nên không có cách chính xác nhanh cho n lớn.
+Cách vét cạn ở đây làm trên đồ thị: tính overlap một lần cho mọi cặp để dựng bảng trọng số, rồi duyệt mọi đường đi Hamilton, cộng trọng số và giữ đường đi nặng nhất. Điểm mạnh: Luôn tối ưu, độ dài kết quả không đổi khi đổi thứ tự đầu vào vì mọi thứ tự đều được thử; nếu có nhiều nghiệm cùng độ dài thì chuỗi trả về có thể khác. Điểm yếu: số thứ tự là n giai thừa. Overlap chỉ tính n nhân (n trừ 1) lần, với 5 chuỗi là 20 lần; phần đắt là duyệt đường đi. Với 5 chuỗi là 120 đường đi, mỗi đường cộng 4 trọng số nên 480 phép cộng. Với 8 chuỗi là 40.320 đường đi, 282.240 phép cộng. Với 20 chuỗi là 2,4 nhân 10 mũ 18. Quy hoạch động theo tập con (kiểu Held-Karp) giảm còn cỡ 2 mũ n nhân n bình phương nhưng vẫn là hàm mũ. Bài toán NP-khó nên không có cách chính xác nhanh cho n lớn.
 :::
 
 ## D · Cùng đồ thị, hai cách tìm {.smaller}
