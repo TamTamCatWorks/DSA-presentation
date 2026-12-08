@@ -1,3 +1,624 @@
-## Test 3
+## Tổng quan hiện thực bằng Python {.smaller .py3-slide}
 
-- test slide 3
+```{=html}
+<style>
+.reveal .slides section.py3-slide {
+  font-size: 21px;
+  line-height: 1.38;
+  color: #1F2933;
+}
+.reveal .slides section.py3-slide h2 {
+  font-size: 1.72em;
+  font-weight: 700;
+  color: #1F3A5F;
+  border-bottom: 2px solid #1F3A5F;
+  padding-bottom: 0.18em;
+  margin: 0 0 0.3em 0;
+  text-align: left;
+}
+.reveal .slides section.py3-slide .columns {
+  gap: 1.8em;
+}
+.py3-step {
+  display: block;
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #B8460F;
+  margin: -0.15em 0 0.65em 0;
+}
+.py3-hl   { color: #B8460F; font-weight: 700; }
+.py3-good { color: #1F5FBF; font-weight: 700; }
+.py3-ok   { color: #1E7A3C; font-weight: 700; }
+.py3-muted { color: #5B6673; font-size: 0.86em; line-height: 1.35; margin-top: 6px; }
+
+.py3-str {
+  display: inline-block;
+  font-family: "Source Code Pro", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.9em;
+  background: #E4E9F3;
+  border: 1.5px solid #9FB0D3;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin: 1px 2px;
+  color: #1B2430;
+}
+
+.py3-card {
+  background: #F6F8FB;
+  border: 1.5px solid #D5DFEC;
+  border-top: 4px solid #1F5FBF;
+  border-radius: 8px;
+  padding: 11px 15px;
+  margin-bottom: 10px;
+}
+.py3-card.warn {
+  border-top-color: #B8460F;
+}
+.py3-card-title {
+  font-weight: 700;
+  font-size: 1.02em;
+  color: #1F3A5F;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.py3-badge {
+  display: inline-block;
+  font-family: "Source Code Pro", Consolas, monospace;
+  font-size: 0.74em;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #DCE6F7;
+  color: #1F5FBF;
+  white-space: nowrap;
+}
+.py3-badge.warn {
+  background: #FBE3D3;
+  color: #B8460F;
+}
+
+.py3-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 2px 0;
+  font-size: 0.82em;
+}
+.py3-fn {
+  font-family: "Source Code Pro", Consolas, monospace;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1.5px solid #9FB0D3;
+  border-radius: 6px;
+  padding: 2px 7px;
+  color: #1B2430;
+}
+.py3-fn.core {
+  border-color: #1F5FBF;
+  background: #EDF3FC;
+  color: #1F5FBF;
+}
+.py3-fn.core-warn {
+  border-color: #B8460F;
+  background: #FDF1E8;
+  color: #B8460F;
+}
+.py3-arr {
+  color: #6B7785;
+  font-weight: 700;
+}
+
+.py3-box {
+  background: #F6F7F9;
+  border-left: 4px solid #1F5FBF;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  font-size: 0.92em;
+  line-height: 1.36;
+}
+.py3-box.warn {
+  border-left-color: #B8460F;
+}
+
+.py3-aln {
+  font-family: "Source Code Pro", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1.34;
+  display: inline-block;
+  background: #F6F7F9;
+  border: 1px solid #D5DFEC;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin: 4px 0;
+}
+.py3-aln .row { display: block; white-space: pre; }
+.py3-aln .ov  { background: #FBE3D3; color: #8F3508; border-radius: 3px; }
+.py3-aln .bad { background: #FADBD8; color: #922B21; border-radius: 3px; }
+.py3-aln .ok  { background: #D4EFDF; color: #1E7A3C; border-radius: 3px; }
+.py3-aln .res { border-top: 2px solid #1B2430; margin-top: 3px; padding-top: 2px; color: #1F5FBF; }
+
+.reveal .slides section.py3-slide .py3-code div.sourceCode,
+.reveal .slides section.py3-slide .py3-code-sm div.sourceCode {
+  margin: 2px 0 6px 0;
+  border-radius: 8px;
+  border: 1px solid #D5DFEC;
+  background: #FAFBFD;
+}
+.reveal .slides section.py3-slide .py3-code div.sourceCode pre {
+  font-size: 14.2px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  background: transparent;
+}
+.reveal .slides section.py3-slide .py3-code-sm div.sourceCode pre {
+  font-size: 12.6px;
+  line-height: 1.38;
+  padding: 8px 10px;
+  background: transparent;
+}
+
+.reveal .slides section.py3-slide table.py3-tbl {
+  font-size: 0.84em;
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 4px;
+}
+.reveal .slides section.py3-slide table.py3-tbl th,
+.reveal .slides section.py3-slide table.py3-tbl td {
+  padding: 5px 10px;
+  border-bottom: 1px solid #DCE3EC;
+  text-align: left;
+  vertical-align: middle;
+}
+.reveal .slides section.py3-slide table.py3-tbl thead th {
+  background: #EEF3FA;
+  color: #1F3A5F;
+  font-weight: 700;
+  border-bottom: 2px solid #1F3A5F;
+}
+.reveal .slides section.py3-slide table.py3-mat {
+  font-family: "Source Code Pro", Consolas, monospace;
+  font-size: 0.76em;
+  border-collapse: collapse;
+  margin: 4px auto;
+}
+.reveal .slides section.py3-slide table.py3-mat th,
+.reveal .slides section.py3-slide table.py3-mat td {
+  padding: 3px 8px;
+  text-align: center;
+  border: 1px solid #D5DFEC;
+}
+.reveal .slides section.py3-slide table.py3-mat th {
+  background: #EEF3FA;
+  color: #1F3A5F;
+}
+.reveal .slides section.py3-slide table.py3-mat td.diag { background: #F1F3F6; color: #9AA4B1; }
+.reveal .slides section.py3-slide table.py3-mat td.hi   { background: #DCE6F7; color: #1F5FBF; font-weight: 700; }
+</style>
+```
+
+<span class="py3-step">Phần 3 · Hiện thực bằng Python</span>
+
+Hai hướng giải ở Phần 1 & 2 được hiện thực độc lập trong hai file Python với cùng chuẩn vào/ra:
+
+:::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="py3-card">
+  <div class="py3-card-title">
+    <span>1. <code>greedy_superstring.py</code></span>
+    <span class="py3-badge">Xấp xỉ · Nhanh</span>
+  </div>
+  <div>Co cạnh có trọng số lớn nhất trực tiếp trên danh sách chuỗi động <code>reads</code>.</div>
+  <div class="py3-flow">
+    <span class="py3-fn">remove_substrings</span>
+    <span class="py3-arr">→</span>
+    <span class="py3-fn core">pick_maximal_overlap</span>
+    <span class="py3-arr">⇄</span>
+    <span class="py3-fn">overlap</span>
+    <span class="py3-arr">→</span>
+    <span class="py3-fn core">greedy</span>
+  </div>
+</div>
+```
+:::
+::: {.column width="50%"}
+```{=html}
+<div class="py3-card warn">
+  <div class="py3-card-title">
+    <span>2. <code>hamilton_bruteforce_superstring.py</code></span>
+    <span class="py3-badge warn">Chính xác · Vét cạn</span>
+  </div>
+  <div>Tiền tính ma trận kề <code>matrix[n][n]</code>, duyệt mọi hoán vị đỉnh <code>0..n−1</code> tìm đường đi nặng nhất.</div>
+  <div class="py3-flow">
+    <span class="py3-fn">remove_substrings</span>
+    <span class="py3-arr">→</span>
+    <span class="py3-fn">calculate_overlap</span>
+    <span class="py3-arr">→</span>
+    <span class="py3-fn core-warn">brute_hamilton</span>
+  </div>
+</div>
+```
+:::
+::::
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.py3-code}
+```{.python startFrom="57"}
+def main():
+
+    strings = input().split()
+    result = greedy(strings)
+    print(len(result))
+    print(result)
+```
+:::
+:::
+::: {.column width="48%"}
+- **Thư viện duy nhất:** `from itertools import permutations` (thư viện chuẩn Python).
+- **Cùng giao diện `main()`:** đọc các chuỗi cách nhau bởi khoảng trắng, in ra **độ dài** và **siêu chuỗi kết quả**.
+:::
+::::
+
+::: {.notes}
+Ở phần 3, nhóm trình bày cách chuyển toàn bộ ý tưởng đồ thị chồng lấp và hai hướng giải ở phần 1, phần 2 thành code Python thực tế. Nhóm xây dựng hai file độc lập: greedy_superstring.py cho hướng tham lam xấp xỉ và hamilton_bruteforce_superstring.py cho hướng duyệt vét cạn đường đi Hamilton.
+
+Cả hai chương trình đều chỉ sử dụng hàm permutations từ thư viện chuẩn itertools, không phụ thuộc thư viện ngoài, và dùng chung định dạng nhập xuất trong hàm main: đọc danh sách chuỗi trên một dòng bằng input().split(), sau đó in ra độ dài siêu chuỗi tìm được và chính siêu chuỗi đó. Hai file chia sẻ chung hai bước nền tảng là tiền xử lý loại chuỗi con và hàm tính độ chồng lấp hậu tố - tiền tố, chỉ khác nhau ở chiến lược ghép.
+:::
+
+## Tiền xử lý chung: `remove_substrings()` {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · Hiện thực giả định đầu vào</span>
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.py3-code}
+```{.python startFrom="4"}
+def remove_substrings(strings):
+    """Loại trùng, rồi loại các chuỗi là chuỗi con của chuỗi khác"""
+    strings = list(dict.fromkeys(strings))
+    result = []
+    for i, s1 in enumerate(strings):
+        is_sub = any(i != j and s1 in s2 for j, s2 in enumerate(strings))
+        if not is_sub:
+            result.append(s1)
+
+    return result
+```
+:::
+
+```{=html}
+<div class="py3-muted">Trong <code>hamilton_bruteforce_superstring.py</code>, bước <code>list(dict.fromkeys(strings))</code> được đặt ngay trước <code>remove_substrings(strings)</code> trong <code>brute_hamilton()</code> — kết quả hoàn toàn tương đương.</div>
+```
+:::
+::: {.column width="44%"}
+**Hai chi tiết kỹ thuật quan trọng:**
+
+1. **Dùng `dict.fromkeys()` thay vì `set()`:**
+   - Khử chuỗi trùng trong $O(n)$ trung bình nhưng **bảo toàn thứ tự ban đầu** (quan trọng với Greedy vì thứ tự quyết định luật phá hoà).
+2. **Bắt buộc khử trùng *trước* `s1 in s2`:**
+   - Nếu còn hai bản sao `"AAA"` ở `i = 0` và `j = 3`, điều kiện `i != j and s1 in s2` đều đúng ở cả hai nơi → **xoá nhầm cả hai**!
+
+```{=html}
+<div class="py3-box">
+  <b>Ví dụ:</b> <span class="py3-str">AAA</span> <span class="py3-str">AA</span> <span class="py3-str">AAB</span> <span class="py3-str">AAA</span><br>
+  → Khử trùng: <code>["AAA", "AA", "AAB"]</code><br>
+  → Loại <code>"AA"</code> (con của <code>"AAA"</code>): <span class="py3-good"><code>["AAA", "AAB"]</code></span>
+</div>
+```
+:::
+::::
+
+::: {.notes}
+Ở phần 1, ta có giả định không chuỗi nào nằm trọn trong chuỗi khác. Hàm remove_substrings hiện thực đúng giả định này qua hai bước tuần tự.
+
+Bước một là khử trùng bằng list(dict.fromkeys(strings)). Từ Python 3.7 trở đi, dict bảo toàn thứ tự chèn khóa, nên cách viết này vừa loại bỏ phần tử trùng lặp vừa giữ nguyên thứ tự ban đầu của dữ liệu, khác với set() làm xáo trộn thứ tự.
+
+Bước hai là kiểm tra từng chuỗi s1 tại vị trí i: nếu tồn tại vị trí j khác i mà s1 là chuỗi con của s2 thì loại s1. Lưu ý việc khử trùng bắt buộc phải làm trước: nếu để lọt hai chuỗi giống hệt nhau ở hai chỉ số i và j khác nhau, phép kiểm tra s1 in s2 sẽ thấy chuỗi này nằm trong chuỗi kia và xóa nhầm cả hai.
+:::
+
+## Hàm nền tảng: Tính độ chồng lấp `overlap(a, b, k=1)` {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · Hậu tố dài nhất của a khớp tiền tố của b</span>
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.py3-code}
+```{.python startFrom="16"}
+def overlap(a, b, k=1):
+    """Độ dài hậu tố dài nhất của a trùng với tiền tố của b (tối thiểu k).
+    Trả về 0 nếu không có."""
+    start = 0
+    while True:
+        start = a.find(b[:k], start)
+        if start == -1:
+            return 0
+
+        if b.startswith(a[start:]):
+            return len(a) - start
+
+        start += 1
+```
+:::
+
+```{=html}
+<div class="py3-muted">Hàm <code>calculate_overlap(s1, s2)</code> bên file Hamilton dùng cùng thuật toán với ngưỡng cố định <code>k = 1</code> (<code>s1.find(s2[:1], start)</code>).</div>
+```
+:::
+::: {.column width="50%"}
+**Cơ chế nhảy bằng `a.find()` từ trái sang phải:**
+
+- `a.find(b[:k], start)` **nhảy thẳng** tới vị trí trong `a` khớp `k` ký tự đầu của `b`, bỏ qua các chỉ số chắc chắn lệch.
+- Kiểm tra phần đuôi còn lại bằng `b.startswith(a[start:])`.
+- **Vì sao gặp khớp đầu tiên là dừng ngay?** `start` tăng dần từ `0` → khớp đầu tiên có `start` **nhỏ nhất**, tức hậu tố `len(a) - start` **dài nhất**!
+
+**Minh hoạ:** `overlap("ABAB", "ABBA", k=1)`
+
+```{=html}
+<span class="py3-aln"><span class="row">start=0: <span class="bad">ABAB</span> vs <span class="bad">ABBA</span> → startswith sai → start=1</span><span class="row">find("A", 1) nhảy qua 'B' tới start=2:</span><span class="row">         AB<span class="ok">AB</span></span><span class="row">           <span class="ok">AB</span>BA → khớp! trả về 4 − 2 = <span class="py3-good">2</span></span></span>
+```
+:::
+::::
+
+::: {.notes}
+Hàm overlap nhận hai chuỗi a, b và độ chồng lấp tối thiểu k, mặc định bằng 1. Thay vì cắt chuỗi và thử lần lượt mọi độ dài từ lớn xuống nhỏ, hàm tận dụng phương thức find được cài đặt sẵn bằng C trong Python để tăng tốc.
+
+Cụ thể, nếu một hậu tố bắt đầu tại chỉ số start của a khớp với tiền tố của b, thì tối thiểu k ký tự đầu tiên của hậu tố đó phải bằng b[:k]. Vì vậy a.find(b[:k], start) nhảy thẳng tới vị trí ứng viên tiếp theo mà bỏ qua các vị trí chắc chắn sai. Nếu find trả về -1, không còn ứng viên nào nên trả về 0. Nếu tìm thấy, ta kiểm tra tiếp b.startswith(a[start:]) xem toàn bộ phần đuôi từ start đến cuối chuỗi a có khớp đầu chuỗi b không.
+
+Do biến start quét từ trái sang phải tức từ 0 tăng dần, vị trí khớp hợp lệ đầu tiên luôn cho hậu tố dài nhất len(a) trừ start, nên hàm trả về ngay lập tức. Ví dụ với a là ABAB và b là ABBA: ở start bằng 0, ký tự A khớp nhưng ABAB không phải tiền tố của ABBA nên tăng start lên 1; lần lặp sau find nhảy qua ký tự B ở chỉ số 1 để tới chỉ số 2, kiểm tra hậu tố AB khớp tiền tố AB của ABBA và trả về 2.
+:::
+
+## Thuật toán 1 (Greedy): Chọn cạnh nặng nhất `pick_maximal_overlap()` {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · greedy_superstring.py (1/2)</span>
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.py3-code-sm}
+```{.python startFrom="31"}
+def pick_maximal_overlap(reads, k):
+    """Chọn cặp (a, b) có overlap lớn nhất, duyệt mọi cặp có hướng theo thứ tự danh sách.
+    So sánh lớn hơn hẳn nên khi bằng nhau, cặp được duyệt trước thắng"""
+    best_a, best_b, best_len = None, None, 0
+    for a, b in permutations(reads, 2):
+        o = overlap(a, b, k)
+        if o > best_len:
+            best_a, best_b, best_len = a, b, o
+
+    return best_a, best_b, best_len
+```
+:::
+
+<div class="py3-box">
+  Khi danh sách còn $m$ chuỗi, vòng lặp kiểm tra đúng <b>$m(m - 1)$ cặp có hướng</b> (ví dụ $m = 5 \Rightarrow 20$ cặp như bảng ở Phần 2).
+</div>
+:::
+::: {.column width="44%"}
+**Ba chi tiết quyết định hành vi của Greedy:**
+
+1. **`permutations(reads, 2)`**:
+   - Sinh lần lượt mọi cặp có thứ tự `(a, b)` với `a ≠ b` theo đúng thứ tự hiện hành của `reads` (do `overlap(a, b) ≠ overlap(b, a)`).
+2. **So sánh ngặt `if o > best_len:`**:
+   - Chỉ cập nhật khi trọng số **lớn hơn hẳn**.
+   - Khi nhiều cạnh hoà nhau, **cặp được duyệt đầu tiên thắng** — lý giải trực tiếp vì sao đổi thứ tự đầu vào làm đổi kết quả!
+3. **Giá trị báo hiệu dừng `(None, None, 0)`**:
+   - Nếu mọi cặp đều có `overlap < k` (hoặc chỉ còn $\le 1$ chuỗi), `best_len` giữ nguyên bằng `0`.
+:::
+::::
+
+::: {.notes}
+Bước chọn cạnh tham lam ở mỗi vòng được đóng gói trong hàm pick_maximal_overlap. Có ba chi tiết trong vài dòng code này giải thích toàn bộ kết quả trace bằng tay ở phần 2.
+
+Thứ nhất, permutations(reads, 2) sinh tất cả các chỉnh hợp chập 2 của danh sách reads, tức là m nhân (m trừ 1) cặp có hướng (a, b). Vì overlap không đối xứng nên với mỗi hai chuỗi ta phải xét cả chiều a sang b lẫn b sang a.
+
+Thứ hai, điều kiện cập nhật là o lớn hơn hẳn best_len chứ không phải lớn hơn hoặc bằng. Do đó khi có nhiều cặp cùng đạt overlap lớn nhất, ví dụ 5 cặp cùng bằng 2 ở vòng 1 của bộ test AAA, AAB, ABB, BBB, BBA, cặp xuất hiện sớm nhất theo thứ tự danh sách sẽ được giữ lại. Đây chính là nguyên nhân khiến thuật toán nhạy cảm với thứ tự đầu vào.
+
+Thứ ba, best_len khởi tạo bằng 0; nếu danh sách chỉ còn một chuỗi hoặc không còn cặp nào đạt ngưỡng k, hàm trả về best_len bằng 0 để vòng lặp bên ngoài biết lúc dừng.
+:::
+
+## Thuật toán 1 (Greedy): Vòng lặp co cạnh `greedy()` {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · greedy_superstring.py (2/2)</span>
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.py3-code-sm}
+```{.python startFrom="43"}
+def greedy(strings, k=1):
+    """Thuật toán Greedy tìm siêu chuỗi xấp xỉ"""
+    reads = remove_substrings(strings)
+
+    a, b, o = pick_maximal_overlap(reads, k)
+    while o > 0:
+        reads.remove(a)
+        reads.remove(b)
+        reads.append(a + b[o:])  # chuỗi gộp được đưa xuống cuối danh sách
+        a, b, o = pick_maximal_overlap(reads, k)
+
+    return "".join(reads)  # hết overlap: nối thẳng các chuỗi còn lại
+```
+:::
+
+```{=html}
+<div class="py3-box warn">
+  <b>Xử lý đỉnh cô lập (dòng 54):</b> Khi vòng <code>while</code> dừng mà vẫn còn nhiều chuỗi rời nhau (<code>o == 0</code>), <code>"".join(reads)</code> nối thẳng chúng lại — như <code>["BBB", "AAABBA"]</code> → <code>"BBBAAABBA"</code>.
+</div>
+```
+:::
+::: {.column width="44%"}
+**Ánh xạ từ đồ thị sang thao tác `list`:**
+
+- **Co cạnh `a → b`:** xoá `a`, `b` khỏi `reads`, ghép `a + b[o:]` (cắt `o` ký tự đầu của `b`).
+- **Đưa xuống cuối (`append`):** các chuỗi cũ đứng trước được ưu tiên duyệt trước ở vòng kế tiếp:
+
+```{=html}
+<table class="py3-tbl">
+  <thead>
+    <tr><th>Vòng</th><th>Danh sách <code>reads</code></th><th>Cặp chọn (<code>o</code>)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0</td><td><code>['AAA','AAB','ABB','BBB','BBA']</code></td><td><code>AAA→AAB</code> (2)</td></tr>
+    <tr><td>1</td><td><code>['ABB','BBB','BBA','AAAB']</code></td><td><code>ABB→BBB</code> (2)</td></tr>
+    <tr><td>2</td><td><code>['BBA','AAAB','ABBB']</code></td><td><code>AAAB→ABBB</code> (2)</td></tr>
+    <tr><td>3</td><td><code>['BBA','AAABBB']</code></td><td><code>AAABBB→BBA</code> (2)</td></tr>
+    <tr><td>4</td><td><code>['AAABBBA']</code></td><td>dừng (<code>o = 0</code>)</td></tr>
+  </tbody>
+</table>
+```
+:::
+::::
+
+::: {.notes}
+Hàm greedy điều phối toàn bộ quá trình co cạnh liên tiếp. Đầu tiên, dữ liệu đầu vào được làm sạch qua remove_substrings để tạo danh sách reads. Lưu ý hàm này cũng tạo một danh sách mới nên không làm hỏng list gốc bên ngoài truyền vào.
+
+Trong mỗi vòng lặp khi độ chồng lấp lớn nhất o vẫn lớn hơn 0, chương trình xóa hai chuỗi a và b khỏi reads, rồi nối chúng bằng biểu thức cắt lát a cộng b[o:] — giữ nguyên a và chỉ lấy phần hậu tố không trùng của b. Chuỗi gộp được append vào cuối danh sách, làm số phần tử giảm đi 1 sau mỗi vòng, nên vòng while chạy tối đa n trừ 1 lần. Bảng bên phải cho thấy trạng thái thật của biến reads qua từng vòng khớp chính xác với phần trace bằng tay trước đó.
+
+Khi không còn cặp nào có overlap lớn hơn 0, vòng while dừng. Nếu chỉ còn 1 chuỗi thì join trả về chính chuỗi đó; nếu còn nhiều chuỗi bị cô lập không chồng lấp với nhau (như BBB và AAABBA ở ví dụ đổi thứ tự), "".join(reads) sẽ nối thẳng tất cả chuỗi còn lại thành siêu chuỗi hợp lệ.
+:::
+
+## Thuật toán 2 (Hamilton): Ma trận trọng số `matrix[n][n]` {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · hamilton_bruteforce_superstring.py (1/2)</span>
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.py3-code-sm}
+```{.python startFrom="29"}
+def brute_hamilton(strings):
+    """Thuật toán tìm đường đi Hamilton duyệt mọi hoán vị"""
+    strings = list(dict.fromkeys(strings))
+    strings = remove_substrings(strings)
+
+    if not strings:
+        return ""
+
+    n = len(strings)
+    if n == 1:
+        return strings[0]
+
+    matrix = [
+        [calculate_overlap(strings[i], strings[j]) if i != j else 0 for j in range(n)]
+        for i in range(n)
+    ]
+```
+:::
+:::
+::: {.column width="42%"}
+**Pha 1 — Số hoá đồ thị chồng lấp:**
+
+- Chặn biên an toàn cho `n == 0` (`""`) và `n == 1` (`strings[0]`).
+- Đánh số đỉnh `0 .. n − 1` và dựng **ma trận kề `n × n`** (`0` trên đường chéo `i == j`).
+
+```{=html}
+<table class="py3-mat">
+  <thead>
+    <tr><th>i → j</th><th>0:AAA</th><th>1:AAB</th><th>2:ABB</th><th>3:BBB</th><th>4:BBA</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>0:AAA</th><td class="diag">0</td><td class="hi">2</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>1:AAB</th><td>0</td><td class="diag">0</td><td class="hi">2</td><td>1</td><td>1</td></tr>
+    <tr><th>2:ABB</th><td>0</td><td>0</td><td class="diag">0</td><td class="hi">2</td><td class="hi">2</td></tr>
+    <tr><th>3:BBB</th><td>0</td><td>0</td><td>0</td><td class="diag">0</td><td class="hi">2</td></tr>
+    <tr><th>4:BBA</th><td>1</td><td>1</td><td>1</td><td>0</td><td class="diag">0</td></tr>
+  </tbody>
+</table>
+```
+
+<div class="py3-box">
+  <b>Tối ưu cài đặt:</b> Chỉ gọi <code>calculate_overlap()</code> đúng <b>$n(n - 1)$ lần</b> để dựng bảng, thay vì tính lại trên chuỗi ở mỗi hoán vị!
+</div>
+:::
+::::
+
+::: {.notes}
+Chuyển sang file thứ hai là hamilton_bruteforce_superstring.py, hiện thực thuật toán chính xác dựa trên đường đi Hamilton có tổng trọng số lớn nhất. Thay vì trộn lẫn việc so khớp ký tự và ghép chuỗi bên trong vòng lặp n giai thừa, hàm brute_hamilton tách bài toán thành 3 pha rõ ràng.
+
+Ở pha 1 trên slide này, sau khi khử trùng, lọc chuỗi con và chặn hai trường hợp biên là danh sách rỗng hoặc chỉ có 1 chuỗi, chương trình ánh xạ mỗi chuỗi sang chỉ số đỉnh từ 0 tới n trừ 1 và dựng ma trận hai chiều matrix kích thước n nhân n. Phần tử matrix[i][j] lưu độ chồng lấp có hướng từ chuỗi i sang chuỗi j, còn đường chéo chính i bằng j gán bằng 0.
+
+Đây là một cải tiến cài đặt rất đáng giá: hàm xử lý chuỗi calculate_overlap chỉ cần chạy đúng n nhân (n trừ 1) lần — ví dụ với 5 chuỗi chỉ chạy 20 lần — và toàn bộ giai đoạn duyệt hoán vị phía sau chỉ làm việc thuần túy với bảng số nguyên này.
+:::
+
+## Thuật toán 2 (Hamilton): Duyệt `n!` đường đi & Dựng kết quả {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · hamilton_bruteforce_superstring.py (2/2)</span>
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.py3-code}
+```{.python startFrom="46"}
+    best_path = None
+    max_weight = -1
+
+    for path in permutations(range(n)):
+        weight = sum(matrix[path[i]][path[i + 1]] for i in range(n - 1))
+
+        if weight > max_weight:
+            best_path = path
+            max_weight = weight
+
+    result = strings[best_path[0]]
+    for i in range(n - 1):
+        u = best_path[i]
+        v = best_path[i + 1]
+        overlap = matrix[u][v]
+        result += strings[v][overlap:]
+
+    return result
+```
+:::
+:::
+::: {.column width="45%"}
+**Pha 2 — Tìm đường đi nặng nhất (dòng 46–54):**
+
+- Duyệt toàn bộ $n!$ tuple chỉ số `path` từ `permutations(range(n))`.
+- Cộng trọng số $n - 1$ cạnh bằng tra bảng $O(1)$.
+- Khởi tạo `max_weight = -1` để kể cả khi mọi cạnh bằng `0`, đường đi đầu tiên (`weight = 0`) vẫn được nhận.
+
+**Pha 3 — Tái tạo siêu chuỗi 1 lần (dòng 56–63):**
+
+```{=html}
+<span class="py3-aln"><span class="row">best_path = (0, 1, 2, 3, 4), max_weight = 8</span><span class="row">Khởi tạo  : "AAA"            (strings[0])</span><span class="row">0→1 (ov=2): "AAA"    + "B" = "AAAB"</span><span class="row">1→2 (ov=2): "AAAB"   + "B" = "AAABB"</span><span class="row">2→3 (ov=2): "AAABB"  + "B" = "AAABBB"</span><span class="row res">3→4 (ov=2): "AAABBB" + "A" = "AAABBBA" (7)</span></span>
+```
+:::
+::::
+
+::: {.notes}
+Pha 2 từ dòng 46 đến 54 thực hiện vét cạn không gian lời giải. Vì tổng độ dài các chuỗi ban đầu là hằng số, siêu chuỗi ngắn nhất tương đương với đường đi Hamilton tiết kiệm được nhiều ký tự nhất, tức tổng trọng số lớn nhất. Hàm duyệt từng hoán vị path của dãy chỉ số range(n), cộng trọng số của n trừ 1 cạnh liên tiếp thông qua phép tra bảng matrix[path[i]][path[i+1]]. Lưu ý biến max_weight được khởi tạo bằng âm 1 thay vì 0: nhờ vậy trong trường hợp xấu nhất khi không có bất kỳ hai chuỗi nào chồng lấp (weight bằng 0), điều kiện 0 lớn hơn âm 1 vẫn đúng và best_path vẫn được gán hợp lệ. Dù mỗi phép tra bảng là O(1), vòng lặp vẫn phải đi qua n giai thừa hoán vị nhân n trừ 1 cạnh, nên thời gian vẫn tăng theo bậc giai thừa O(n! nhân n).
+
+Cuối cùng ở pha 3 từ dòng 56 đến 63, chương trình mới thực hiện ghép chuỗi đúng một lần duy nhất dọc theo best_path tìm được: lấy chuỗi đầu tiên làm gốc, rồi lần lượt nối phần hậu tố không trùng strings[v][overlap:] của các đỉnh tiếp theo. Cách tách pha này giúp tránh cấp phát hàng triệu chuỗi trung gian vô ích trong quá trình duyệt.
+:::
+
+## Đối chiếu hai bản cài đặt & Kiểm chứng thực nghiệm {.smaller .py3-slide}
+
+<span class="py3-step">Phần 3 · Tổng kết hiện thực & Chuyển tiếp</span>
+
+| Khía cạnh cài đặt | `greedy_superstring.py` | `hamilton_bruteforce_superstring.py` |
+|:--|:--|:--|
+| **Cấu trúc dữ liệu chính** | Danh sách chuỗi động `reads` (thu nhỏ dần) | Mảng tĩnh `strings` + Ma trận `matrix[n][n]` + tuple chỉ số `path` |
+| **Cách dùng `permutations`** | `permutations(reads, 2)` — sinh $m(m-1)$ cặp có hướng | `permutations(range(n))` — sinh toàn bộ $n!$ đường đi Hamilton |
+| **Gọi hàm so khớp chuỗi** | Tính lại sau mỗi lần gộp ($\le \frac{n^3 - n}{3}$ lần) | Tiền tính 1 lần cho ma trận ($n(n - 1)$ lần), tra bảng $n!(n - 1)$ lần |
+| **Thao tác nối chuỗi** | Mỗi vòng gộp 1 lần ($\le n - 1$ lần) + `"".join` cuối | Chỉ nối **1 lần duy nhất** ở cuối theo `best_path` ($n - 1$ bước) |
+| **Test 1:** `AAA AAB ABB BBB BBA` | `7` · [`AAABBBA`]{.py3-good} | `7` · [`AAABBBA`]{.py3-good} |
+| **Test 2:** `AAA AAB ABB BBA BBB` | `9` · [`BBBAAABBA`]{.py3-hl} *(phụ thuộc thứ tự)* | `7` · [`AAABBBA`]{.py3-good} *(không phụ thuộc vào thứ tự)* |
+| **Test 3:** `ABCD CDBC BCDA` | `9` · [`CDBCABCDA`]{.py3-hl} *(bẫy tham lam)* | `8` · [`ABCDBCDA`]{.py3-good} *(tối ưu toàn cục)* |
+: {.py3-tbl}
+
+<div class="py3-box">
+  <b>Tiếp theo (Phần 4 &amp; 5):</b> Trực quan hoá từng bước thực thi của hai thuật toán và phân tích định lượng độ phức tạp thời gian / không gian.
+</div>
+
+::: {.notes}
+Bảng trên đối chiếu trực tiếp hai bản hiện thực ở góc độ cấu trúc dữ liệu và kỹ thuật lập trình Python. Điểm thú vị là cả hai đều khai thác hàm itertools.permutations nhưng ở hai quy mô hoàn toàn khác nhau: Greedy dùng permutations chập 2 để quét các cạnh có hướng tại mỗi vòng trên một danh sách chuỗi thu hẹp dần, trong khi Hamilton dùng permutations trên toàn bộ n đỉnh chỉ số kết hợp với ma trận trọng số tính sẵn.
+
+Chạy thực nghiệm cả hai file với đúng ba bộ test từ phần trace bằng tay đều cho kết quả khớp tuyệt đối: ở bộ test chuẩn 5 chuỗi, cả hai cùng ra độ dài 7 (AAABBBA); khi tráo vị trí BBA và BBB, Greedy ra 9 ký tự (BBBAAABBA) còn Hamilton vẫn ra 7; và với bẫy tham lam ABCD CDBC BCDA, Greedy ra 9 còn Hamilton tìm đúng nghiệm tối ưu 8 ký tự. Phần tiếp theo của nhóm sẽ minh họa trực quan quá trình chạy code và đi sâu phân tích độ phức tạp của hai cách tiếp cận này.
+:::

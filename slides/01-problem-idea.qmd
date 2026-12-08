@@ -24,101 +24,197 @@ format:
 .ht-ok { color:#1E7A3C; font-weight:700; } .ht-no { color:#B42318; font-weight:700; }
 </style>
 ```
+title: "Shortest Common Superstring"
+subtitle: "Mô hình hoá bằng đồ thị và các hướng giải"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    slide-number: c/t
+    footer: "Shortest Common Superstring"
+    transition: none
+    controls: true
+    progress: true
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&family=Source+Code+Pro:wght@600&display=swap&subset=vietnamese" rel="stylesheet">
+        <style>
+        :root {
+          --navy:#1F3A5F; --burgundy:#8C1D2F; --teal:#1B6B5A;
+          --ink:#1F2933; --muted:#5B6673; --rule:#C9D1DC; --tint:#F3F5F8;
+        }
+        .reveal {
+          font-family:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;
+          font-size:30px; color:var(--ink); line-height:1.4;
+        }
+        .reveal h1,.reveal h2,.reveal .title,.reveal .subtitle {
+          font-family:"Source Serif 4","Times New Roman",Georgia,serif;
+          color:var(--navy); text-transform:none; letter-spacing:0;
+        }
+        .reveal h1.title { font-size:1.9em; line-height:1.2; }
+        .reveal p.subtitle { font-size:1em; color:var(--muted); font-family:"Source Sans 3","Segoe UI",Arial,sans-serif; }
+        .reveal h2 {
+          font-size:1.45em; font-weight:700; text-align:left;
+          border-bottom:2px solid var(--navy); padding-bottom:0.2em; margin:0 0 0.35em 0;
+        }
+        .reveal .slide-number,.reveal .footer { font-size:0.55em; color:var(--muted); }
+        .reveal .footer { text-align:left; left:4%; }
+        .reveal strong { color:var(--navy); font-weight:700; }
+        .reveal ul { margin-top:0.2em; }
+        .reveal li { margin-bottom:0.35em; }
+        .reveal .columns { gap:2.5em; }
+
+        /* nhấn mạnh */
+        .hl   { color:var(--burgundy); font-weight:700; }
+        .good { color:var(--navy);     font-weight:700; }
+
+        /* nhãn phần */
+        .ht-step { display:block; font-size:0.6em; font-weight:600; color:var(--muted); margin:-0.2em 0 0.9em 0; }
+
+        /* chuỗi đơn */
+        .ht-str {
+          display:inline-block; font-family:"Source Code Pro",Consolas,"Courier New",monospace; font-weight:600;
+          background:var(--tint); border:1px solid var(--rule); border-radius:4px; padding:1px 10px; margin:2px 3px;
+        }
+
+        /* căn chồng chuỗi */
+        .ht-aln {
+          font-family:"Source Code Pro",Consolas,"Courier New",monospace; font-weight:600; font-size:1.1em; line-height:1.3;
+          display:inline-block; background:var(--tint); border:1px solid var(--rule); border-radius:4px;
+          padding:8px 20px; margin:6px 0; vertical-align:middle;
+        }
+        .ht-aln .row { display:block; white-space:pre; }
+        .ht-aln .ov  { background:#F1D9DD; color:var(--burgundy); border-radius:2px; }
+        .ht-aln .res { border-top:2px solid var(--ink); margin-top:3px; padding-top:2px; color:var(--navy); }
+
+        .ht-graph { display:block; margin:0 auto; }
+
+        /* khung ghi chú */
+        .ht-box {
+          background:var(--tint); border-left:4px solid var(--navy); border-radius:2px;
+          padding:8px 16px; margin-top:12px; font-size:0.92em;
+        }
+        .ht-box.warn { border-left-color:var(--burgundy); }
+        </style>
+---
+
+## Bài toán Shortest Common Superstring
 
 <span class="ht-step">Phần 1 · Giới thiệu bài toán</span>
 
-**Đầu vào:** tập gồm n chuỗi. Ví dụ: <span class="ht-str">ABC</span> <span class="ht-str">BCD</span> <span class="ht-str">CDE</span>
+**Đầu vào:** tập hữu hạn gồm n chuỗi trên một bảng chữ cái Σ. Ví dụ: <span class="ht-str">ABC</span> <span class="ht-str">BCD</span> <span class="ht-str">CDE</span>
 
-**Đầu ra:** chuỗi [ngắn nhất]{.hl} chứa cả n chuỗi như **chuỗi con liền nhau**.
+**Đầu ra:** chuỗi [có độ dài nhỏ nhất]{.hl} chứa mọi chuỗi đầu vào như một **chuỗi con liên tiếp** (substring).
 
 :::: {.columns}
 ::: {.column width="50%"}
-**Cách ngây thơ:** nối thẳng
+**Cách làm ngây thơ:** nối thẳng các chuỗi
 
-<span class="ht-aln"><span style="color:#1F5FBF">ABC</span><span style="color:#B8460F">BCD</span><span style="color:#1E7A3C">CDE</span></span>
+<span class="ht-aln"><span style="color:#1F3A5F">ABC</span><span style="color:#8C1D2F">BCD</span><span style="color:#1B6B5A">CDE</span></span>
 
 [9 ký tự]{.hl}
 :::
 ::: {.column width="50%"}
 ::: {.fragment}
-**Cho chồng lên nhau:**
+**Cách làm tối ưu: Cho các chuỗi chồng lên nhau:**
 
-<span class="ht-aln"><span class="row" style="color:#1F5FBF">ABC</span><span class="row" style="color:#B8460F">&nbsp;BCD</span><span class="row" style="color:#1E7A3C">&nbsp;&nbsp;CDE</span><span class="row res">ABCDE</span></span>
+<span class="ht-aln"><span class="row" style="color:#1F3A5F">ABC</span><span class="row" style="color:#8C1D2F">&nbsp;BCD</span><span class="row" style="color:#1B6B5A">&nbsp;&nbsp;CDE</span><span class="row res">ABCDE</span></span>
 
 [5 ký tự]{.good}
 :::
 :::
 ::::
 
-<div class="ht-box">Giả định: không chuỗi nào nằm trọn trong chuỗi khác. Nếu có thì <b>loại trước</b>, vì chuỗi lớn đã chứa sẵn nó.</div>
+<div class="ht-box">Giả định: không chuỗi nào là chuỗi con của chuỗi khác. Nếu có, ta <b>loại nó trước</b> vì chuỗi chứa nó đã bao gồm nó, nên đáp án không đổi.</div>
 
 ::: {.notes}
-Bài toán Shortest Common Superstring, viết tắt là SCS. Cho một tập chuỗi, ta cần tìm chuỗi ngắn nhất chứa mọi chuỗi trong tập như một chuỗi con liền nhau. Ví dụ với ABC, BCD, CDE: nếu nối thẳng thì được ABCBCDCDE dài 9 ký tự. Nhưng nếu cho đuôi chuỗi trước chồng lên đầu chuỗi sau thì chỉ cần ABCDE, dài 5 ký tự. Một giả định đi kèm: không chuỗi nào là chuỗi con của chuỗi khác, vì nếu có thì ta loại nó trước, chuỗi lớn đã chứa nó rồi. Bước loại này cũng chính là hàm remove_substrings trong code của nhóm.
+Bài toán Shortest Common Superstring, viết tắt là SCS, được phát biểu như sau. Cho một tập hữu hạn các chuỗi, ta cần tìm chuỗi có độ dài nhỏ nhất sao cho mỗi chuỗi trong tập đều xuất hiện trong nó dưới dạng chuỗi con liên tiếp.
+
+Lấy ví dụ ba chuỗi ABC, BCD, CDE. Nếu nối thẳng, ta được ABCBCDCDE, dài 9 ký tự. Nhưng nếu cho phần đuôi của chuỗi trước chồng lên phần đầu của chuỗi sau, ta chỉ cần ABCDE, dài 5 ký tự.
+
+Có một giả định đi kèm: không chuỗi nào là chuỗi con của chuỗi khác. Nếu có, ta loại chuỗi đó trước, vì chuỗi lớn hơn đã chứa nó, và đáp án không thay đổi. Bước này tương ứng với hàm remove_substrings trong code của nhóm.
 :::
 
-## Động lực: lắp ráp hệ gen {.smaller}
+## Bài toán động lực: lắp ráp hệ gen
 
 <span class="ht-step">Phần 1 · Vì sao bài toán này quan trọng?</span>
 
 :::: {.columns}
 ::: {.column width="50%"}
-Máy giải trình tự **không đọc được cả hệ gen** một lần. Nó chỉ đọc ra các đoạn ngắn (**read**), nằm ở vị trí ngẫu nhiên và **chồng lấp** lên nhau.
+Máy giải trình tự **không đọc được toàn bộ hệ gen** trong một lần. Nó chỉ đọc được các đoạn ngắn (**read**), nằm ở vị trí ngẫu nhiên và **chồng lấp** lên nhau.
 
-**Ta nhận được (thứ tự bị xáo trộn):**
+**Dữ liệu thu được (thứ tự đã bị xáo trộn):**
 
 <span class="ht-str">TGCA</span> <span class="ht-str">ACGT</span> <span class="ht-str">GTTG</span>
 
 ::: {.fragment}
-Hệ gen gốc chứa mọi read, nên nó là một **superstring** của các read. Chọn superstring ngắn nhất là giả thuyết đơn giản nhất giải thích được dữ liệu.
+Hệ gen gốc chứa mọi read, nên nó là một **superstring** của các read. Superstring ngắn nhất là cách giải thích đơn giản nhất cho dữ liệu này.
 :::
 :::
 ::: {.column width="50%"}
 ::: {.fragment}
 **Khôi phục bằng cách chồng các read:**
 
-<span class="ht-aln"><span class="row" style="color:#1F5FBF">ACGT</span><span class="row" style="color:#B8460F">&nbsp;&nbsp;GTTG</span><span class="row" style="color:#1E7A3C">&nbsp;&nbsp;&nbsp;&nbsp;TGCA</span><span class="row res">ACGTTGCA</span></span>
+<span class="ht-aln"><span class="row" style="color:#1F3A5F">ACGT</span><span class="row" style="color:#8C1D2F">&nbsp;&nbsp;GTTG</span><span class="row" style="color:#1B6B5A">&nbsp;&nbsp;&nbsp;&nbsp;TGCA</span><span class="row res">ACGTTGCA</span></span>
 
-3 read dài 4 (tổng 12) → [8 ký tự]{.good}
+3 read, mỗi read dài 4 (tổng 12) → [8 ký tự]{.good}
 :::
 :::
 ::::
 
-<div class="ht-box warn">Thực tế phức tạp hơn: có đoạn lặp và lỗi đọc. SCS là mô hình <b>đơn giản hoá</b>, nhưng là nền tảng của các thuật toán lắp ráp đầu tiên.</div>
+<div class="ht-box warn">Thực tế phức tạp hơn vì có đoạn lặp và lỗi đọc. SCS chỉ là mô hình <b>đã được đơn giản hoá</b>, nhưng là nền tảng của các thuật toán lắp ráp hệ gen đầu tiên.</div>
 
 ::: {.notes}
-Ứng dụng quan trọng nhất của SCS là lắp ráp hệ gen. Máy giải trình tự chỉ đọc được các đoạn ngắn gọi là read, nằm ở vị trí ngẫu nhiên và chồng lấp lên nhau, nên ta nhận được chúng theo thứ tự xáo trộn. Ví dụ ba read TGCA, ACGT, GTTG. Chồng các read lại đúng chỗ thì được ACGTTGCA, dài 8 thay vì 12. Vì hệ gen gốc chứa mọi read, nó là một superstring của các read, và superstring ngắn nhất là cách giải thích đơn giản nhất. Tuy nhiên thực tế có đoạn lặp và lỗi đọc nên SCS chỉ là mô hình đơn giản hoá. Phần ứng dụng ở cuối bài sẽ quay lại chi tiết hơn.
+Ứng dụng tiêu biểu nhất của SCS là lắp ráp hệ gen. Máy giải trình tự không đọc được cả hệ gen cùng lúc, mà chỉ đọc được các đoạn ngắn gọi là read. Các read này nằm ở vị trí ngẫu nhiên và chồng lấp lên nhau, nên ta nhận được chúng theo thứ tự bị xáo trộn.
+
+Ví dụ ta có ba read TGCA, ACGT và GTTG. Chồng chúng lại đúng chỗ, ta được ACGTTGCA, dài 8 ký tự thay vì 12. Vì hệ gen gốc chứa mọi read, nó là một superstring của các read, và superstring ngắn nhất là cách giải thích đơn giản nhất cho dữ liệu.
+
+Tuy nhiên, thực tế còn có đoạn lặp và lỗi đọc, nên SCS chỉ là mô hình đơn giản hoá. Phần ứng dụng ở cuối bài sẽ nói kỹ hơn.
 :::
 
-## Ý tưởng: tận dụng phần chồng lấp {.smaller}
+## Ý tưởng: tận dụng phần chồng lấp
 
 <span class="ht-step">Phần 1 · Ý tưởng cốt lõi</span>
 
 :::: {.columns}
 ::: {.column width="52%"}
-`overlap(a, b)` = độ dài **hậu tố dài nhất của a** trùng với **tiền tố của b**.
+`overlap(a, b)` là độ dài của **hậu tố dài nhất của a** trùng với **tiền tố của b**.
 
-**Ví dụ:** overlap(ABC, BCD) = [2]{.hl}, vì `BC` vừa là đuôi của ABC vừa là đầu của BCD.
+**Ví dụ:** overlap(ABC, BCD) = [2]{.hl}, vì `BC` vừa là hậu tố của ABC vừa là tiền tố của BCD.
 
 <span class="ht-aln"><span class="row">A<span class="ov">BC</span></span><span class="row">&nbsp;<span class="ov">BC</span>D</span><span class="row res">ABCD</span></span>
 
-Ghép a ngay trước b thì **tiết kiệm** được overlap(a, b) ký tự.
+Khi đặt a ngay trước b,\
+ta **tiết kiệm** được overlap(a, b) ký tự.
 :::
 ::: {.column width="48%"}
 ::: {.fragment}
-**Mục tiêu:** chọn **thứ tự** các chuỗi sao cho tổng phần tiết kiệm là [lớn nhất]{.good}.
+**Mục tiêu:** chọn **thứ tự** các chuỗi sao cho tổng số ký tự tiết kiệm được là [lớn nhất]{.good}.
 
-<div class="ht-box warn">overlap(a, b) ≠ overlap(b, a). Ví dụ overlap(BCD, ABC) = 0. Nên <b>thứ tự</b> mới là điều quan trọng.</div>
+<div class="ht-box warn">overlap(a, b) ≠ overlap(b, a). Ví dụ overlap(BCD, ABC) = 0. Vì vậy <b>thứ tự</b> các chuỗi ảnh hưởng đến kết quả.</div>
 
-Cách tính overlap từng bước sẽ trình bày ở phần trace.
+Cách tính overlap từng bước sẽ được trình bày ở phần trace.
 :::
 :::
 ::::
 
 ::: {.notes}
-Ý tưởng cốt lõi là tận dụng phần chồng lấp. Overlap của a và b là độ dài hậu tố dài nhất của a trùng với tiền tố của b. Ví dụ overlap của ABC và BCD là 2, vì BC vừa là đuôi của ABC vừa là đầu của BCD, ghép lại được ABCD thay vì ABCBCD. Mỗi lần ghép a ngay trước b, ta tiết kiệm được đúng overlap(a, b) ký tự. Overlap không đối xứng: overlap của BCD và ABC bằng 0. Vì vậy bài toán trở thành chọn thứ tự các chuỗi sao cho tổng phần tiết kiệm lớn nhất. Cách tính overlap chi tiết nằm ở phần trace.
+Ý tưởng cốt lõi là tận dụng phần chồng lấp giữa các chuỗi. Overlap của a và b là độ dài của hậu tố dài nhất của a mà trùng với tiền tố của b.
+
+Ví dụ, overlap của ABC và BCD bằng 2, vì BC vừa là hậu tố của ABC vừa là tiền tố của BCD. Ghép lại ta được ABCD thay vì ABCBCD. Mỗi lần đặt a ngay trước b, ta tiết kiệm được đúng overlap(a, b) ký tự.
+
+Lưu ý overlap không đối xứng: overlap của BCD và ABC bằng 0. Vì vậy bài toán trở thành việc chọn thứ tự các chuỗi sao cho tổng phần tiết kiệm lớn nhất. Cách tính overlap chi tiết nằm ở phần trace.
 :::
 
+
 ## Ôn tập: Đồ thị có hướng & Overlap Graph {.smaller}
+
+## Mô hình hoá bằng đồ thị
+
 
 <span class="ht-step">Phần 1 · Ôn tập nền tảng đồ thị</span>
 
@@ -155,6 +251,7 @@ Trước khi giải bài toán trên đồ thị, ta ôn nhanh khái niệm đ�
 Cho tập 3 read (xét ngưỡng chồng lấp tối thiểu 3 ký tự): <span class="ht-str">a: CTCTAGGCC</span> <span class="ht-str">b: GCCCTCAAT</span> <span class="ht-str">c: CAATTTTT</span>
 
 ```{=html}
+
 <svg class="ht-graph" viewBox="0 0 680 120" width="100%" style="max-height:135px; margin: 6px auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ví dụ Overlap Graph của 3 read a, b, c">
   <defs>
     <marker id="og-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -273,28 +370,52 @@ Một đặc điểm rất quan trọng của Overlap Graph là nó không phả
 
 ::: {.notes}
 Tổng kết lại mô hình đồ thị: một thứ tự ghép qua tất cả các read chính là một đường đi Hamilton — tức là đường đi thăm mọi đỉnh đúng một lần. Độ dài chuỗi kết quả bằng tổng độ dài ban đầu trừ đi tổng trọng số các cạnh trên đường đi đó. Chẳng hạn với tập 8 chuỗi độ dài 3 ở đây, nếu nối thẳng sẽ dài 24 ký tự, nhưng nếu đi theo đường đi Hamilton tối ưu từ AAA qua AAB, ABB, BBB, BBA, BAB, ABA tới BAA, mỗi bước chồng lấp 2 ký tự nên rút gọn chỉ còn 10 ký tự. Bài toán tìm superstring ngắn nhất lúc này tương đương hoàn toàn với tìm đường đi Hamilton nặng nhất.
+<svg class="ht-graph" viewBox="0 0 640 250" width="100%" style="max-height:280px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị chồng lấp của ABC, BCD, CDE"><defs><marker id="p4-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker><marker id="p4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA5B4"/></marker></defs><path d="M75,108 Q320,230 565,108" fill="none" stroke="#9AA5B4" stroke-width="1.8" marker-end="url(#p4-g)"/><path d="M132,82 L260,82" fill="none" stroke="#1F3A5F" stroke-width="3" marker-end="url(#p4-b)"/><path d="M377,82 L505,82" fill="none" stroke="#1F3A5F" stroke-width="3" marker-end="url(#p4-b)"/><g><circle cx="196" cy="82" r="13" fill="white" stroke="#1F3A5F" stroke-width="1"/><text x="196" y="82" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#1F3A5F">2</text></g><g><circle cx="441" cy="82" r="13" fill="white" stroke="#1F3A5F" stroke-width="1"/><text x="441" y="82" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#1F3A5F">2</text></g><g><circle cx="320" cy="169" r="13" fill="white" stroke="#9AA5B4" stroke-width="1"/><text x="320" y="169" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#5B6673">1</text></g><rect x="20" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="76" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">ABC</text><rect x="265" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="321" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">BCD</text><rect x="510" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="566" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">CDE</text></svg>
+```
+
+Đường đi [ABC → BCD → CDE]{.good} có tổng trọng số 2 + 2 = 4.
+:::
+::: {.column width="42%"}
+- **Đỉnh:** mỗi chuỗi là một đỉnh
+- **Cạnh a → b:** có trọng số `overlap(a, b)` (chỉ vẽ cạnh có trọng số > 0 cho gọn, các cạnh còn lại có trọng số 0)
+- **Một thứ tự ghép** là một đường đi qua mọi đỉnh đúng một lần (**đường đi Hamilton**)
+
+<div class="ht-box"><b>Độ dài superstring</b> = tổng độ dài các chuỗi − tổng trọng số của đường đi.<br>Ví dụ: 9 − 4 = <span class="good">5</span>.</div>
+:::
+::::
+
+<div class="ht-box warn">Superstring ngắn nhất ⇔ <b>đường đi Hamilton có tổng trọng số lớn nhất</b>.</div>
+
+::: {.notes}
+Đây là bước chuyển từ bài toán chuỗi sang bài toán đồ thị. Mỗi chuỗi là một đỉnh. Cạnh từ a sang b có trọng số là overlap(a, b). Trên hình, ta chỉ vẽ các cạnh có trọng số lớn hơn 0 cho gọn; các cạnh còn lại có trọng số 0.
+
+Với ví dụ ABC, BCD, CDE, ta có ba cạnh: ABC sang BCD trọng số 2, BCD sang CDE trọng số 2, và ABC sang CDE trọng số 1 vì hai chuỗi này chung ký tự C.
+
+Mỗi thứ tự ghép tương ứng với một đường đi đi qua mọi đỉnh đúng một lần, gọi là đường đi Hamilton. Độ dài superstring bằng tổng độ dài các chuỗi trừ đi tổng trọng số của đường đi: 9 trừ 4 bằng 5.
+
+Do đó, tìm superstring ngắn nhất tương đương với tìm đường đi Hamilton có tổng trọng số lớn nhất.
 :::
 
-## Thách thức và hai hướng giải {.smaller}
+## Thách thức và hai hướng giải
 
 <span class="ht-step">Phần 1 · Câu hỏi đặt ra</span>
 
-Tìm đường đi Hamilton nặng nhất là bài toán [NP-khó]{.hl}: số thứ tự ghép là **n!**.
+SCS là bài toán [NP-khó(NP-Hard)]{.hl}. Số thứ tự ghép, tức số đường đi Hamilton, là **n!**.
 
 :::: {.columns}
 ::: {.column width="50%"}
-**n = 5:** 120 thứ tự
+**n = 5:** 120 thứ tự (5!)
 
-**n = 10:** hơn 3,6 triệu thứ tự
+**n = 10:** hơn 3,6 triệu thứ tự (10!)
 
-**n = 20:** khoảng 2,4 × 10¹⁸ thứ tự
+**n = 20:** khoảng 2,4 × 10^18 thứ tự (20!)
 :::
 ::: {.column width="50%"}
 ::: {.fragment}
-Hai hướng sẽ so sánh theo cùng tiêu chí:
+Ta sẽ so sánh hai hướng giải theo cùng một tiêu chí:
 
-1. **Greedy:** chốt dần cạnh nặng nhất. [Nhanh]{.good}, nhưng có thể không tối ưu.
-2. **Đường đi Hamilton (vét cạn):** thử mọi thứ tự. [Luôn tối ưu]{.good}, nhưng bùng nổ giai thừa.
+1. **Greedy:** lần lượt chọn cặp có overlap lớn nhất. [Chạy nhanh, xử lý được nhiều chuỗi]{.good}, nhưng không đảm bảo kết quả tối ưu.
+2. **Đường đi Hamilton (vét cạn):** thử mọi thứ tự. [Luôn cho kết quả tối ưu]{.good}, nhưng chỉ dùng được khi n nhỏ.
 :::
 :::
 ::::
@@ -302,5 +423,11 @@ Hai hướng sẽ so sánh theo cùng tiêu chí:
 <div class="ht-box">Phần tiếp theo: <b>trace bằng tay</b> cả hai cách trên cùng một ví dụ.</div>
 
 ::: {.notes}
+
 Tìm đường đi Hamilton nặng nhất là bài toán NP-khó. Số thứ tự ghép là n giai thừa: với 5 chuỗi là 120, với 10 chuỗi là hơn 3,6 triệu, và với 20 chuỗi đã là khoảng 2,4 nhân 10 mũ 18. Vì vậy có hai hướng. Greedy chốt dần cạnh nặng nhất nên rất nhanh nhưng không đảm bảo tối ưu. Đường đi Hamilton vét cạn thử mọi thứ tự nên luôn tối ưu nhưng thời gian bùng nổ. Phần tiếp theo sẽ trace bằng tay cả hai cách trên cùng một ví dụ để thấy rõ sự đánh đổi này.
+SCS là bài toán NP-khó. Số thứ tự ghép, cũng là số đường đi Hamilton, là n giai thừa. Với 5 chuỗi là 120 thứ tự, với 10 chuỗi là hơn 3,6 triệu, và với 20 chuỗi đã lên tới khoảng 2,4 nhân 10 mũ 18.
+
+Vì vậy ta xét hai hướng giải. Thứ nhất là Greedy: mỗi bước chọn cặp có overlap lớn nhất, nên chạy rất nhanh nhưng không đảm bảo kết quả tối ưu. Thứ hai là vét cạn trên đường đi Hamilton: thử mọi thứ tự nên luôn cho kết quả tối ưu, nhưng thời gian tăng giai thừa nên chỉ dùng được khi số chuỗi nhỏ.
+
+Phần tiếp theo sẽ trace bằng tay cả hai cách trên cùng một ví dụ để thấy rõ sự đánh đổi này.
 :::
