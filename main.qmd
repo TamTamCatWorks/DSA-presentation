@@ -3,6 +3,7 @@ title: "Shortest Common Superstring"
 subtitle: "and Its Applications"
 author: "Team 8"
 format: 
+  docx: default
   revealjs: 
     theme: [default, uet.scss]
     width: 1920
