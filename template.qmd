@@ -1,0 +1,42 @@
+---
+title: "Biology to Bioinformatics: Modeled and Computed"
+subtitle: |
+  University of Engineering and Technology\
+  VIETNAM NATIONAL UNIVERSITY HANOI
+format: uet-revealjs
+---
+
+## Outline
+
+|     |                                              |
+|-----|----------------------------------------------|
+| 1   | Central Dogma: Classical & Modern Perspectives |
+| 2   | Biological entities & their data             |
+| 3   | Applications of ML techniques                |
+| 4   | NCBI mini-tutorial & Data Accessibility      |
+
+# Central Dogma: Classical & Modern Perspectives
+
+## Central Dogma: Classically Described
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+- Proposed by Francis Crick in 1958
+- Describes the flow of genetic information
+    - DNA → DNA (Replication)
+    - DNA → RNA (Transcription)
+    - RNA → Protein (Translation)
+
+> “Once genetic information has passed into a protein, it cannot get out again”
+
+:::
+
+::: {.column width="45%"}
+
+Figure goes here.
+
+:::
+
+::::

@@ -2,8 +2,16 @@
 title: "Shortest Common Superstring"
 subtitle: "and Its Applications"
 author: "Team 8"
-format: revealjs
+format: 
+  revealjs: 
+    theme: [default, uet.scss]
+    width: 1920
+    height: 1080
+    margin: 0
+    center: false
+    slide-level: 2
 bibliography: references.bib
+
 ---
 
 {{< include slides/01-problem-idea.qmd >}}
