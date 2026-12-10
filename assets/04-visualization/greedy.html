@@ -114,12 +114,25 @@ const toggle=()=>timer?stop():play();
   Object.entries(nx.v).forEach(([k,x])=>{if(!h.has(k))n+=Math.ceil((18+JSON.stringify(x).length)/70);});mx=Math.max(mx,n);});
  const H=Math.ceil(mx*lh+2);vars.style.height=H+"px";if(D.tall)code.style.height=(300+7+H)+"px";}
 rng.max=D.steps.length-1;rng.oninput=()=>{stop();show(+rng.value);};
-spd.onchange=()=>{if(timer){stop();play();}};
+spd.onchange=()=>{if(timer){stop();play();}root.focus();};
 root.querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="pp")return toggle();stop();show(a==="first"?0:a==="last"?1e9:a==="nbp"?nextBp():a==="pbp"?prevBp():i+(a==="next"?1:-1));root.focus();});
-root.addEventListener("keydown",e=>{const m={" ":toggle,ArrowRight:()=>{stop();show(i+1)},ArrowLeft:()=>{stop();show(i-1)},Home:()=>{stop();show(0)},End:()=>{stop();show(1e9)},m:()=>{stop();show(nextBp())},M:()=>{stop();show(prevBp())}}[e.key];
+root.addEventListener("keydown",e=>{if(e.target.closest("select")){e.stopPropagation();return;}const m={" ":toggle,ArrowRight:()=>{stop();show(i+1)},ArrowLeft:()=>{stop();show(i-1)},Home:()=>{stop();show(0)},End:()=>{stop();show(1e9)},m:()=>{stop();show(nextBp())},M:()=>{stop();show(prevBp())}}[e.key];
  if(m){m();e.preventDefault();e.stopPropagation();}},true);
-root.addEventListener("click",()=>root.focus());
-addEventListener("load",()=>{if(window.Reveal&&Reveal.on)Reveal.on("slidechanged",()=>{stop();show(i);});});
+root.addEventListener("click",e=>{if(!e.target.closest("select"))root.focus();});
+// ---- tự co vừa slide: scale theo kích thước (chưa bị Reveal scale) của <section> chứa widget ----
+function fit(){
+ const sl=root.closest("section");if(!sl)return;
+ const cw=sl.clientWidth,ch=sl.clientHeight;if(!cw||!ch)return;          // slide đang ẩn
+ let top=0,e=root;while(e&&e!==sl&&e.offsetParent){top+=e.offsetTop;e=e.offsetParent;}
+ if(e!==sl)top=0;
+ const W=root.offsetWidth,H=root.offsetHeight,k=Math.max(.35,Math.min(1,cw/W,(ch-top-40)/H));
+ root.style.transformOrigin="0 0";root.style.transform=k<1?`scale(${k})`:"";
+ root.style.marginRight=-(W*(1-k))+"px";root.style.marginBottom=-(H*(1-k))+"px";}
+function fitAll(){fit();setTimeout(fit,200);}
+addEventListener("load",()=>{fitAll();
+ if(window.Reveal&&Reveal.on){Reveal.on("slidechanged",()=>{stop();show(i);fitAll();});Reveal.on("ready",fitAll);Reveal.on("resize",fit);}
+ const sl=root.closest("section");if(sl&&window.ResizeObserver)new ResizeObserver(fit).observe(sl);});
+fit();
 show(0);
 })();
 </script></div>
