@@ -48,11 +48,11 @@ bibliography: references.bib
 
 ---
 
-# ý tưởng bài toán
+# Ý tưởng bài toán
 
 {{< include slides/01-problem-idea.qmd >}}
 
-# Minh họa
+# Minh họa từng bước
 
 {{< include slides/02-hand-trace.qmd >}}
 
