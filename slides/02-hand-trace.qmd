@@ -1,8 +1,8 @@
 ## Ví dụ minh hoạ
 
-Trace bằng tay
+Minh họa tay
 
-**Đầu vào**: `AAA` `AAB` `ABB` `BBB` `BBA`
+**Đầu vào**: [`AAA`, `AAB`, `ABB`, `BBB`, `BBA`]
 
 **Đầu ra:** chuỗi ngắn nhất chứa cả 5 chuỗi như chuỗi con **liền nhau**.
 
@@ -17,10 +17,14 @@ Lộ trình (mỗi cách giải xét **logic, trace, điểm mạnh, điểm y�
 
 ## A · Tính overlap(a, b)
 
+::: {style="font-size: 0.75em;"}
 Phần A · Nền tảng chung: overlap và đồ thị
 
 `overlap(a, b)` = độ dài **hậu tố dài nhất của a** trùng với **tiền tố của b** (tối thiểu l = 1). Thử l từ lớn xuống nhỏ, gặp khớp thì dừng.
 
+:::: {.columns}
+
+::: {.column width="48%"}
 **AAB → ABB**
 
 | k | hậu tố của AAB | tiền tố của ABB | |
@@ -29,7 +33,12 @@ Phần A · Nền tảng chung: overlap và đồ thị
 | 2 | `AB` | `AB` | khớp |
 
 overlap = 2
+:::
 
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
 **ABB → AAB** (đảo chiều)
 
 | k | hậu tố của ABB | tiền tố của AAB | |
@@ -39,13 +48,18 @@ overlap = 2
 | 1 | `B` | `A` | lệch |
 
 overlap = 0
+:::
+
+::::
 
 > Đảo chiều: overlap(a, b) ≠ overlap(b, a), nên phải xét **cặp có hướng**.
+:::
 
 ---
 
 ## A · Bảng overlap của 20 cặp
 
+::: {style="font-size: 0.7em;"}
 Hàng = chuỗi **đứng trước**, cột = chuỗi **đứng sau**.
 
 | a → b   | AAA | AAB | ABB | BBB | BBA |
@@ -56,11 +70,12 @@ Hàng = chuỗi **đứng trước**, cột = chuỗi **đứng sau**.
 | **BBB** | 0   | 0   | 0   | –   | 2   |
 | **BBA** | 1   | 1   | 1   | 0   | –   |
 
-- 5 cặp có overlap **2** (ô xanh)
+- 5 cặp có overlap **2** 
 - 6 cặp có overlap 1
 - Còn lại là 0
 
 > Bảng này chính là **ma trận kề** của đồ thị chồng lấp ở slide sau.
+:::
 
 ---
 
@@ -68,8 +83,6 @@ Hàng = chuỗi **đứng trước**, cột = chuỗi **đứng sau**.
 
 - **Đỉnh:** mỗi chuỗi
 - **Cạnh a → b:** trọng số `overlap(a, b)`, chỉ vẽ cạnh > 0
-- Cạnh xanh: trọng số 2.
-- Cạnh xám: trọng số 1.
 
 > Ghép a ngay trước b thì **tiết kiệm** được overlap(a, b) ký tự, là trọng số cạnh a → b.
 
@@ -77,6 +90,7 @@ Hàng = chuỗi **đứng trước**, cột = chuỗi **đứng sau**.
 
 ## B · Logic của greedy
 
+::: {style="font-size: 0.72em;"}
 Phần B · Greedy heuristic
 
 **Mỗi vòng:**
@@ -94,11 +108,14 @@ Nếu **hoà**: giữ **cặp được duyệt tới đầu tiên** (so sánh `>
 **Vì sao có thể sai:** chỉ nhìn lợi ích trước mắt, không biết lựa chọn này chặn mất cạnh nào về sau.
 
 > **Trên đồ thị:** chọn cạnh nặng nhất, co hai đỉnh thành một.
+:::
 
 ---
 
-## B · Vòng 1/4: gộp AAA + AAB
+## B · Vòng 1/4: gộp AAA + AAB {.smaller}
+:::: {.columns}
 
+::: {.column width="46%"}
 Danh sách: [`AAA`, `AAB`, `ABB`, `BBB`, `BBA`]
 
 **Ứng viên:** 5 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
@@ -109,11 +126,22 @@ Danh sách: [`AAA`, `AAB`, `ABB`, `BBB`, `BBA`]
 
 Danh sách mới: [`ABB`, `BBB`, `BBA`, `AAAB`]  
 Tổng độ dài: 15 → 13 (tiết kiệm 2, cộng dồn 2)
+:::
+
+::: {.column width="54%"}
+![](/assets/02-hand-trace/1.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 255px;"}
+
+![](/assets/02-hand-trace/2.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 255px;"}
+:::
+
+::::
 
 ---
 
-## B · Vòng 2/4: gộp ABB + BBB
+## B · Vòng 2/4: gộp ABB + BBB {.smaller}
+:::: {.columns}
 
+::: {.column width="46%"}
 Danh sách: [`ABB`, `BBB`, `BBA`, `AAAB`]
 
 **Ứng viên:** 4 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
@@ -124,11 +152,22 @@ Danh sách: [`ABB`, `BBB`, `BBA`, `AAAB`]
 
 Danh sách mới: [`BBA`, `AAAB`, `ABBB`]  
 Tổng độ dài: 13 → 11 (tiết kiệm 2, cộng dồn 4)
+:::
+
+::: {.column width="54%"}
+![](/assets/02-hand-trace/3.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 255px;"}
+
+![](/assets/02-hand-trace/4.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 255px;"}
+:::
+
+::::
 
 ---
 
-## B · Vòng 3/4: gộp AAAB + ABBB
+## B · Vòng 3/4: gộp AAAB + ABBB {.smaller}
+:::: {.columns}
 
+::: {.column width="46%"}
 Danh sách: [`BBA`, `AAAB`, `ABBB`]
 
 **Ứng viên:** 2 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
@@ -139,11 +178,22 @@ Danh sách: [`BBA`, `AAAB`, `ABBB`]
 
 Danh sách mới: [`BBA`, `AAABBB`]  
 Tổng độ dài: 11 → 9 (tiết kiệm 2, cộng dồn 6)
+:::
+
+::: {.column width="54%"}
+![](/assets/02-hand-trace/5.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 255px;"}
+
+![](/assets/02-hand-trace/6.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 255px;"}
+:::
+
+::::
 
 ---
 
-## B · Vòng 4/4: gộp AAABBB + BBA
+## B · Vòng 4/4: gộp AAABBB + BBA {.smaller}
+:::: {.columns}
 
+::: {.column width="46%"}
 Danh sách: [`BBA`, `AAABBB`]
 
 **Ứng viên:** cạnh nặng nhất, trọng số 2
@@ -154,11 +204,21 @@ Danh sách: [`BBA`, `AAABBB`]
 
 Danh sách mới: [`AAABBBA`]  
 Tổng độ dài: 9 → 7 (tiết kiệm 2, cộng dồn 8)
+:::
+
+::: {.column width="54%"}
+![](/assets/02-hand-trace/7.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 255px;"}
+
+![](/assets/02-hand-trace/8.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 255px;"}
+:::
+
+::::
 
 ---
 
 ## B · Kết quả: `AAABBBA` (7 ký tự)
 
+::: {style="font-size: 0.7em;"}
 Mỗi chuỗi đầu vào nằm liền trong kết quả
 
 Mỗi vòng tiết kiệm 2, tổng 8: 15 − 8 = **7**.
@@ -173,12 +233,14 @@ Mỗi vòng tiết kiệm 2, tổng 8: 15 − 8 = **7**.
 
 - Tối đa n − 1 vòng, ví dụ này cần đúng 4 vòng.
 - Mỗi vòng xét lại mọi cặp còn lại: 20 + 12 + 6 + 2 = **40** lần tính overlap.
+:::
 
 ---
 
 ## B · Điểm yếu 1: đổi thứ tự → 9
 
-Cùng 5 chuỗi, chỉ đổi chỗ BBA và BBB: `AAA` `AAB` `ABB` `BBA` `BBB`
+::: {style="font-size: 0.85em;"}
+Cùng 5 chuỗi, chỉ đổi chỗ BBA và BBB: [`AAA`, `AAB`, `ABB`, `BBA`, `BBB`]
 
 1. AAA + AAB → **AAAB**
 2. ABB + BBA → **ABBA**
@@ -189,61 +251,101 @@ Còn lại [`BBB`, `AAABBA`]: **không còn cặp nào có overlap ≥ 1** → n
 `BBBAAABBA` (9 ký tự)
 
 > Vòng 2 hoà, chọn ABB → BBA nên **BBB bị cô lập**. Nét đứt thể hiện cạnh tối ưu bị bỏ lỡ.
+:::
 
 ---
 
 ## B · Điểm yếu 2: không hoà vẫn sai
 
-Ví dụ khác: `ABCD` `CDBC` `BCDA`
+::: {style="font-size: 0.8em;"}
+Ví dụ khác: [`ABCD`, `CDBC`, `BCDA`]
 
 **Đồ thị chồng lấp**  
 Cạnh nặng nhất duy nhất: ABCD → BCDA = **3**.
 
+:::: {.columns}
+
+::: {.column width="48%"}
 **Greedy** chọn cạnh 3 trước  
 `CDBCABCDA` (9 ký tự)
+:::
 
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
 **Hamilton tối ưu:** 2 + 2 = 4  
 `ABCDBCDA` (8 ký tự)
+:::
+
+::::
 
 > Lấy cạnh 3 "tham" trước đã chặn mất hai cạnh 2. Tổng 3 < 2 + 2 = 4, nên greedy dài hơn tối ưu 1 ký tự.
 
 > Thuật toán sử dụng đường đi Hamilton sẽ được đề cập ngay sau đây.
+:::
 
 ---
 
 ## B · Greedy: mạnh và yếu
 
+::: {style="font-size: 0.75em;"}
+:::: {.columns}
+
+::: {.column width="48%"}
 **Điểm mạnh**
 
 - **Đơn giản:** mỗi vòng chỉ chọn cạnh nặng nhất.
-- **Ít bước:** tối đa n − 1 vòng. Số lần tính overlap: (n³ − n)/3. Ta được: 40 lần (n = 5) và 168 lần (n = 8).
+- **Ít bước:** tối đa n − 1 vòng. Số lần tính overlap: (n³ − n)/3.
 - **Dùng được khi n lớn:** thời gian đa thức, nên các trình lắp ráp đầu tiên dùng greedy.
+:::
 
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
 **Điểm yếu**
 
 - **Không đảm bảo tối ưu:** 9 so với 7 (AAA/BBB, có hoà), 9 so với 8 (ABCD).
 - **Phụ thuộc thứ tự đầu vào** và cách phá hoà.
 - **Chỉ nhìn trước mắt:** cạnh 3 chặn mất hai cạnh 2 (ABCD).
+:::
+
+::::
 
 > Greedy đổi **đảm bảo tối ưu** lấy **tốc độ**.
+:::
 
 ---
 
 ## C · Logic: đường đi Hamilton
 
+::: {style="font-size: 0.8em;"}
 Phần C · Đường đi Hamilton (vét cạn)
 
 Một **thứ tự ghép** = một **đường đi qua mọi đỉnh đúng một lần**.
 
+:::: {.columns}
+
+::: {.column width="48%"}
 **Thứ tự 1:** BBA → AAA → AAB → ABB → BBB  
 Trọng số: 1 + 2 + 2 + 2 = 7  
 `BBAAABBB` (8 ký tự)
+:::
 
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
 **Thứ tự 2:** AAA → AAB → ABB → BBB → BBA  
 Trọng số: 2 + 2 + 2 + 2 = 8  
 `AAABBBA` (7 ký tự)
+:::
+
+::::
 
 > **Độ dài = 15 − tổng trọng số đường đi.** Ngắn nhất ⇔ đường đi Hamilton **nặng nhất**.
+:::
 
 ---
 
@@ -255,25 +357,38 @@ Ngắn nhất là 7 ký tự, và chỉ **1/120** thứ tự đạt được: AA
 
 **Chi phí:** overlap chỉ tính **20 lần** (dựng bảng), nhưng phải cộng trọng số cho **120 đường đi** × 4 cạnh = 480 phép cộng.
 
-> Luôn đúng nhưng **bùng nổ giai thừa**. SCS đã được chứng minh là NP-khó [Gallant et al., 1980], nên không kỳ vọng có thuật toán chính xác nhanh cho n lớn.
+> Luôn đúng nhưng **bùng nổ giai thừa**. SCS đã được chứng minh là NP-khó nên không kỳ vọng có thuật toán chính xác nhanh cho n lớn.
 
 ---
 
 ## C · Hamilton: mạnh và yếu
 
+::: {style="font-size: 0.72em;"}
+:::: {.columns}
+
+::: {.column width="48%"}
 **Điểm mạnh**
 
 - **Luôn tối ưu:** 7 (AAA/BBB), 8 (ABCD).
 - **Độ dài luôn tối ưu dù đổi thứ tự đầu vào**; luật phá hoà chỉ quyết định chọn chuỗi nào trong các nghiệm cùng độ dài.
 - **Dễ chứng minh đúng:** thử hết rồi lấy ngắn nhất.
+:::
 
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
 **Điểm yếu**
 
-- **Bùng nổ giai thừa:** overlap chỉ tính n(n − 1) lần, nhưng phải duyệt n! đường đi, mỗi đường cộng n − 1 trọng số. n = 5: 120 đường (480 phép cộng); n = 8: 40.320 đường (282.240 phép cộng).
-- **NP-khó:** DP bitmask giảm còn 2ⁿ·n² nhưng vẫn là hàm mũ.
+- **Bùng nổ giai thừa:** overlap chỉ tính n(n − 1) lần, nhưng phải duyệt n! đường đi, mỗi đường cộng n − 1 trọng số.
+- **NP-khó:** đã được chứng minh.
 - **Không dùng được** với dữ liệu thật (kích cỡ rất lớn).
+:::
+
+::::
 
 > **Đảm bảo tối ưu** đổi lấy **thời gian bùng nổ**: ngược lại hoàn toàn với greedy.
+:::
 
 ---
 
@@ -293,6 +408,7 @@ Cũng ra 7 ký tự.
 
 ## D · So sánh theo cùng tiêu chí
 
+::: {style="font-size: 0.7em;"}
 | Tiêu chí | Greedy | Hamilton |
 |:--|:--|:--|
 | **Logic** | Gộp cặp overlap lớn nhất | Duyệt mọi đường đi Hamilton |
@@ -305,3 +421,4 @@ Cũng ra 7 ký tự.
 | **Điểm mạnh** | Nhanh, đơn giản | Luôn tối ưu |
 | **Điểm yếu** | Có thể không tối ưu | n! (NP-khó) |
 | Dùng khi n lớn? | Có | Không |
+:::
