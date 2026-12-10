@@ -105,3 +105,29 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
 /* outline-style tables */
 .reveal table { width: 70%; margin: 0 auto; border: 2px solid #9db5de; }
 .reveal table th, .reveal table td { border: 2px solid #9db5de; padding: 14px 28px; font-weight: 700; }
+
+/* full-height 3:2 stage, centred; children are placed in % of it */
+.reveal .slides .stage {
+  position: absolute;
+  top: 0;
+  left: calc((var(--slide-width) - var(--slide-height) * 1.5) / 2);
+  width: calc(var(--slide-height) * 1.5);
+  height: var(--slide-height);
+}
+.reveal .slides .stage > img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.reveal .slides .stage > .label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: calc(var(--slide-height) * 0.04);
+  background: #fff;
+  padding: 2px 12px;
+}
+
+/* untitled slides: no stray title rule */
+.reveal .slides section.slide > h2:empty { display: none; }

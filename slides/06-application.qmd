@@ -6,29 +6,36 @@
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
-<img data-id="cell" src="../assets/06-application/cell.svg" style="position:absolute; left:0.0px; top:0.0px; width:1050.0px; height:700.0px; max-width:none; max-height:none; margin:0; opacity:1;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="position:absolute; left:512.5px; top:271.7px; width:175.0px; height:116.7px; max-width:none; max-height:none; margin:0; opacity:1;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="position:absolute; left:608.2px; top:327.7px; width:21.9px; height:14.6px; max-width:none; max-height:none; margin:0; opacity:0;">
-<div data-id="label" style="position:absolute; left:0; bottom:0; font-size:28px; background:#fff; padding:2px 12px;">A cell</div>
+<div class="stage">
+<img data-id="cell" src="../assets/06-application/cell.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:48.81%; top:38.81%; width:16.67%; height:16.67%; opacity:1;">
+<img data-id="dna" src="../assets/06-application/dna.svg" style="left:57.92%; top:46.81%; width:2.09%; height:2.09%; opacity:0;">
+<div data-id="label" class="label">A cell</div>
+</div>
 ```
 
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
-<img data-id="cell" src="../assets/06-application/cell.svg" style="position:absolute; left:-3075.0px; top:-1630.0px; width:6300.0px; height:4200.0px; max-width:none; max-height:none; margin:0; opacity:1;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="position:absolute; left:0.0px; top:0.0px; width:1050.0px; height:700.0px; max-width:none; max-height:none; margin:0; opacity:1;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="position:absolute; left:574.4px; top:336.3px; width:131.2px; height:87.5px; max-width:none; max-height:none; margin:0; opacity:0;">
-<div data-id="label" style="position:absolute; left:0; bottom:0; font-size:28px; background:#fff; padding:2px 12px;">Chromosomes in the nucleus</div>
+<div class="stage">
+<img data-id="cell" src="../assets/06-application/cell.svg" style="left:-292.86%; top:-232.86%; width:600%; height:600%; opacity:1;">
+<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<img data-id="dna" src="../assets/06-application/dna.svg" style="left:54.7%; top:48.04%; width:12.5%; height:12.5%; opacity:0;">
+<div data-id="label" class="label">Chromosomes in the nucleus</div>
+</div>
 ```
 
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
-<img data-id="cell" src="../assets/06-application/cell.svg" style="position:absolute; left:-29195.0px; top:-15730.0px; width:50400.0px; height:33600.0px; max-width:none; max-height:none; margin:0; opacity:0;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="position:absolute; left:-4595.0px; top:-2690.0px; width:8400.0px; height:5600.0px; max-width:none; max-height:none; margin:0; opacity:0;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="position:absolute; left:0.0px; top:0.0px; width:1050.0px; height:700.0px; max-width:none; max-height:none; margin:0; opacity:1;">
-<div data-id="label" style="position:absolute; left:0; bottom:0; font-size:28px; background:#fff; padding:2px 12px;">DNA</div>
+<div class="stage">
+<img data-id="cell" src="../assets/06-application/cell.svg" style="left:-2780.48%; top:-2247.14%; width:4800%; height:4800%; opacity:0;">
+<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:-437.62%; top:-384.29%; width:800%; height:800%; opacity:0;">
+<img data-id="dna" src="../assets/06-application/dna.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<div data-id="label" class="label">DNA</div>
+</div>
 ```
+
 
 ## Assembly of a Virus
 
