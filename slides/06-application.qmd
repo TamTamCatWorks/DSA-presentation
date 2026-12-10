@@ -34,6 +34,68 @@
 </div>
 ```
 
+## {auto-animate="true" auto-animate-duration="1.5"}
+
+```{=html}
+<div class="stage">
+<img data-id="dna" src="assets/06-application/dna.svg" style="left:-95.24%; top:-66.67%; width:285.71%; height:285.71%; opacity:0;">
+<img data-id="helix" src="assets/06-application/helix.svg" style="left:11.90%; top:10%; width:28.57%; height:28.57%; opacity:0;">
+<img data-id="read-0-0" src="assets/06-application/read-0-0.svg" style="left:11.90%; top:21.43%; width:21.33%; height:8.86%; opacity:1;">
+<img data-id="read-0-1" src="assets/06-application/read-0-1.svg" style="left:33.24%; top:21.43%; width:18.29%; height:8.86%; opacity:1;">
+<img data-id="read-0-2" src="assets/06-application/read-0-2.svg" style="left:51.52%; top:21.43%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-0-3" src="assets/06-application/read-0-3.svg" style="left:71.33%; top:21.43%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-0" src="assets/06-application/read-1-0.svg" style="left:11.90%; top:44.29%; width:13.71%; height:8.86%; opacity:1;">
+<img data-id="read-1-1" src="assets/06-application/read-1-1.svg" style="left:25.62%; top:44.29%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-2" src="assets/06-application/read-1-2.svg" style="left:42.38%; top:44.29%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-1-3" src="assets/06-application/read-1-3.svg" style="left:62.19%; top:44.29%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-0" src="assets/06-application/read-2-0.svg" style="left:11.90%; top:67.14%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:37.81%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:57.62%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:77.43%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
+<div data-id="label" class="label">Many copies of the DNA</div>
+</div>
+```
+
+## {auto-animate="true" auto-animate-duration="1.5"}
+
+```{=html}
+<div class="stage">
+<img data-id="read-0-0" src="assets/06-application/read-0-0.svg" style="left:7.05%; top:21.43%; width:21.33%; height:8.86%; opacity:1;">
+<img data-id="read-0-1" src="assets/06-application/read-0-1.svg" style="left:31.62%; top:21.43%; width:18.29%; height:8.86%; opacity:1;">
+<img data-id="read-0-2" src="assets/06-application/read-0-2.svg" style="left:53.14%; top:21.43%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-0-3" src="assets/06-application/read-0-3.svg" style="left:76.19%; top:21.43%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-0" src="assets/06-application/read-1-0.svg" style="left:7.05%; top:44.29%; width:13.71%; height:8.86%; opacity:1;">
+<img data-id="read-1-1" src="assets/06-application/read-1-1.svg" style="left:24.00%; top:44.29%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-2" src="assets/06-application/read-1-2.svg" style="left:44.00%; top:44.29%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-1-3" src="assets/06-application/read-1-3.svg" style="left:67.05%; top:44.29%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-0" src="assets/06-application/read-2-0.svg" style="left:7.05%; top:67.14%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:36.19%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:59.24%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:82.29%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
+<div data-id="label" class="label">Each copy breaks at different places</div>
+</div>
+```
+
+## {auto-animate="true" auto-animate-duration="1.5"}
+
+```{=html}
+<div class="stage">
+<img data-id="read-0-0" src="assets/06-application/read-0-0.svg" style="left:74.10%; top:5.57%; width:21.33%; height:8.86%; opacity:1;">
+<img data-id="read-0-1" src="assets/06-application/read-0-1.svg" style="left:42.10%; top:6.29%; width:18.29%; height:8.86%; opacity:1;">
+<img data-id="read-0-2" src="assets/06-application/read-0-2.svg" style="left:72.48%; top:27.57%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-0-3" src="assets/06-application/read-0-3.svg" style="left:42.86%; top:52.00%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-0" src="assets/06-application/read-1-0.svg" style="left:12.00%; top:66.00%; width:13.71%; height:8.86%; opacity:1;">
+<img data-id="read-1-1" src="assets/06-application/read-1-1.svg" style="left:9.33%; top:50.43%; width:16.76%; height:8.86%; opacity:1;">
+<img data-id="read-1-2" src="assets/06-application/read-1-2.svg" style="left:9.52%; top:11.86%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-1-3" src="assets/06-application/read-1-3.svg" style="left:69.52%; top:48.43%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-0" src="assets/06-application/read-2-0.svg" style="left:39.14%; top:30.29%; width:25.90%; height:8.86%; opacity:1;">
+<img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:8.67%; top:30.00%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:42.76%; top:67.43%; width:19.81%; height:8.86%; opacity:1;">
+<img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:78.57%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
+<div data-id="label" class="label">Reads: short fragments, original order unknown</div>
+</div>
+```
+
 
 ## Assembly of a Virus
 
