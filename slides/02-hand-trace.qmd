@@ -1,44 +1,10 @@
-## Ví dụ minh hoạ {.smaller}
+## Ví dụ minh hoạ
 
-```{=html}
-<style>
-.hl { color:#B8460F; font-weight:700; }
-.good { color:#1F5FBF; font-weight:700; }
-.ht-str { display:inline-block; font-family:"Courier New",monospace; font-weight:700; background:#E4E9F3; border:1.5px solid #9FB0D3; border-radius:8px; padding:2px 12px; margin:2px 3px; }
-.ht-chip { display:inline-block; font-family:"Courier New",monospace; font-weight:700; font-size:0.82em; color:#1F5FBF; border:1.5px solid #1F5FBF; border-radius:999px; padding:1px 10px; margin:3px 2px; }
-.ht-chip.on { color:white; background:#B8460F; border-color:#B8460F; }
-.ht-aln { font-family:"Courier New",monospace; font-weight:700; font-size:1.15em; line-height:1.25; display:inline-block; background:#F6F7F9; border-radius:10px; padding:8px 20px; margin:4px 0; vertical-align:middle; }
-.ht-aln .row { display:block; white-space:pre; }
-.ht-aln .ov { background:#FBE3D3; color:#8F3508; border-radius:3px; }
-.ht-aln .res { border-top:2px solid #1B2430; margin-top:3px; padding-top:2px; color:#1F5FBF; }
-.ht-aln .top { border-bottom:2px solid #1B2430; margin-bottom:3px; padding-bottom:2px; color:#1F5FBF; }
-.ht-graph { display:block; margin:0 auto; }
-.ht-step { font-size:0.62em; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B8460F; }
-.ht-box { background:#F6F7F9; border-left:4px solid #1F5FBF; border-radius:6px; padding:8px 14px; margin-top:8px; }
-.ht-box.warn { border-left-color:#B8460F; }
-.ht-ok { color:#1E7A3C; font-weight:700; } .ht-no { color:#B42318; font-weight:700; }
-.reveal table.ht-ov td, .reveal table.ht-ov th { padding:4px 14px; font-family:"Courier New",monospace; font-weight:700; }
-.reveal table.ht-ov td.two { background:#DCE6F7; color:#1F5FBF; }
-.reveal table.ht-ov td.dash { color:#B5BCC6; }
-.reveal table.ht-ov td.zero { color:#9AA4B1; font-weight:400; }
-.reveal pre.ht-code, .reveal div.sourceCode.ht-code pre { font-size:0.52em; line-height:1.3; margin:4px 0; }
-.reveal div.sourceCode.ht-code { margin:4px 0; }
-</style>
-```
+Trace bằng tay
 
-<span class="ht-step">Trace bằng tay</span>
+**Đầu vào**: `AAA` `AAB` `ABB` `BBB` `BBA`
 
-**Đầu vào**: <span class="ht-str">AAA</span> <span class="ht-str">AAB</span> <span class="ht-str">ABB</span> <span class="ht-str">BBB</span> <span class="ht-str">BBA</span>
-
-**Đầu ra:** chuỗi ngắn nhất chứa cả 5 chuỗi như chuỗi con **liền nhau**. 
-
-**Cách ngây thơ:** nối thẳng, không chồng lấp
-
-<span class="ht-aln"><span style="color:#1F5FBF">AAA</span><span style="color:#B8460F">AAB</span><span style="color:#1F5FBF">ABB</span><span style="color:#B8460F">BBB</span><span style="color:#1F5FBF">BBA</span></span> → [15 ký tự]{.hl}
-
-Muốn ngắn hơn: cho đuôi chuỗi trước **chồng lên** đầu chuỗi sau.
-
-Giả định: không chuỗi nào nằm trọn trong chuỗi khác.
+**Đầu ra:** chuỗi ngắn nhất chứa cả 5 chuỗi như chuỗi con **liền nhau**.
 
 Lộ trình (mỗi cách giải xét **logic, trace, điểm mạnh, điểm yếu**):
 
@@ -47,99 +13,72 @@ Lộ trình (mỗi cách giải xét **logic, trace, điểm mạnh, điểm y�
 3. Phần C: **Đường đi Hamilton** (cách tìm **chính xác**)
 4. Phần D: So sánh hai cách theo cùng tiêu chí
 
-::: {.notes}
-Giới thiệu ví dụ: 5 chuỗi độ dài 3, lấy đúng từ bài giảng của Ben Langmead. Nối thẳng thì được 15 ký tự. Mục tiêu là chồng các chuỗi lên nhau để ngắn hơn. Phần trace dùng code greedy của Langmead. Đầu tiên là nền tảng chung (overlap, đồ thị). Sau đó là greedy, rồi đường đi Hamilton (vét cạn). Với mỗi cách ta xét cùng bốn tiêu chí: logic, trace, điểm mạnh, điểm yếu, và cuối cùng so sánh. Giả định đi kèm: không chuỗi nào là chuỗi con của chuỗi khác, vì nếu có thì phải loại trước.
-:::
+---
 
-## A · Tính overlap(a, b) {.smaller}
+## A · Tính overlap(a, b)
 
-<span class="ht-step">Phần A · Nền tảng chung: overlap và đồ thị</span>
+Phần A · Nền tảng chung: overlap và đồ thị
 
 `overlap(a, b)` = độ dài **hậu tố dài nhất của a** trùng với **tiền tố của b** (tối thiểu l = 1). Thử l từ lớn xuống nhỏ, gặp khớp thì dừng.
 
-:::: {.columns}
-::: {.column width="50%"}
 **AAB → ABB**
 
 | k | hậu tố của AAB | tiền tố của ABB | |
 |:-:|:-:|:-:|:-:|
-| 3 | `AAB` | `ABB` | [lệch]{.ht-no} |
-| 2 | `AB` | `AB` | [khớp]{.ht-ok} |
+| 3 | `AAB` | `ABB` | lệch |
+| 2 | `AB` | `AB` | khớp |
 
-overlap = [2]{.hl}
+overlap = 2
 
-<span class="ht-aln"><span class="row">A<span class="ov">AB</span></span><span class="row">&nbsp;<span class="ov">AB</span>B</span><span class="row res">AABB</span></span>
-:::
-::: {.column width="50%"}
-::: {.fragment}
 **ABB → AAB** (đảo chiều)
 
 | k | hậu tố của ABB | tiền tố của AAB | |
 |:-:|:-:|:-:|:-:|
-| 3 | `ABB` | `AAB` | [lệch]{.ht-no} |
-| 2 | `BB` | `AA` | [lệch]{.ht-no} |
-| 1 | `B` | `A` | [lệch]{.ht-no} |
+| 3 | `ABB` | `AAB` | lệch |
+| 2 | `BB` | `AA` | lệch |
+| 1 | `B` | `A` | lệch |
 
-overlap = [0]{.hl}
+overlap = 0
 
-<div class="ht-box">Đảo chiều: overlap(a, b) ≠ overlap(b, a), nên phải xét <b>cặp có hướng</b>.</div>
-:::
-:::
-::::
+> Đảo chiều: overlap(a, b) ≠ overlap(b, a), nên phải xét **cặp có hướng**.
 
-::: {.notes}
-Minh hoạ cách tính overlap bằng cách thử từng độ dài l. AAB sang ABB: l = 3 thì AAB khác ABB, l = 2 thì AB trùng AB, nên overlap là 2, ghép được AABB. Đảo chiều, ABB sang AAB: không có l nào khớp, overlap bằng 0. Overlap không đối xứng, nên với n chuỗi có n(n − 1) cặp có hướng, ở đây là 20. Tham số k là overlap tối thiểu, giống tham số min_length trong code của Langmead; ở ví dụ này k = 1.
-:::
+---
 
-## A · Bảng overlap của 20 cặp {.smaller}
+## A · Bảng overlap của 20 cặp
 
-:::: {.columns}
-::: {.column width="60%"}
 Hàng = chuỗi **đứng trước**, cột = chuỗi **đứng sau**.
 
-<table class="ht-ov"><tr><th>a → b</th><th>AAA</th><th>AAB</th><th>ABB</th><th>BBB</th><th>BBA</th></tr><tr><th>AAA</th><td class="dash">–</td><td class="two">2</td><td class="">1</td><td class="zero">0</td><td class="zero">0</td></tr><tr><th>AAB</th><td class="zero">0</td><td class="dash">–</td><td class="two">2</td><td class="">1</td><td class="">1</td></tr><tr><th>ABB</th><td class="zero">0</td><td class="zero">0</td><td class="dash">–</td><td class="two">2</td><td class="two">2</td></tr><tr><th>BBB</th><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="dash">–</td><td class="two">2</td></tr><tr><th>BBA</th><td class="">1</td><td class="">1</td><td class="">1</td><td class="zero">0</td><td class="dash">–</td></tr></table>
-:::
-::: {.column width="40%"}
-- 5 cặp có overlap **2** ([ô xanh]{.good})
+| a → b   | AAA | AAB | ABB | BBB | BBA |
+|:-------:|:---:|:---:|:---:|:---:|:---:|
+| **AAA** | –   | 2   | 1   | 0   | 0   |
+| **AAB** | 0   | –   | 2   | 1   | 1   |
+| **ABB** | 0   | 0   | –   | 2   | 2   |
+| **BBB** | 0   | 0   | 0   | –   | 2   |
+| **BBA** | 1   | 1   | 1   | 0   | –   |
+
+- 5 cặp có overlap **2** (ô xanh)
 - 6 cặp có overlap 1
 - Còn lại là 0
 
-<div class="ht-box">Bảng này chính là <b>ma trận kề</b> của đồ thị chồng lấp ở slide sau.</div>
-:::
-::::
+> Bảng này chính là **ma trận kề** của đồ thị chồng lấp ở slide sau.
 
-::: {.notes}
-Tính overlap cho cả 20 cặp có hướng. Bảng không đối xứng. Năm ô xanh có overlap 2, sáu ô có overlap 1. Mỗi ô khác 0 sẽ thành một cạnh có trọng số trong đồ thị chồng lấp.
-:::
+---
 
-## A · Đồ thị chồng lấp {.smaller}
+## A · Đồ thị chồng lấp
 
-:::: {.columns}
-::: {.column width="62%"}
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:396px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g1-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g1-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M118.0,120.4 Q320.0,100.0 521.0,120.3" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M311.3,38.8 Q261.8,180.1 176.1,296.8" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M337.9,38.4 Q424.2,155.9 473.4,296.2" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M464.5,297.6 Q378.2,180.1 329.0,39.8" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M487.9,297.1 Q506.6,212.6 557.0,151.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g1-g)"/><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g1-b)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g1-b)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g1-b)"/><path d="M572.1,150.9 Q553.4,235.4 503.0,296.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g1-b)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g1-b)"/><g><circle cx="180.7" cy="55.4" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="319.8" cy="110.2" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="319.8" y="110.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="458.9" cy="55.2" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="252.8" cy="174.0" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="252.8" y="174.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="414.9" cy="161.6" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="414.9" y="161.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="545.5" cy="229.6" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="545.5" y="229.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="387.5" cy="174.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="387.5" y="174.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="514.5" cy="218.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="514.5" y="218.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
-:::
-::: {.column width="38%"}
 - **Đỉnh:** mỗi chuỗi
-- **Cạnh a → b:** trọng số `overlap(a, b)`, chỉ vẽ cạnh > 0 
-- [Cạnh xanh]{.good}: trọng số 2. 
+- **Cạnh a → b:** trọng số `overlap(a, b)`, chỉ vẽ cạnh > 0
+- Cạnh xanh: trọng số 2.
 - Cạnh xám: trọng số 1.
 
-<div class="ht-box">Ghép a ngay trước b thì <b>tiết kiệm</b> được overlap(a, b) ký tự, là trọng số cạnh a → b.</div>
-:::
-::::
+> Ghép a ngay trước b thì **tiết kiệm** được overlap(a, b) ký tự, là trọng số cạnh a → b.
 
-::: {.notes}
-Cùng thông tin với bảng, nhưng dưới dạng đồ thị có hướng, có trọng số. Ý nghĩa của trọng số: nếu đặt a ngay trước b, hai chuỗi chồng lên nhau đúng overlap(a, b) ký tự, nên superstring ngắn đi bấy nhiêu. Vị trí 5 đỉnh được giữ cố định trong mọi slide sau để dễ theo dõi.
-:::
+---
 
-## B · Logic của greedy {.smaller}
+## B · Logic của greedy
 
-<span class="ht-step">Phần B · Greedy heuristic</span>
+Phần B · Greedy heuristic
 
-:::: {.columns}
-::: {.column width="52%"}
 **Mỗi vòng:**
 
 1. Tìm cặp (a, b) overlap **lớn nhất** (≥ k).
@@ -149,157 +88,79 @@ Cùng thông tin với bảng, nhưng dưới dạng đồ thị có hướng, c
 Nếu **hoà**: giữ **cặp được duyệt tới đầu tiên** (so sánh `>`).
 
 Ở ví dụ này k = 1.
-:::
-::: {.column width="48%"}
+
 **Vì sao hợp lý:** cạnh nặng nhất tiết kiệm được nhiều ký tự nhất ngay lúc này.
 
 **Vì sao có thể sai:** chỉ nhìn lợi ích trước mắt, không biết lựa chọn này chặn mất cạnh nào về sau.
 
-<div class="ht-box"><b>Trên đồ thị:</b> chọn cạnh nặng nhất, co hai đỉnh thành một.</div>
-:::
-::::
+> **Trên đồ thị:** chọn cạnh nặng nhất, co hai đỉnh thành một.
 
-::: {.notes}
-Thay vì xét cả đường đi, greedy chỉ nhìn lợi ích trước mắt: mỗi vòng gộp cặp chồng lấp nhiều nhất. Trong code của Langmead, hàm pick_maximal_overlap duyệt mọi cặp có hướng và chỉ cập nhật khi overlap lớn hơn hẳn, nên cặp duyệt trước thắng khi hoà. Hàm greedy_scs lặp: bỏ hai chuỗi vừa chọn, thêm chuỗi gộp vào cuối danh sách, cho đến khi không còn overlap từ k trở lên; khi đó các chuỗi còn lại được nối thẳng. Tham số k là overlap tối thiểu; ở đây k = 1. Ba chi tiết này ảnh hưởng tới trace: chuỗi gộp nằm cuối danh sách, cặp duyệt trước thắng khi hoà, và nối thẳng khi hết overlap.
-:::
+---
 
-## B · Vòng 1/4: gộp AAA + AAB {.smaller}
-
-:::: {.columns}
-::: {.column width="55%"}
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:384px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g4-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g4-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M118.0,120.4 Q320.0,100.0 521.0,120.3" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M311.3,38.8 Q261.8,180.1 176.1,296.8" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M337.9,38.4 Q424.2,155.9 473.4,296.2" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M464.5,297.6 Q378.2,180.1 329.0,39.8" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M487.9,297.1 Q506.6,212.6 557.0,151.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g4-g)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g4-b)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g4-b)"/><path d="M572.1,150.9 Q553.4,235.4 503.0,296.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g4-b)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g4-b)"/><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="5" marker-end="url(#g4-o)"/><g><circle cx="180.7" cy="55.4" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="319.8" cy="110.2" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="319.8" y="110.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="458.9" cy="55.2" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="252.8" cy="174.0" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="252.8" y="174.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="414.9" cy="161.6" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="414.9" y="161.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="545.5" cy="229.6" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="545.5" y="229.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="387.5" cy="174.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="387.5" y="174.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="514.5" cy="218.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="514.5" y="218.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
+## B · Vòng 1/4: gộp AAA + AAB
 
 Danh sách: [`AAA`, `AAB`, `ABB`, `BBB`, `BBA`]
-:::
-::: {.column width="45%"}
+
 **Ứng viên:** 5 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
 
-<span class="ht-chip on">AAA → AAB</span> <span class="ht-chip">AAB → ABB</span> <span class="ht-chip">ABB → BBB</span> <span class="ht-chip">ABB → BBA</span> <span class="ht-chip">BBB → BBA</span>
+`AAA → AAB` | `AAB → ABB` | `ABB → BBB` | `ABB → BBA` | `BBB → BBA`
 
-::: {.fragment}
-**Chọn** [AAA → AAB]{.hl}. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
+**Chọn** `AAA → AAB`. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
 
-<span class="ht-aln"><span class="row">A<span class="ov">AA</span></span><span class="row">&nbsp;<span class="ov">AA</span>B</span><span class="row res">AAAB</span></span>
-:::
+Danh sách mới: [`ABB`, `BBB`, `BBA`, `AAAB`]  
+Tổng độ dài: 15 → 13 (tiết kiệm 2, cộng dồn 2)
 
-::: {.fragment}
-Danh sách mới: [`ABB`, `BBB`, `BBA`, `AAAB`]\
-Tổng độ dài: 15 → [13]{.good} (tiết kiệm 2, cộng dồn 2)
-:::
-:::
-::::
+---
 
-::: {.notes}
-Danh sách đầu vào theo thứ tự AAA, AAB, ABB, BBB, BBA. Có năm cạnh cùng trọng số 2. Code duyệt các cặp theo thứ tự danh sách, nên cặp AAA, AAB được gặp đầu tiên và giữ lại. Gộp thành AAAB và đưa xuống cuối danh sách. Tổng độ dài giảm đúng bằng overlap: 15 xuống 13.
-:::
-
-## B · Vòng 2/4: gộp ABB + BBB {.smaller}
-
-:::: {.columns}
-::: {.column width="55%"}
-```{=html}
-<svg class="ht-graph" viewBox="-42 64 713 320" width="100%" style="max-height:384px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g5-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g5-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M487.9,297.1 Q506.6,212.6 557.0,151.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g5-g)"/><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g5-g)"/><path d="M82.3,150.3 Q133.4,212.6 151.9,296.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g5-g)"/><path d="M130.0,148.8 Q283.4,200.4 443.0,297.9" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g5-g)"/><path d="M572.1,150.9 Q553.4,235.4 503.0,296.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g5-b)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g5-b)"/><path d="M130.2,119.2 Q320.0,100.0 521.0,120.3" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g5-b)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#B8460F" stroke-width="5" marker-end="url(#g5-o)"/><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="545.5" cy="229.6" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="545.5" y="229.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="514.5" cy="218.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="514.5" y="218.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="322.8" cy="109.9" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="322.8" y="109.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="125.2" cy="217.9" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="125.2" y="217.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="285.0" cy="211.9" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="285.0" y="211.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text><rect x="-2.4" y="104.0" width="129.6" height="44.0" rx="9" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="white">AAAB</text></svg>
-```
+## B · Vòng 2/4: gộp ABB + BBB
 
 Danh sách: [`ABB`, `BBB`, `BBA`, `AAAB`]
-:::
-::: {.column width="45%"}
+
 **Ứng viên:** 4 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
 
-<span class="ht-chip on">ABB → BBB</span> <span class="ht-chip">ABB → BBA</span> <span class="ht-chip">BBB → BBA</span> <span class="ht-chip">AAAB → ABB</span>
+`ABB → BBB` | `ABB → BBA` | `BBB → BBA` | `AAAB → ABB`
 
-::: {.fragment}
-**Chọn** [ABB → BBB]{.hl}. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
+**Chọn** `ABB → BBB`. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
 
-<span class="ht-aln"><span class="row">A<span class="ov">BB</span></span><span class="row">&nbsp;<span class="ov">BB</span>B</span><span class="row res">ABBB</span></span>
-:::
+Danh sách mới: [`BBA`, `AAAB`, `ABBB`]  
+Tổng độ dài: 13 → 11 (tiết kiệm 2, cộng dồn 4)
 
-::: {.fragment}
-Danh sách mới: [`BBA`, `AAAB`, `ABBB`]\
-Tổng độ dài: 13 → [11]{.good} (tiết kiệm 2, cộng dồn 4)
-:::
-:::
-::::
+---
 
-::: {.notes}
-Danh sách bây giờ là ABB, BBB, BBA, AAAB vì AAAB bị đưa xuống cuối. Bốn cạnh hoà ở trọng số 2; cặp ABB, BBB được duyệt đầu tiên. Lưu ý: trong video, vòng này gộp BBB với BBA. Đó cũng là một lựa chọn hoà hợp lệ và cuối cùng vẫn ra AAABBBA; ở đây ta theo đúng thứ tự duyệt của code.
-:::
-
-## B · Vòng 3/4: gộp AAAB + ABBB {.smaller}
-
-:::: {.columns}
-::: {.column width="55%"}
-```{=html}
-<svg class="ht-graph" viewBox="-42 64 725 320" width="100%" style="max-height:384px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g6-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g6-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g6-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g6-g)"/><path d="M487.9,297.1 Q506.6,212.6 557.0,151.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g6-g)"/><path d="M130.0,148.8 Q283.4,200.4 443.0,297.9" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g6-g)"/><path d="M572.1,150.9 Q553.4,235.4 503.0,296.9" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g6-b)"/><path d="M130.2,119.2 Q320.0,100.0 508.8,119.1" fill="none" stroke="#B8460F" stroke-width="5" marker-end="url(#g6-o)"/><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="514.5" cy="218.4" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="514.5" y="218.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="285.0" cy="211.9" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="285.0" y="211.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="319.8" cy="109.6" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="319.8" y="109.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="545.5" cy="229.6" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="545.5" y="229.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text><rect x="-2.4" y="104.0" width="129.6" height="44.0" rx="9" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="white">AAAB</text><rect x="512.8" y="104.0" width="129.6" height="44.0" rx="9" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="white">ABBB</text></svg>
-```
+## B · Vòng 3/4: gộp AAAB + ABBB
 
 Danh sách: [`BBA`, `AAAB`, `ABBB`]
-:::
-::: {.column width="45%"}
+
 **Ứng viên:** 2 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
 
-<span class="ht-chip on">AAAB → ABBB</span> <span class="ht-chip">ABBB → BBA</span>
+`AAAB → ABBB` | `ABBB → BBA`
 
-::: {.fragment}
-**Chọn** [AAAB → ABBB]{.hl}. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
+**Chọn** `AAAB → ABBB`. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
 
-<span class="ht-aln"><span class="row">AA<span class="ov">AB</span></span><span class="row">&nbsp;&nbsp;<span class="ov">AB</span>BB</span><span class="row res">AAABBB</span></span>
-:::
+Danh sách mới: [`BBA`, `AAABBB`]  
+Tổng độ dài: 11 → 9 (tiết kiệm 2, cộng dồn 6)
 
-::: {.fragment}
-Danh sách mới: [`BBA`, `AAABBB`]\
-Tổng độ dài: 11 → [9]{.good} (tiết kiệm 2, cộng dồn 6)
-:::
-:::
-::::
+---
 
-::: {.notes}
-Còn ba chuỗi: BBA, AAAB, ABBB. Hai cạnh hoà ở trọng số 2: AAAB sang ABBB và ABBB sang BBA. Cặp AAAB, ABBB được duyệt trước nên được chọn, ra AAABBB.
-:::
-
-## B · Vòng 4/4: gộp AAABBB + BBA {.smaller}
-
-:::: {.columns}
-::: {.column width="55%"}
-```{=html}
-<svg class="ht-graph" viewBox="-67 64 642 320" width="100%" style="max-height:384px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g7-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g7-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g7-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g7-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g7-g)"/><path d="M130.6,149.0 Q283.4,200.4 443.0,297.9" fill="none" stroke="#B8460F" stroke-width="5" marker-end="url(#g7-o)"/><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><g><circle cx="285.1" cy="211.9" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="285.1" y="211.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text><rect x="-26.8" y="104.0" width="178.4" height="44.0" rx="9" fill="#1F5FBF" stroke="#1F5FBF" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="white">AAABBB</text></svg>
-```
+## B · Vòng 4/4: gộp AAABBB + BBA
 
 Danh sách: [`BBA`, `AAABBB`]
-:::
-::: {.column width="45%"}
+
 **Ứng viên:** cạnh nặng nhất, trọng số 2
 
-<span class="ht-chip on">AAABBB → BBA</span>
+`AAABBB → BBA`
 
-::: {.fragment}
-**Chọn** [AAABBB → BBA]{.hl}. Chỉ có một cạnh nặng nhất.
+**Chọn** `AAABBB → BBA`. Chỉ có một cạnh nặng nhất.
 
-<span class="ht-aln"><span class="row">AAAB<span class="ov">BB</span></span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ov">BB</span>A</span><span class="row res">AAABBBA</span></span>
-:::
+Danh sách mới: [`AAABBBA`]  
+Tổng độ dài: 9 → 7 (tiết kiệm 2, cộng dồn 8)
 
-::: {.fragment}
-Danh sách mới: [`AAABBBA`]\
-Tổng độ dài: 9 → [7]{.good} (tiết kiệm 2, cộng dồn 8)
-:::
-:::
-::::
+---
 
-::: {.notes}
-Chỉ còn hai đỉnh, cạnh AAABBB sang BBA có trọng số 2. Gộp được AAABBBA. Danh sách còn một chuỗi, không còn cặp nào, vòng lặp dừng.
-:::
+## B · Kết quả: `AAABBBA` (7 ký tự)
 
-## B · Kết quả: `AAABBBA` (7 ký tự) {.smaller}
+Mỗi chuỗi đầu vào nằm liền trong kết quả
 
-:::: {.columns}
-::: {.column width="34%"}
-Mỗi chuỗi đầu vào nằm liền trong kết quả:
-
-<span class="ht-aln"><span class="row top">AAABBBA</span><span class="row">AAA</span><span class="row">AAB</span><span class="row">ABB</span><span class="row">BBB</span><span class="row">BBA</span></span>
-:::
-::: {.column width="66%"}
 Mỗi vòng tiết kiệm 2, tổng 8: 15 − 8 = **7**.
 
 | Vòng | Gộp | Kết quả | Tổng độ dài |
@@ -312,232 +173,125 @@ Mỗi vòng tiết kiệm 2, tổng 8: 15 − 8 = **7**.
 
 - Tối đa n − 1 vòng, ví dụ này cần đúng 4 vòng.
 - Mỗi vòng xét lại mọi cặp còn lại: 20 + 12 + 6 + 2 = **40** lần tính overlap.
-:::
-::::
 
-::: {.notes}
-Xếp các chuỗi đầu vào dưới kết quả để thấy mỗi chuỗi đều nằm liền trong AAABBBA. Greedy cần tối đa n − 1 = 4 vòng; tổng số cặp phải tính overlap là 20 + 12 + 6 + 2 = 40, vì sau mỗi lần gộp phải tính lại overlap với chuỗi mới. Cách vét cạn chỉ tính overlap 20 lần để dựng bảng, nhưng sau đó phải cộng trọng số cho 120 đường đi. Bài giảng của Langmead cũng ra AAABBBA (vòng 2 gộp BBB với BBA, cùng kết quả). Câu hỏi tiếp theo: greedy có luôn ra kết quả tối ưu không?
-:::
+---
 
-## B · Điểm yếu 1: đổi thứ tự → 9 {.smaller}
+## B · Điểm yếu 1: đổi thứ tự → 9
 
-Cùng 5 chuỗi, chỉ đổi chỗ BBA và BBB: <span class="ht-str">AAA</span> <span class="ht-str">AAB</span> <span class="ht-str">ABB</span> <span class="ht-str">BBA</span> <span class="ht-str">BBB</span>
+Cùng 5 chuỗi, chỉ đổi chỗ BBA và BBB: `AAA` `AAB` `ABB` `BBA` `BBB`
 
-:::: {.columns}
-::: {.column width="55%"}
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:240px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g10-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g10-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g10-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g10-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#C9D0DA" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#g10-f)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#C9D0DA" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#g10-f)"/><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g10-o)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g10-o)"/><path d="M572.1,150.9 Q553.4,235.4 503.0,296.9" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g10-o)"/><g><circle cx="180.7" cy="55.4" r="15" fill="#B8460F"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">①</text></g><g><circle cx="458.9" cy="55.2" r="15" fill="#B8460F"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">③</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#C9D0DA" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#9AA4B1">2</text></g><g><circle cx="545.5" cy="229.6" r="15" fill="#B8460F"/><text x="545.5" y="229.6" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">②</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#C9D0DA" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#9AA4B1">2</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="white" stroke="#9AA4B1" stroke-width="1.6" stroke-dasharray="5 4"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#9AA4B1">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
-:::
-::: {.column width="45%"}
-<ol><li>AAA + AAB → <b>AAAB</b></li><li>ABB + BBA → <b>ABBA</b></li><li>AAAB + ABBA → <b>AAABBA</b></li></ol>
+1. AAA + AAB → **AAAB**
+2. ABB + BBA → **ABBA**
+3. AAAB + ABBA → **AAABBA**
 
-::: {.fragment}
 Còn lại [`BBB`, `AAABBA`]: **không còn cặp nào có overlap ≥ 1** → nối thẳng:
 
-<span class="ht-aln">BBBAAABBA</span> [9 ký tự]{.hl}
+`BBBAAABBA` (9 ký tự)
 
-<div class="ht-box warn">Vòng 2 hoà, chọn ABB → BBA nên <b>BBB bị cô lập</b>. Nét đứt thể hiện cạnh tối ưu bị bỏ lỡ.</div>
-:::
-:::
-::::
+> Vòng 2 hoà, chọn ABB → BBA nên **BBB bị cô lập**. Nét đứt thể hiện cạnh tối ưu bị bỏ lỡ.
 
-::: {.notes}
-Chạy lại đúng code greedy_scs nhưng đổi thứ tự đầu vào thành AAA, AAB, ABB, BBA, BBB. Ở vòng 2 có hoà, và lần này cặp ABB, BBA được duyệt trước nên được chọn. Sau đó BBB không còn chồng lấp với ai: AAABBA không kết thúc bằng B, còn BBB không bắt đầu bằng A. Code nối thẳng các chuỗi còn lại, ra BBBAAABBA dài 9. Video cũng minh hoạ đúng tình huống này, kết quả AAABBABBB, cũng dài 9. Vậy kết quả greedy phụ thuộc cách phá thế hoà.
-:::
+---
 
-## B · Điểm yếu 2: không hoà vẫn sai {.smaller}
+## B · Điểm yếu 2: không hoà vẫn sai
 
-Ví dụ khác: <span class="ht-str">ABCD</span> <span class="ht-str">CDBC</span> <span class="ht-str">BCDA</span>
+Ví dụ khác: `ABCD` `CDBC` `BCDA`
 
-:::: {.columns}
-::: {.column width="33%"}
-**Đồ thị chồng lấp**
-
-```{=html}
-<svg class="ht-graph" viewBox="-20 2 680 270" width="100%" style="max-height:276px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g11-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g11-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g11-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g11-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M487.4,217.5 Q320.0,236.0 153.6,217.6" fill="none" stroke="#A9B4C2" stroke-width="1.5" marker-end="url(#g11-g)"/><path d="M111.1,186.0 Q188.7,115.1 259.3,87.8" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g11-b)"/><path d="M152.6,202.5 Q320.0,184.0 486.4,202.4" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g11-b)"/><path d="M379.8,87.5 Q451.3,115.1 528.2,185.3" fill="none" stroke="#1F5FBF" stroke-width="2.4" marker-end="url(#g11-b)"/><g><circle cx="187.0" cy="126.0" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="187.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="319.8" cy="193.2" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="319.8" y="193.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">3</text></g><g><circle cx="452.6" cy="125.7" r="13" fill="white" stroke="#1F5FBF" stroke-width="1"/><text x="452.6" y="125.7" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#1F5FBF">2</text></g><g><circle cx="320.2" cy="226.8" r="13" fill="white" stroke="#D5DBE3" stroke-width="1"/><text x="320.2" y="226.8" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#7C8794">1</text></g><rect x="20.0" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="84.8" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABCD</text><rect x="255.2" y="42.4" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="65.4" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">CDBC</text><rect x="490.4" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="555.2" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BCDA</text></svg>
-```
-
+**Đồ thị chồng lấp**  
 Cạnh nặng nhất duy nhất: ABCD → BCDA = **3**.
-:::
-::: {.column width="33%"}
-::: {.fragment}
-**Greedy** chọn cạnh 3 trước
 
-```{=html}
-<svg class="ht-graph" viewBox="-20 2 680 270" width="100%" style="max-height:276px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g12-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g12-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g12-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g12-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M152.6,202.5 Q320.0,184.0 486.4,202.4" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g12-o)"/><g><circle cx="319.8" cy="193.2" r="15" fill="#B8460F"/><text x="319.8" y="193.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">①</text></g><rect x="20.0" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="84.8" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABCD</text><rect x="255.2" y="42.4" width="129.6" height="44.0" rx="9" fill="white" stroke="#9AA4B1" stroke-width="1.6" stroke-dasharray="5 4"/><text x="320.0" y="65.4" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#9AA4B1">CDBC</text><rect x="490.4" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="555.2" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BCDA</text></svg>
-```
+**Greedy** chọn cạnh 3 trước  
+`CDBCABCDA` (9 ký tự)
 
-<span class="ht-aln">CDBCABCDA</span> [9 ký tự]{.hl}
-:::
-:::
-::: {.column width="34%"}
-::: {.fragment}
-**Hamilton tối ưu:** 2 + 2 = 4
+**Hamilton tối ưu:** 2 + 2 = 4  
+`ABCDBCDA` (8 ký tự)
 
-```{=html}
-<svg class="ht-graph" viewBox="-20 2 680 270" width="100%" style="max-height:276px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g13-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g13-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g13-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g13-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M111.1,186.0 Q188.7,115.1 259.3,87.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g13-o)"/><path d="M379.8,87.5 Q451.3,115.1 528.2,185.3" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g13-o)"/><g><circle cx="187.0" cy="126.0" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="187.0" y="126.0" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="452.6" cy="125.7" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="452.6" y="125.7" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><rect x="20.0" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="84.8" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABCD</text><rect x="255.2" y="42.4" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="65.4" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">CDBC</text><rect x="490.4" y="188.0" width="129.6" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="555.2" y="211.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BCDA</text></svg>
-```
+> Lấy cạnh 3 "tham" trước đã chặn mất hai cạnh 2. Tổng 3 < 2 + 2 = 4, nên greedy dài hơn tối ưu 1 ký tự.
 
-<span class="ht-aln">ABCDBCDA</span> [8 ký tự]{.good}
-:::
-:::
-::::
+> Thuật toán sử dụng đường đi Hamilton sẽ được đề cập ngay sau đây.
 
-<div class="ht-box warn">Lấy cạnh 3 "tham" trước đã chặn mất hai cạnh 2. Tổng 3 &lt; 2 + 2 = 4, nên greedy dài hơn tối ưu 1 ký tự.</div>
-<div class="ht-box warn">Thuật toán sử dụng đường đi Hamilton sẽ được đề cập ngay sau đây.</div>
+---
 
-::: {.notes}
-Ví dụ này lấy từ chính notebook của Langmead. Không có hoà: cạnh ABCD sang BCDA trọng số 3 là nặng nhất duy nhất, greedy chọn nó. Sau khi gộp thành ABCDA, CDBC không còn chồng lấp với ABCDA theo chiều nào, nên phải nối thẳng: CDBCABCDA, 9 ký tự. Trong khi đó đường đi ABCD, CDBC, BCDA dùng hai cạnh trọng số 2, tổng 4, cho ABCDBCDA dài 8. Đây là bản chất của greedy: lựa chọn tốt nhất trước mắt có thể chặn lựa chọn tốt hơn về sau.
-:::
+## B · Greedy: mạnh và yếu
 
-## B · Greedy: mạnh và yếu {.smaller}
-
-:::: {.columns}
-::: {.column width="50%"}
 **Điểm mạnh**
 
 - **Đơn giản:** mỗi vòng chỉ chọn cạnh nặng nhất.
-- **Ít bước:** tối đa n − 1 vòng. Số lần tính overlap: [(n³ − n)/3]{.good}. Ta được: [40]{.good} lần (n = 5) và [168]{.good} lần (n = 8).
+- **Ít bước:** tối đa n − 1 vòng. Số lần tính overlap: (n³ − n)/3. Ta được: 40 lần (n = 5) và 168 lần (n = 8).
 - **Dùng được khi n lớn:** thời gian đa thức, nên các trình lắp ráp đầu tiên dùng greedy.
-:::
-::: {.column width="50%"}
+
 **Điểm yếu**
 
 - **Không đảm bảo tối ưu:** 9 so với 7 (AAA/BBB, có hoà), 9 so với 8 (ABCD).
 - **Phụ thuộc thứ tự đầu vào** và cách phá hoà.
 - **Chỉ nhìn trước mắt:** cạnh 3 chặn mất hai cạnh 2 (ABCD).
-:::
-::::
 
-<div class="ht-box warn">Greedy đổi <b>đảm bảo tối ưu</b> lấy <b>tốc độ</b>.</div>
+> Greedy đổi **đảm bảo tối ưu** lấy **tốc độ**.
 
-::: {.notes}
-Điểm mạnh: greedy có logic đơn giản, chỉ cần tối đa n − 1 vòng. Số lần tính overlap là 40 với 5 chuỗi và 168 với 8 chuỗi, tăng theo đa thức. Đó là lý do các trình lắp ráp đầu tiên dùng greedy. Điểm yếu thứ nhất là không đảm bảo tối ưu: ví dụ AAA, AAB, ABB, BBB, BBA cho 9 khi đổi thứ tự; ví dụ ABCD, CDBC, BCDA cho 9 trong khi tối ưu là 8, và không có hoà; ví dụ 8 chuỗi BAA, AAB, BBA, ABA, ABB, BBB, AAA, BAB trong notebook của Langmead cho 11 trong khi tối ưu là 10. Điểm yếu thứ hai là kết quả phụ thuộc thứ tự. Điểm yếu thứ ba nằm ở đoạn lặp: trong bài giảng, các đoạn dài 6 của a_long_long_long_time bị gộp thành a_long_long_time vì ba lần lặp của long không phân biệt được; khi tăng độ dài đoạn lên 8 thì greedy phục hồi đúng chuỗi dài 21. Đây là luật thứ ba của lắp ráp: đoạn lặp làm lắp ráp khó. Kiểm lại bằng chạy code: k = 3, đoạn dài 6 cho 16 ký tự, đoạn dài 8 cho 21 ký tự.
-:::
+---
 
-## C · Logic: đường đi Hamilton {.smaller}
+## C · Logic: đường đi Hamilton
 
-<span class="ht-step">Phần C · Đường đi Hamilton (vét cạn)</span>
+Phần C · Đường đi Hamilton (vét cạn)
 
 Một **thứ tự ghép** = một **đường đi qua mọi đỉnh đúng một lần**.
 
-:::: {.columns}
-::: {.column width="50%"}
-**Thứ tự 1:** [BBA → AAA → AAB → ABB → BBB]{style="font-size:0.85em"}
+**Thứ tự 1:** BBA → AAA → AAB → ABB → BBB  
+Trọng số: 1 + 2 + 2 + 2 = 7  
+`BBAAABBB` (8 ký tự)
 
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:210px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g2-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g2-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g2-o)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g2-o)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g2-o)"/><path d="M427.0,303.3 Q261.4,247.6 101.8,150.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g2-o)"/><g><circle cx="180.7" cy="55.4" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="458.9" cy="55.2" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="262.9" cy="237.1" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="262.9" y="237.1" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">1</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
+**Thứ tự 2:** AAA → AAB → ABB → BBB → BBA  
+Trọng số: 2 + 2 + 2 + 2 = 8  
+`AAABBBA` (7 ký tự)
 
-Trọng số: 1 + 2 + 2 + 2 = 7
+> **Độ dài = 15 − tổng trọng số đường đi.** Ngắn nhất ⇔ đường đi Hamilton **nặng nhất**.
 
-<span class="ht-aln">BBAAABBB</span> [8 ký tự]{.hl}
-:::
-::: {.column width="50%"}
-::: {.fragment}
-**Thứ tự 2:** [AAA → AAB → ABB → BBB → BBA]{style="font-size:0.85em"}
+---
 
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:210px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g3-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g3-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g3-o)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g3-o)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g3-o)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g3-o)"/><g><circle cx="180.7" cy="55.4" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="458.9" cy="55.2" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
+## C · Trace: thử mọi thứ tự
 
-Trọng số: 2 + 2 + 2 + 2 = 8
+Số đường đi Hamilton với 5 chuỗi: **5! = 120**. Với mỗi đường đi, **cộng trọng số 4 cạnh** từ bảng overlap; độ dài = 15 − tổng trọng số.
 
-<span class="ht-aln">AAABBBA</span> [7 ký tự]{.good}
-:::
-:::
-::::
+Ngắn nhất là 7 ký tự, và chỉ **1/120** thứ tự đạt được: AAA → AAB → ABB → BBB → BBA.
 
-<div class="ht-box"><b>Độ dài = 15 − tổng trọng số đường đi.</b> Ngắn nhất ⇔ đường đi Hamilton <b>nặng nhất</b>.</div>
-
-::: {.notes}
-Đây là ý quan trọng nhất của phần C. Bất kỳ thứ tự ghép nào cũng tương ứng với một đường đi đi qua mọi đỉnh đúng một lần, gọi là đường đi Hamilton. Mỗi cạnh trên đường đi tiết kiệm đúng trọng số của nó. Thứ tự 1 có tổng trọng số 7 nên được 8 ký tự; thứ tự 2 có tổng 8 nên được 7 ký tự. Vậy bài toán superstring ngắn nhất trở thành: tìm đường đi Hamilton có tổng trọng số lớn nhất.
-:::
-
-## C · Trace: thử mọi thứ tự {.smaller}
-
-:::: {.columns}
-::: {.column width="48%"}
-Số đường đi Hamilton với 5 chuỗi: **5! = 120**. Với mỗi đường đi, **cộng trọng số 4 cạnh** từ bảng overlap; độ dài = 15 − tổng trọng số:
-
-```{=html}
-<svg class="ht-graph" viewBox="0 0 544 250" width="100%" style="max-height:290px" role="img" aria-label="Phân bố độ dài superstring của 120 thứ tự"><rect x="20" y="192.9" width="44" height="7.1" rx="4" fill="#1F5FBF"/><text x="42" y="185.9" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#1F5FBF">1</text><text x="42" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">7</text><rect x="76" y="171.7" width="44" height="28.3" rx="4" fill="#C9D3E3"/><text x="98" y="164.7" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">4</text><text x="98" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">8</text><rect x="132" y="157.5" width="44" height="42.5" rx="4" fill="#C9D3E3"/><text x="154" y="150.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">6</text><text x="154" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">9</text><rect x="188" y="79.6" width="44" height="120.4" rx="4" fill="#C9D3E3"/><text x="210" y="72.6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">17</text><text x="210" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">10</text><rect x="244" y="37.1" width="44" height="162.9" rx="4" fill="#C9D3E3"/><text x="266" y="30.1" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">23</text><text x="266" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">11</text><rect x="300" y="30.0" width="44" height="170.0" rx="4" fill="#C9D3E3"/><text x="322" y="23.0" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">24</text><text x="322" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">12</text><rect x="356" y="30.0" width="44" height="170.0" rx="4" fill="#C9D3E3"/><text x="378" y="23.0" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">24</text><text x="378" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">13</text><rect x="412" y="93.8" width="44" height="106.2" rx="4" fill="#C9D3E3"/><text x="434" y="86.8" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">15</text><text x="434" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">14</text><rect x="468" y="157.5" width="44" height="42.5" rx="4" fill="#C9D3E3"/><text x="490" y="150.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#5E6875">6</text><text x="490" y="222" text-anchor="middle" font-family="Arial" font-size="16" fill="#1B2430">15</text><text x="272" y="246" text-anchor="middle" font-family="Arial" font-size="15" fill="#5E6875">độ dài superstring</text></svg>
-```
-
-Ngắn nhất là [7 ký tự]{.good}, và chỉ **1/120** thứ tự đạt được: AAA → AAB → ABB → BBB → BBA.
-:::
-::: {.column width="52%"}
-
-::: {.fragment}
 **Chi phí:** overlap chỉ tính **20 lần** (dựng bảng), nhưng phải cộng trọng số cho **120 đường đi** × 4 cạnh = 480 phép cộng.
 
-<div class="ht-box warn">Luôn đúng nhưng <b>bùng nổ giai thừa</b>. SCS đã được chứng minh là NP-khó [Gallant et al., 1980], nên không kỳ vọng có thuật toán chính xác nhanh cho n lớn.</div>
-:::
-:::
-::::
+> Luôn đúng nhưng **bùng nổ giai thừa**. SCS đã được chứng minh là NP-khó [Gallant et al., 1980], nên không kỳ vọng có thuật toán chính xác nhanh cho n lớn.
 
-::: {.notes}
-Cách chính xác: duyệt mọi đường đi Hamilton trên đồ thị đã dựng. Overlap đã nằm sẵn trong bảng 20 ô, nên mỗi đường đi chỉ cần cộng trọng số 4 cạnh, rồi giữ đường đi nặng nhất; độ dài superstring bằng 15 trừ tổng trọng số. Biểu đồ cho thấy 120 thứ tự cho ra độ dài từ 7 đến 15; chỉ đúng một thứ tự đạt 7, là AAA, AAB, ABB, BBB, BBA. Với 5 chuỗi thì 120 đường đi là nhẹ, nhưng n! tăng cực nhanh: 20 chuỗi đã là 2,4 nhân 10 mũ 18. Bài toán NP-khó, nên với dữ liệu thật (hàng triệu read trong lắp ráp hệ gen) không thể vét cạn. Đó là lý do cần greedy.
-:::
+---
 
-## C · Hamilton: mạnh và yếu {.smaller}
+## C · Hamilton: mạnh và yếu
 
-:::: {.columns}
-::: {.column width="50%"}
 **Điểm mạnh**
 
 - **Luôn tối ưu:** 7 (AAA/BBB), 8 (ABCD).
 - **Độ dài luôn tối ưu dù đổi thứ tự đầu vào**; luật phá hoà chỉ quyết định chọn chuỗi nào trong các nghiệm cùng độ dài.
 - **Dễ chứng minh đúng:** thử hết rồi lấy ngắn nhất.
-:::
-::: {.column width="50%"}
+
 **Điểm yếu**
 
-- **Bùng nổ giai thừa:** overlap chỉ tính n(n − 1) lần, nhưng phải duyệt [n!]{.good} đường đi, mỗi đường cộng n − 1 trọng số. n = 5: 120 đường (480 phép cộng); n = 8: 40.320 đường (282.240 phép cộng).
+- **Bùng nổ giai thừa:** overlap chỉ tính n(n − 1) lần, nhưng phải duyệt n! đường đi, mỗi đường cộng n − 1 trọng số. n = 5: 120 đường (480 phép cộng); n = 8: 40.320 đường (282.240 phép cộng).
 - **NP-khó:** DP bitmask giảm còn 2ⁿ·n² nhưng vẫn là hàm mũ.
 - **Không dùng được** với dữ liệu thật (kích cỡ rất lớn).
-:::
-::::
 
-<div class="ht-box"><b>Đảm bảo tối ưu</b> đổi lấy <b>thời gian bùng nổ</b>: ngược lại hoàn toàn với greedy.</div>
+> **Đảm bảo tối ưu** đổi lấy **thời gian bùng nổ**: ngược lại hoàn toàn với greedy.
 
-::: {.notes}
-Cách vét cạn ở đây làm trên đồ thị: tính overlap một lần cho mọi cặp để dựng bảng trọng số, rồi duyệt mọi đường đi Hamilton, cộng trọng số và giữ đường đi nặng nhất. Điểm mạnh: Luôn tối ưu, độ dài kết quả không đổi khi đổi thứ tự đầu vào vì mọi thứ tự đều được thử; nếu có nhiều nghiệm cùng độ dài thì chuỗi trả về có thể khác. Điểm yếu: số thứ tự là n giai thừa. Overlap chỉ tính n nhân (n trừ 1) lần, với 5 chuỗi là 20 lần; phần đắt là duyệt đường đi. Với 5 chuỗi là 120 đường đi, mỗi đường cộng 4 trọng số nên 480 phép cộng. Với 8 chuỗi là 40.320 đường đi, 282.240 phép cộng. Với 20 chuỗi là 2,4 nhân 10 mũ 18. Quy hoạch động theo tập con (kiểu Held-Karp) giảm còn cỡ 2 mũ n nhân n bình phương nhưng vẫn là hàm mũ. Bài toán NP-khó nên không có cách chính xác nhanh cho n lớn.
-:::
+---
 
-## D · Cùng đồ thị, hai cách tìm {.smaller}
+## D · Cùng đồ thị, hai cách tìm
 
-<span class="ht-step">Phần D · So sánh theo cùng tiêu chí</span>
+Phần D · So sánh theo cùng tiêu chí
 
-:::: {.columns}
-::: {.column width="50%"}
-**Hamilton (vét cạn):** xét **cả đường đi** cùng lúc, thử 120 thứ tự.
+**Hamilton (vét cạn):** xét **cả đường đi** cùng lúc, thử 120 thứ tự.  
+Tổng trọng số 8 → 7 ký tự, luôn tối ưu.
 
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:264px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g8-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g8-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g8-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g8-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g8-o)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g8-o)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g8-o)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g8-o)"/><g><circle cx="180.7" cy="55.4" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="458.9" cy="55.2" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="377.6" cy="236.9" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><g><circle cx="319.8" cy="304.5" r="13" fill="white" stroke="#B8460F" stroke-width="1"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#B8460F">2</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
+**Greedy:** chốt **từng cạnh** nặng nhất, số trên cạnh = vòng chốt.  
+Cũng ra 7 ký tự.
 
-Tổng trọng số 8 → [7 ký tự]{.good}, luôn tối ưu.
-:::
-::: {.column width="50%"}
-**Greedy:** chốt **từng cạnh** nặng nhất, số trên cạnh = vòng chốt.
+> Greedy chốt đúng 4 cạnh của đường đi tối ưu, chỉ khác **thứ tự chốt**. Đây là may mắn, không được đảm bảo.
 
-```{=html}
-<svg class="ht-graph" viewBox="0 -16 640 368" width="100%" style="max-height:264px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị overlap"><defs><marker id="g9-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker><marker id="g9-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B8460F"/></marker><marker id="g9-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A9B4C2"/></marker><marker id="g9-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C9D0DA"/></marker></defs><path d="M97.5,102.3 Q180.8,46.2 263.5,27.1" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g9-o)"/><path d="M375.5,26.8 Q459.2,46.2 541.7,101.8" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g9-o)"/><path d="M539.0,149.6 Q378.6,247.6 214.0,303.0" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g9-o)"/><path d="M213.2,313.1 Q320.0,296.0 425.9,312.9" fill="none" stroke="#B8460F" stroke-width="4" marker-end="url(#g9-o)"/><g><circle cx="180.7" cy="55.4" r="15" fill="#B8460F"/><text x="180.7" y="55.4" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">①</text></g><g><circle cx="458.9" cy="55.2" r="15" fill="#B8460F"/><text x="458.9" y="55.2" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">③</text></g><g><circle cx="377.6" cy="236.9" r="15" fill="#B8460F"/><text x="377.6" y="236.9" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">②</text></g><g><circle cx="319.8" cy="304.5" r="15" fill="#B8460F"/><text x="319.8" y="304.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="white">④</text></g><rect x="9.8" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="62.4" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAA</text><rect x="267.4" y="-8.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="320.0" y="15.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">AAB</text><rect x="525.0" y="104.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="577.6" y="127.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">ABB</text><rect x="105.0" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="157.6" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBB</text><rect x="429.8" y="300.0" width="105.2" height="44.0" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/><text x="482.4" y="323.0" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#1B2430">BBA</text></svg>
-```
+---
 
-Cũng ra [7 ký tự]{.good}.
-:::
-::::
-
-<div class="ht-box">Greedy chốt đúng 4 cạnh của đường đi tối ưu, chỉ khác <b>thứ tự chốt</b>. Đây là may mắn, không được đảm bảo.</div>
-
-::: {.notes}
-So sánh trên cùng đồ thị. Bên trái là đường đi Hamilton nặng nhất tìm bằng vét cạn. Bên phải là các cạnh greedy chốt, đánh số theo vòng. Mỗi lần gộp hai chuỗi tương ứng với việc chốt một cạnh nối đuôi chuỗi trước với đầu chuỗi sau: vòng 1 chốt AAA sang AAB, vòng 2 chốt ABB sang BBB, vòng 3 nối AAAB với ABBB tức chốt cạnh AAB sang ABB, vòng 4 chốt BBB sang BBA. Bốn cạnh này đúng là đường đi tối ưu. Hai slide tiếp theo cho thấy điều này không phải lúc nào cũng xảy ra.
-:::
-
-## D · So sánh theo cùng tiêu chí {.smaller}
+## D · So sánh theo cùng tiêu chí
 
 | Tiêu chí | Greedy | Hamilton |
 |:--|:--|:--|
@@ -545,13 +299,9 @@ So sánh trên cùng đồ thị. Bên trái là đường đi Hamilton nặng n
 | **Trace** (n = 5) | ≤ n − 1 vòng (4) | n! đường đi (120) |
 | **Tính overlap** (n = 5) | 40 (tính lại mỗi vòng) | 20 (dựng bảng 1 lần) |
 | **Cộng trọng số** (n = 5) | – | 120 × 4 = 480 |
-| AAA/BBB | AAABBBA ([7]{.good}) | AAABBBA ([7]{.good}) |
-| Đổi thứ tự đầu vào | BBBAAABBA ([9]{.hl}) | vẫn [7]{.good} |
-| ABCD | CDBCABCDA ([9]{.hl}) | ABCDBCDA ([8]{.good}) |
+| AAA/BBB | AAABBBA (7) | AAABBBA (7) |
+| Đổi thứ tự đầu vào | BBBAAABBA (9) | vẫn 7 |
+| ABCD | CDBCABCDA (9) | ABCDBCDA (8) |
 | **Điểm mạnh** | Nhanh, đơn giản | Luôn tối ưu |
 | **Điểm yếu** | Có thể không tối ưu | n! (NP-khó) |
-| Dùng khi n lớn? | [Có]{.ht-ok} | [Không]{.ht-no} |
-
-::: {.notes}
-Bảng tóm tắt toàn bộ phần trace, so sánh theo cùng một bộ tiêu chí: logic, trace, chi phí, kết quả trên bốn ví dụ, điểm mạnh, điểm yếu. Vét cạn đường đi Hamilton luôn cho đáp án đúng nhưng số thứ tự tăng theo giai thừa. Greedy chỉ cần tối đa n − 1 vòng nên dùng được cho dữ liệu lớn, nhưng là heuristic: có lúc trùng tối ưu như ví dụ AAA/BBB, có lúc tệ hơn do phá hoà khác đi, có lúc tệ hơn ngay cả khi không có hoà như ví dụ ABCD, và ở ví dụ 8 chuỗi của Langmead cho 11 so với 10. Lưu ý chi phí: vét cạn tính overlap ít hơn (20 so với 40) nhưng phải duyệt n! đường đi; khi n tăng, phần n! này áp đảo. Phần độ phức tạp sẽ phân tích chi tiết.
-:::
+| Dùng khi n lớn? | Có | Không |
