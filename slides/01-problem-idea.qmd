@@ -10,7 +10,7 @@ Bài toán **Shortest Common Superstring** được phát biểu như sau:
 - *Dữ liệu đầu ra*: Xâu ký tự ngắn nhất là superstring của mọi xâu $s_{i} \in S$
 :::
 
-## Ví dụ
+## Ví dụ bài toán
 
 **Đầu vào:**
 
@@ -42,6 +42,42 @@ s_{1} \circ s_{2} = a_{1},\dots, a_{r},\ b_{k+1},\dots, b_{s}
 $$
 :::
 
+## Ví dụ hàm và phép toán
+
+### Hàm độ dài chồng lấp
+
+Với hai xâu $s_1 = \texttt{GATT}$ và $s_2 = \texttt{TTAC}$, ta cần tìm **hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$**.
+
+Ví dụ:
+
+- Hậu tố dài 1 của `GATT`: `T` $\rightarrow$ trùng tiền tố dài 1 của `TTAC`.
+- Hậu tố dài 2 của `GATT`: `TT` $\rightarrow$ trùng tiền tố dài 2 của `TTAC`.
+- Hậu tố dài 3 của `GATT`: `ATT` $\rightarrow$ không trùng tiền tố `TTA`.
+
+Vậy phần chồng lấp dài nhất là `TT`, có độ dài bằng 2:
+
+$$
+\psi(\texttt{GATT}, \texttt{TTAC}) = 2
+$$
+
+### Phép gộp
+
+Phép gộp hai xâu là nối chúng lại với nhau nhưng **không lặp lại phần ký tự đã chồng lấp**.
+
+Với ví dụ trên, phần `TT` đã xuất hiện ở cuối $s_1$ và đầu $s_2$, nên chỉ cần nối thêm phần `AC`:
+
+$$
+\begin{aligned}
+s_1 \circ s_2
+&= \texttt{GATT} + \texttt{AC}\\
+&= \texttt{GATTAC}
+\end{aligned}
+$$
+
+Kết quả: `GATTAC`, có độ dài 6 ký tự.
+
+**Nhận xét:** Nhờ tận dụng phần chồng lấp dài 2 ký tự, ta giảm được độ dài từ 8 ký tự (nối thông thường) xuống còn 6 ký tự.
+
 ## Đồ thị chồng lấp
 
 Đồ thị chồng lấp là đồ thị có hướng, có trọng số $(V,E)$, với:
@@ -56,4 +92,4 @@ $$
 
 ## Ví dụ đồ thị chồng lấp
 
-![Đồ thị chồng lấp cho ví dụ mở đầu](/assets/01-problem-idea/yanki-media-yanki-obsidian-vault-id-0d7aeca391f25c20-6eb69cf3c064068e.png){.r-stretch fig-align="center"}
+![](/assets/01-problem-idea/yanki-media-yanki-obsidian-vault-id-0d7aeca391f25c20-6eb69cf3c064068e.png){.r-stretch fig-align="center"}
