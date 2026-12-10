@@ -1,3 +1,5 @@
+# Hand trace
+
 ## Minh họa từng bước
 
 Bài toán minh họa
@@ -164,7 +166,7 @@ Tổng độ dài: 13 → 11 (tiết kiệm 2, cộng dồn 4)
 
 ---
 
-## B · Vòng 3/4: gộp AAAB + ABBB {.smaller}
+## B · Vòng 3/4: gộp ABBB + BBA {.smaller}
 :::: {.columns}
 
 ::: {.column width="46%"}
@@ -172,11 +174,11 @@ Danh sách: [`BBA`, `AAAB`, `ABBB`]
 
 **Ứng viên:** 2 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
 
-`AAAB → ABBB` | `ABBB → BBA`
+`ABBB → BBA` | `AAAB → ABBB`
 
-**Chọn** `AAAB → ABBB`. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
+**Chọn** `ABBB → BBA`. Cặp được duyệt **đầu tiên** trong danh sách hiện tại.
 
-Danh sách mới: [`BBA`, `AAABBB`]  
+Danh sách mới: [`AAAB`, `ABBBA`]  
 Tổng độ dài: 11 → 9 (tiết kiệm 2, cộng dồn 6)
 :::
 
@@ -190,17 +192,17 @@ Tổng độ dài: 11 → 9 (tiết kiệm 2, cộng dồn 6)
 
 ---
 
-## B · Vòng 4/4: gộp AAABBB + BBA {.smaller}
+## B · Vòng 4/4: gộp AAAB + ABBBA {.smaller}
 :::: {.columns}
 
 ::: {.column width="46%"}
-Danh sách: [`BBA`, `AAABBB`]
+Danh sách: [`AAAB`, `ABBBA`]
 
 **Ứng viên:** cạnh nặng nhất, trọng số 2
 
-`AAABBB → BBA`
+`AAAB → ABBBA`
 
-**Chọn** `AAABBB → BBA`. Chỉ có một cạnh nặng nhất.
+**Chọn** `AAAB → ABBBA`. Chỉ có một cạnh nặng nhất.
 
 Danh sách mới: [`AAABBBA`]  
 Tổng độ dài: 9 → 7 (tiết kiệm 2, cộng dồn 8)
@@ -228,8 +230,8 @@ Mỗi vòng tiết kiệm 2, tổng 8: 15 − 8 = **7**.
 | 0 | – | – | 15 |
 | 1 | AAA + AAB | **AAAB** | 13 |
 | 2 | ABB + BBB | **ABBB** | 11 |
-| 3 | AAAB + ABBB | **AAABBB** | 9 |
-| 4 | AAABBB + BBA | **AAABBBA** | 7 |
+| 3 | ABBB + BBA | **ABBBA** | 9 |
+| 4 | AAAB + ABBBA | **AAABBBA** | 7 |
 
 - Tối đa n − 1 vòng, ví dụ này cần đúng 4 vòng.
 - Mỗi vòng xét lại mọi cặp còn lại: 20 + 12 + 6 + 2 = **40** lần tính overlap.
@@ -250,7 +252,7 @@ Còn lại [`BBB`, `AAABBA`]: **không còn cặp nào có overlap ≥ 1** → n
 
 `BBBAAABBA` (9 ký tự)
 
-> Vòng 2 hoà, chọn ABB → BBA nên **BBB bị cô lập**. Nét đứt thể hiện cạnh tối ưu bị bỏ lỡ.
+> Vòng 2 hoà, chọn ABB → BBA nên **BBB bị cô lập**.
 :::
 
 ---

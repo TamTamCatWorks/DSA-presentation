@@ -44,10 +44,30 @@ $code-block-font-size: 0.7em;
   background: #fff;
 }
 
-.reveal .overlap-card-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.reveal .overlap-card table {
+  width: 100%;
+  margin: 12px 0;
+  font-size: 21px;
+  line-height: 1.15;
+  border-collapse: collapse;
+}
+
+.reveal .overlap-card table th,
+.reveal .overlap-card table td {
+  padding: 8px 10px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1.5px solid #9db5de;
+}
+
+.reveal .overlap-card table th {
+  background: #edf4ff;
+  color: #004AAD;
+  font-size: 19px;
+}
+
+.reveal .overlap-card > strong {
+  display: block;
   margin-bottom: 16px;
   color: #004AAD;
   font-size: 38px;
@@ -56,80 +76,14 @@ $code-block-font-size: 0.7em;
   text-align: left;
 }
 
-.reveal .overlap-step {
-  flex: 0 0 58px;
-  padding: 7px 0 5px;
-  border-radius: 8px;
-  background: #004AAD;
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  text-align: center;
-  letter-spacing: 0.04em;
-}
-
-.reveal .overlap-inputs {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-size: 25px;
-}
-
-.reveal .overlap-inputs span {
-  flex: 1;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #eef4fc;
-  border: 1px solid #cfdaed;
-  text-align: center;
-}
-
-.reveal .overlap-inputs code,
-.reveal .overlap-question code {
-  color: #004AAD;
-  font-weight: 700;
-}
-
-.reveal .overlap-question {
-  margin: 8px 0 12px;
-  line-height: 1.35;
-}
-
-.reveal .overlap-table {
-  width: 100%;
-  margin: 8px 0 12px;
-  border: 1.5px solid #9db5de;
-  border-collapse: collapse;
-  font-size: 21px;
-  line-height: 1.15;
-}
-
-.reveal .overlap-table th,
-.reveal .overlap-table td {
-  border: 1.5px solid #9db5de;
-  padding: 7px 8px;
-  text-align: center;
-  vertical-align: middle;
-}
-
-.reveal .overlap-table th {
-  background: #edf4ff;
-  color: #004AAD;
-  font-size: 19px;
-}
-
-.reveal .overlap-table .winner {
-  background: #edf4ff;
-  font-weight: 700;
-}
-
-.reveal .overlap-table .match {
+.reveal .overlap-card table.overlap-table tr:nth-child(1) td:last-child,
+.reveal .overlap-card table.overlap-table tr:nth-child(2) td:last-child {
   color: #16834b;
   font-size: 24px;
   font-weight: 700;
 }
 
-.reveal .overlap-table .miss {
+.reveal .overlap-card table.overlap-table tr:nth-child(3) td:last-child {
   color: #c43d3d;
   font-size: 22px;
   font-weight: 700;
