@@ -1,7 +1,7 @@
 ## Giới thiệu bài toán
 
 ::: {style="font-size: 0.8em;"}
-Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là *superstring* (xâu mẹ) của $s_{1}$ khi $s_{1}$ là *substring* (xâu con) của $s_{2}$.
+Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là **superstring** (xâu mẹ) của $s_{1}$ khi $s_{1}$ là **substring** (xâu con) của $s_{2}$.
 
 Bài toán **Shortest Common Superstring** được phát biểu như sau:
 
@@ -12,18 +12,18 @@ Bài toán **Shortest Common Superstring** được phát biểu như sau:
 
 ## Ví dụ bài toán
 
-*Đầu vào:*
+**Đầu vào:**
 
 $$
 S = \{\texttt{egiach},\ \texttt{bfgiak},\ \texttt{hfdegi},\ \texttt{iakhfdd},\ \texttt{fgiakh}\}
 $$
 
-*Nghiệm :* xâu `bfgiakhfdegiach` với độ dài 15.
+**Lời giải:** xâu `bfgiakhfdegiach`, độ dài **15**.
 
 ## Đồ thị chồng lấp
 
 ::: {style="font-size: 0.75em;"}
-SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên *đồ thị chồng lấp*. Để mô tả đồ thị này ta cần một số định nghĩa.
+SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên **đồ thị chồng lấp**. Để mô tả đồ thị này ta cần một số định nghĩa.
 
 ### Hàm độ dài chồng lấp
 
@@ -44,18 +44,53 @@ $$
 
 ## Ví dụ hàm và phép toán {.overlap-example}
 
-Với $s_{1}=ABAA$, $s_{2} = AAAB$, ta có bảng giá trị cho k: 
+::: {.columns .overlap-columns}
+::: {.column width="54%"}
+::: {.overlap-card}
+**01 · Tìm độ dài chồng lấp**
 
-| $k$ | $a_{4-k+i}$   | $b_{i}$     |
-| --- | ------------- | ----------- |
-| 1   | $\{A\}$       | $\{A\}$     |
-| 2   | $\{A, A\}$    | $\{A,A\}$   |
-| 3   | $\{B, A, A\}$ | $\{A,A,A\}$ |
-| 4   | $\{A,B,A,A\}$   | $\{A,A,A,B\}$            |
+| $s_1$ | $s_2$ |
+|:---:|:---:|
+| `GATT` | `TTAC` |
 
-Dễ dàng nhận thấy từ $k=3$,  $a_{4-k+i} \neq b_{i}$, vậy $\{k\geq_{0}|\,a_{r-k+i} = b_{i} \forall_{1}\leq i\leq k\} = \{1, 2\}$ , và $\psi({s_{1},s_{2}})=2$
+Tìm hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$.
 
-Do đó $s_{1} \circ s_{2} = ABAAAB$
+| Độ dài | Hậu tố của GATT | Tiền tố của TTAC | Trùng? |
+|:---:|:---:|:---:|:---:|
+| 1 | `T` | `T` | **✓** |
+| 2 | `TT` | `TT` | **✓** |
+| 3 | `ATT` | `TTA` | **✗** |
+: {.overlap-table}
+
+::: {.overlap-result}
+**Phần chồng lấp dài nhất**  
+$\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}$
+:::
+:::
+:::
+
+::: {.column width="46%"}
+::: {.overlap-card}
+**02 · Gộp hai xâu**
+
+Phần `TT` đã có ở cuối $s_1$ và đầu $s_2$, nên chỉ nối thêm phần còn lại `AC`.
+
+::: {.overlap-formula}
+$s_1 \circ s_2 = \texttt{GATT} + \texttt{AC}
+= \boxed{\texttt{GATTAC}}$
+:::
+
+| Cách nối | Độ dài |
+|:--|:---:|
+| Nối thông thường | $4+4=8$ |
+| Gộp có chồng lấp | $4+4-2=6$ |
+
+::: {.overlap-conclusion}
+Chồng lấp **2 ký tự** giúp tiết kiệm **2 ký tự** khi gộp.
+:::
+:::
+:::
+::::
 
 ## Đồ thị chồng lấp
 

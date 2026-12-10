@@ -1,74 +1,102 @@
+"""
+Brute-force Shortest Superstring Problem (SSP) solver.
+Removes substrings, calculates suffix-prefix overlaps, and finds the 
+maximum weight Hamiltonian path by checking all permutations of the strings.
+"""
+
 from itertools import permutations
+from typing import List
 
-
-def remove_substrings(strings):
-    """Loại bỏ các chuỗi là chuỗi con của chuỗi khác"""
-    result = []
-    for i, s1 in enumerate(strings):
-        is_sub = any(i != j and s1 in s2 for j, s2 in enumerate(strings))
-        if not is_sub:
-            result.append(s1)
+def remove_substrings(strings: List[str]) -> List[str]:
+    """
+    Loại bỏ các chuỗi là chuỗi con của các chuỗi khác trong danh sách.
+    - strings: Danh sách các chuỗi đầu vào.
+    Trả về danh sách các chuỗi đã được lọc độc lập.
+    """
+    filtered_strings = []
+    for i, current_str in enumerate(strings):
+        is_substring = any(i != j and current_str in other_str for j, other_str in enumerate(strings))
+        if not is_substring:
+            filtered_strings.append(current_str)
             
-    return result
+    return filtered_strings
 
-
-def calculate_overlap(s1, s2):
-    """Trả về độ dài lớn nhất của phần hậu tố s1 khớp với tiền tố s2"""
-    start = 0
+def calculate_overlap(left_str: str, right_str: str) -> int:
+    """
+    Tính độ dài lớn nhất của phần hậu tố (suffix) của chuỗi bên trái 
+    khớp với tiền tố (prefix) của chuỗi bên phải.
+    - left_str: Chuỗi đứng trước (bên trái).
+    - right_str: Chuỗi đứng sau (bên phải).
+    Trả về độ dài đoạn chồng lấp (overlap).
+    """
+    start_idx = 0
     while True:
-        start = s1.find(s2[:1], start)
-        if start == -1:
+        start_idx = left_str.find(right_str[:1], start_idx)
+        if start_idx == -1:
             return 0
             
-        if s2.startswith(s1[start:]):
-            return len(s1) - start
+        if right_str.startswith(left_str[start_idx:]):
+            return len(left_str) - start_idx
             
-        start += 1
+        start_idx += 1
 
-
-def brute_hamilton(strings):
-    """Thuật toán tìm đường đi Hamilton duyệt mọi hoán vị"""
-    strings = list(dict.fromkeys(strings))
-    strings = remove_substrings(strings)
+def brute_hamilton(strings: List[str]) -> str:
+    """
+    Thuật toán tìm chuỗi cha ngắn nhất (Shortest Superstring) bằng cách 
+    duyệt qua mọi hoán vị (đường đi Hamilton có trọng số chồng lấp lớn nhất).
+    - strings: Danh sách các chuỗi DNA/văn bản cần ghép.
+    Trả về chuỗi kết quả sau khi ghép nối tối ưu nhất.
+    """
+    unique_strings = list(dict.fromkeys(strings))
+    processed_strings = remove_substrings(unique_strings)
     
-    if not strings:
+    if not processed_strings:
         return ""
 
-    n = len(strings)
-    if n == 1:
-        return strings[0]
+    num_strings = len(processed_strings)
+    if num_strings == 1:
+        return processed_strings[0]
     
-    matrix = [
-        [calculate_overlap(strings[i], strings[j]) if i != j else 0 for j in range(n)]
-        for i in range(n)
+    overlap_matrix = [
+        [calculate_overlap(processed_strings[i], processed_strings[j]) if i != j else 0 for j in range(num_strings)]
+        for i in range(num_strings)
     ]
 
     best_path = None
-    max_weight = -1
+    max_overlap_weight = -1
 
-    for path in permutations(range(n)):
-        weight = sum(matrix[path[i]][path[i + 1]] for i in range(n - 1))
+    for current_path in permutations(range(num_strings)):
+        current_weight = sum(overlap_matrix[current_path[i]][current_path[i + 1]] for i in range(num_strings - 1))
         
-        if weight > max_weight:
-            best_path = path
-            max_weight = weight
+        if current_weight > max_overlap_weight:
+            best_path = current_path
+            max_overlap_weight = current_weight
 
-    result = strings[best_path[0]]
-    for i in range(n - 1):
-        u = best_path[i]
-        v = best_path[i + 1]
-        overlap = matrix[u][v]
-        result += strings[v][overlap:]
+    result_superstring = processed_strings[best_path[0]]
+    for i in range(num_strings - 1):
+        left_node = best_path[i]
+        right_node = best_path[i + 1]
+        overlap_len = overlap_matrix[left_node][right_node]
+        result_superstring += processed_strings[right_node][overlap_len:]
         
-    return result
+    return result_superstring
 
+def main() -> None:
+    """
+    Hàm thực thi chính.
+    Đọc dữ liệu mảng chuỗi từ input, thực thi thuật toán và in ra 
+    chiều dài cùng nội dung của chuỗi cha ngắn nhất.
+    """
+    try:
+        input_strings = input().split()
+        if not input_strings:
+            return
+            
+        result = brute_hamilton(input_strings)
+        print(len(result))
+        print(result)
+    except EOFError:
+        pass
 
-def main():
-
-    strings = input().split()
-    result = brute_hamilton(strings)
-    print(len(result))
-    print(result)
-    
 if __name__ == "__main__":
     main()

@@ -5,8 +5,14 @@
 {{< include /assets/04-visualization/brute.html >}}
 ```
 
-## Fast greedy
+## Greedy
 
 ```{=html}
 {{< include /assets/04-visualization/greedy.html >}}
+```
+
+## Fast greedy
+
+```{=html}
+{{< include /assets/04-visualization/fast_greedy.html >}}
 ```

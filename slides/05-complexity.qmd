@@ -322,81 +322,81 @@
 
 ## Độ phức tạp thời gian: Brute Force vs PGREEDY {.smaller}
 
-<div class="cx-slide">
-  <div class="cx-kicker">PHẦN 5 · TIME COMPLEXITY</div>
-  <p class="cx-lead">Cùng một đồ thị có hướng gồm <b>n đỉnh</b> và <b>E = n(n−1) cạnh</b>.</p>
+<div class="cx-slide" markdown="1">
+<div class="cx-kicker">PHẦN 5 · TIME COMPLEXITY</div>
+<p class="cx-lead">Cùng một đồ thị có hướng gồm <b>n đỉnh</b> và <b>E = n(n−1) cạnh</b>.</p>
 
-  <div class="cx-grid">
-    <div class="cx-card bf">
-      <div class="cx-card-title">
-        <span class="cx-number">A</span>
-        <strong>Brute Force</strong>
-        <span class="cx-tag">Vét cạn</span>
-      </div>
+<div class="cx-grid">
+<div class="cx-card bf">
+<div class="cx-card-title">
+<span class="cx-number">A</span>
+<strong>Brute Force</strong>
+<span class="cx-tag">Vét cạn</span>
+</div>
 
-      <div class="cx-step">
-        <span class="cx-step-no">01</span>
-        <div>
-          <strong>Tính overlap</strong>
-          <small>Tính trọng số cho E cạnh và lưu vào ma trận W.</small>
-        </div>
-      </div>
+<div class="cx-step">
+<span class="cx-step-no">01</span>
+<div>
+<strong>Tính overlap</strong>
+<small>Tính trọng số cho E cạnh và lưu vào ma trận W.</small>
+</div>
+</div>
 
-      <div class="cx-step">
-        <span class="cx-step-no">02</span>
-        <div>
-          <strong>Duyệt n! hoán vị</strong>
-          <small>Mỗi đường đi có n−1 cạnh; chỉ đọc và cộng trọng số đã lưu.</small>
-        </div>
-      </div>
+<div class="cx-step">
+<span class="cx-step-no">02</span>
+<div>
+<strong>Duyệt n! hoán vị</strong>
+<small>Mỗi đường đi có n−1 cạnh; chỉ đọc và cộng trọng số đã lưu.</small>
+</div>
+</div>
 
-      <div class="cx-formula">
-        \(T_{BF}=EC_{ov}+n!(n-1)\)
-      </div>
+<div class="cx-formula">
+\(T_{BF}=EC_{ov}+n!(n-1)\)
+</div>
 
-      <div class="cx-result">
-        <span>Time Complexity</span>
-        <strong>\(O(n^2C_{ov}+n!\cdot n)\)</strong>
-      </div>
-    </div>
+<div class="cx-result">
+<span>Time Complexity</span>
+<strong>\(O(n^2C_{ov}+n!\cdot n)\)</strong>
+</div>
+</div>
 
-    <div class="cx-card pg">
-      <div class="cx-card-title">
-        <span class="cx-number">B</span>
-        <strong>PGREEDY</strong>
-        <span class="cx-tag">Tham lam</span>
-      </div>
+<div class="cx-card pg">
+<div class="cx-card-title">
+<span class="cx-number">B</span>
+<strong>PGREEDY</strong>
+<span class="cx-tag">Tham lam</span>
+</div>
 
-      <div class="cx-step">
-        <span class="cx-step-no">01</span>
-        <div>
-          <strong>Tính overlap</strong>
-          <small>Tính trọng số cho E cạnh và lưu vào danh sách cạnh.</small>
-        </div>
-      </div>
+<div class="cx-step">
+<span class="cx-step-no">01</span>
+<div>
+<strong>Tính overlap</strong>
+<small>Tính trọng số cho E cạnh và lưu vào danh sách cạnh.</small>
+</div>
+</div>
 
-      <div class="cx-step">
-        <span class="cx-step-no">02</span>
-        <div>
-          <strong>Sắp xếp cạnh</strong>
-          <small>Sắp xếp E cạnh giảm dần; sau đó duyệt và kiểm tra tính hợp lệ.</small>
-        </div>
-      </div>
+<div class="cx-step">
+<span class="cx-step-no">02</span>
+<div>
+<strong>Sắp xếp cạnh</strong>
+<small>Sắp xếp E cạnh giảm dần; sau đó duyệt và kiểm tra tính hợp lệ.</small>
+</div>
+</div>
 
-      <div class="cx-formula">
-        \(T_{PG}=EC_{ov}+O(E\log E)\)
-      </div>
+<div class="cx-formula">
+\(T_{PG}=EC_{ov}+O(E\log E)\)
+</div>
 
-      <div class="cx-result">
-        <span>Time Complexity</span>
-        <strong>\(O(n^2C_{ov}+n^2\log n)\)</strong>
-      </div>
-    </div>
-  </div>
+<div class="cx-result">
+<span>Time Complexity</span>
+<strong>\(O(n^2C_{ov}+n^2\log n)\)</strong>
+</div>
+</div>
+</div>
 
-  <div class="cx-footer">
-    <b>Khác biệt:</b> Brute Force xét mọi thứ tự; PGREEDY chỉ sắp xếp và quét E cạnh.
-  </div>
+<div class="cx-footer">
+<b>Khác biệt:</b> Brute Force xét mọi thứ tự; PGREEDY chỉ sắp xếp và quét E cạnh.
+</div>
 </div>
 
 ::: {.notes}
@@ -412,63 +412,63 @@ Thay E bằng n(n−1), ta thu được O(n² C_ov + n² log n). Nếu đồ th�
 
 ## Ví dụ đếm công việc: n = 5 {.smaller}
 
-<div class="cx-slide">
-  <div class="cx-kicker">PHẦN 5 · SAME INPUT, DIFFERENT SEARCH</div>
+<div class="cx-slide" markdown="1">
+<div class="cx-kicker">PHẦN 5 · SAME INPUT, DIFFERENT SEARCH</div>
 
-  <div class="cx-metrics">
-    <div class="cx-metric">
-      <strong>5</strong>
-      <span>Chuỗi đầu vào (n)</span>
-    </div>
-    <div class="cx-metric">
-      <strong>20</strong>
-      <span>Cạnh có hướng E = 5×4</span>
-    </div>
-    <div class="cx-metric">
-      <strong>120</strong>
-      <span>Hoán vị 5!</span>
-    </div>
-  </div>
+<div class="cx-metrics">
+<div class="cx-metric">
+<strong>5</strong>
+<span>Chuỗi đầu vào (n)</span>
+</div>
+<div class="cx-metric">
+<strong>20</strong>
+<span>Cạnh có hướng E = 5×4</span>
+</div>
+<div class="cx-metric">
+<strong>120</strong>
+<span>Hoán vị 5!</span>
+</div>
+</div>
 
-  <div class="cx-grid">
-    <div class="cx-example-card bf">
-      <h3>Brute Force</h3>
-      <div class="cx-example-value" style="color:#b65b2d">120 đường đi</div>
-      <div class="cx-example-sub">Mỗi đường đi có 4 cạnh</div>
+<div class="cx-grid">
+<div class="cx-example-card bf">
+<h3>Brute Force</h3>
+<div class="cx-example-value" style="color:#b65b2d">120 đường đi</div>
+<div class="cx-example-sub">Mỗi đường đi có 4 cạnh</div>
 
-      <div class="cx-formula">
-        \(120\times4=480\) phép cộng
-      </div>
+<div class="cx-formula">
+\(120\times4=480\) phép cộng
+</div>
 
-      <table class="cx-table">
-        <tr><th>Công việc</th><th>Số lượng</th></tr>
-        <tr><td>Tính overlap</td><td>20 lần</td></tr>
-        <tr><td>Đường đi cần xét</td><td>120</td></tr>
-        <tr><td>Cộng trọng số</td><td>480</td></tr>
-      </table>
-    </div>
+<table class="cx-table">
+<tr><th>Công việc</th><th>Số lượng</th></tr>
+<tr><td>Tính overlap</td><td>20 lần</td></tr>
+<tr><td>Đường đi cần xét</td><td>120</td></tr>
+<tr><td>Cộng trọng số</td><td>480</td></tr>
+</table>
+</div>
 
-    <div class="cx-example-card pg">
-      <h3>PGREEDY</h3>
-      <div class="cx-example-value" style="color:#3473b9">20 cạnh</div>
-      <div class="cx-example-sub">Sắp xếp theo trọng số giảm dần</div>
+<div class="cx-example-card pg">
+<h3>PGREEDY</h3>
+<div class="cx-example-value" style="color:#3473b9">20 cạnh</div>
+<div class="cx-example-sub">Sắp xếp theo trọng số giảm dần</div>
 
-      <div class="cx-formula">
-        \(O(20\log20)+O(20)\)
-      </div>
+<div class="cx-formula">
+\(O(20\log20)+O(20)\)
+</div>
 
-      <table class="cx-table">
-        <tr><th>Công việc</th><th>Số lượng</th></tr>
-        <tr><td>Tính overlap</td><td>20 lần</td></tr>
-        <tr><td>Cạnh cần sắp xếp</td><td>20</td></tr>
-        <tr><td>Cạnh cần kiểm tra</td><td>Tối đa 20</td></tr>
-      </table>
-    </div>
-  </div>
+<table class="cx-table">
+<tr><th>Công việc</th><th>Số lượng</th></tr>
+<tr><td>Tính overlap</td><td>20 lần</td></tr>
+<tr><td>Cạnh cần sắp xếp</td><td>20</td></tr>
+<tr><td>Cạnh cần kiểm tra</td><td>Tối đa 20</td></tr>
+</table>
+</div>
+</div>
 
-  <div class="cx-footer">
-    <b>Lưu ý:</b> 480 phép cộng của Brute Force và 20 cạnh của PGREEDY là hai loại công việc khác nhau; không thể coi chúng là cùng một đơn vị thời gian.
-  </div>
+<div class="cx-footer">
+<b>Lưu ý:</b> 480 phép cộng của Brute Force và 20 cạnh của PGREEDY là hai loại công việc khác nhau; không thể coi chúng là cùng một đơn vị thời gian.
+</div>
 </div>
 
 ::: {.notes}
@@ -479,59 +479,58 @@ PGREEDY cũng tính overlap 20 lần, sau đó sắp xếp danh sách 20 cạnh 
 Vì vậy, slide này so sánh quy mô công việc của hai cách tìm nghiệm, không khẳng định 480 phép cộng tương đương với 20 phép kiểm tra cạnh.
 :::
 
-
 ## Space Complexity: Brute Force lưu những gì? {.smaller}
 
-<div class="cx-slide">
-  <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 01</div>
-  <p class="cx-lead">Brute Force cần lưu bảng trọng số và một số trạng thái để đánh giá từng hoán vị.</p>
+<div class="cx-slide" markdown="1">
+<div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 01</div>
+<p class="cx-lead">Brute Force cần lưu bảng trọng số và một số trạng thái để đánh giá từng hoán vị.</p>
 
-  <div class="cx-memory-card bf">
-    <div class="cx-memory-title">
-      <strong>BRUTE FORCE</strong>
-      <span>MA TRẬN OVERLAP</span>
-    </div>
+<div class="cx-memory-card bf">
+<div class="cx-memory-title">
+<strong>BRUTE FORCE</strong>
+<span>MA TRẬN OVERLAP</span>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">W</div>
-      <div>
-        <strong>Ma trận overlap \(n\times n\)</strong>
-        <small>Lưu trọng số của các cạnh đã tính: \(O(n^2)\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">W</div>
+<div>
+<strong>Ma trận overlap \(n\times n\)</strong>
+<small>Lưu trọng số của các cạnh đã tính: \(O(n^2)\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">π</div>
-      <div>
-        <strong>Hoán vị hiện tại và hoán vị tốt nhất</strong>
-        <small>Mỗi danh sách chứa n chỉ số: \(O(n)\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">π</div>
+<div>
+<strong>Hoán vị hiện tại và hoán vị tốt nhất</strong>
+<small>Mỗi danh sách chứa n chỉ số: \(O(n)\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">KMP</div>
-      <div>
-        <strong>Mảng tiền tố tạm thời</strong>
-        <small>Chỉ dùng cho một cặp chuỗi đang tính overlap: \(O(\ell_{\max})\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">KMP</div>
+<div>
+<strong>Mảng tiền tố tạm thời</strong>
+<small>Chỉ dùng cho một cặp chuỗi đang tính overlap: \(O(\ell_{\max})\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-total">
-      <span>Auxiliary Space</span>
-      <strong>\(O(n^2+\ell_{\max})\)</strong>
-    </div>
-  </div>
+<div class="cx-memory-total">
+<span>Auxiliary Space</span>
+<strong>\(O(n^2+\ell_{\max})\)</strong>
+</div>
+</div>
 
-  <div class="cx-bottom-grid">
-    <div class="cx-note">
-      <b>Không cần O(n!) bộ nhớ</b><br>
-      Chương trình sinh từng hoán vị, đánh giá xong rồi chuyển sang hoán vị tiếp theo.
-    </div>
-    <div class="cx-total-note">
-      <small>Tính cả L ký tự đầu vào</small>
-      <strong>\(O(L+n^2)\)</strong>
-    </div>
-  </div>
+<div class="cx-bottom-grid">
+<div class="cx-note">
+<b>Không cần O(n!) bộ nhớ</b><br>
+Chương trình sinh từng hoán vị, đánh giá xong rồi chuyển sang hoán vị tiếp theo.
+</div>
+<div class="cx-total-note">
+<small>Tính cả L ký tự đầu vào</small>
+<strong>\(O(L+n^2)\)</strong>
+</div>
+</div>
 </div>
 
 ::: {.notes}
@@ -549,56 +548,56 @@ Vậy bộ nhớ phụ trợ là O(n² + ell_max). Nếu tính cả dữ liệu 
 
 ## Space Complexity: PGREEDY lưu những gì? {.smaller}
 
-<div class="cx-slide">
-  <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 02</div>
-  <p class="cx-lead">PGREEDY lưu danh sách cạnh để sắp xếp và bốn mảng theo dõi các đường đi.</p>
+<div class="cx-slide" markdown="1">
+<div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 02</div>
+<p class="cx-lead">PGREEDY lưu danh sách cạnh để sắp xếp và bốn mảng theo dõi các đường đi.</p>
 
-  <div class="cx-memory-card pg">
-    <div class="cx-memory-title">
-      <strong>PGREEDY</strong>
-      <span>DANH SÁCH CẠNH</span>
-    </div>
+<div class="cx-memory-card pg">
+<div class="cx-memory-title">
+<strong>PGREEDY</strong>
+<span>DANH SÁCH CẠNH</span>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">E</div>
-      <div>
-        <strong>Danh sách E cạnh có trọng số</strong>
-        <small>\(E=n(n-1)\), lưu để sắp xếp: \(O(n^2)\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">E</div>
+<div>
+<strong>Danh sách E cạnh có trọng số</strong>
+<small>\(E=n(n-1)\), lưu để sắp xếp: \(O(n^2)\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">4 × n</div>
-      <div>
-        <strong>Bốn mảng endpoint</strong>
-        <small>`left`, `right`, `leftend`, `rightend`: tổng \(O(n)\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">4 × n</div>
+<div>
+<strong>Bốn mảng endpoint</strong>
+<small>`left`, `right`, `leftend`, `rightend`: tổng \(O(n)\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-row">
-      <div class="cx-memory-key">KMP</div>
-      <div>
-        <strong>Mảng tiền tố tạm thời</strong>
-        <small>Chỉ dùng khi tính overlap cho một cặp: \(O(\ell_{\max})\).</small>
-      </div>
-    </div>
+<div class="cx-memory-row">
+<div class="cx-memory-key">KMP</div>
+<div>
+<strong>Mảng tiền tố tạm thời</strong>
+<small>Chỉ dùng khi tính overlap cho một cặp: \(O(\ell_{\max})\).</small>
+</div>
+</div>
 
-    <div class="cx-memory-total">
-      <span>Auxiliary Space</span>
-      <strong>\(O(n^2+\ell_{\max})\)</strong>
-    </div>
-  </div>
+<div class="cx-memory-total">
+<span>Auxiliary Space</span>
+<strong>\(O(n^2+\ell_{\max})\)</strong>
+</div>
+</div>
 
-  <div class="cx-bottom-grid">
-    <div class="cx-note">
-      <b>Phần chiếm bộ nhớ lớn nhất</b><br>
-      Danh sách cạnh có E = n(n−1) phần tử, nên cần \(O(n^2)\).
-    </div>
-    <div class="cx-total-note">
-      <small>Tính cả L ký tự đầu vào</small>
-      <strong>\(O(L+n^2)\)</strong>
-    </div>
-  </div>
+<div class="cx-bottom-grid">
+<div class="cx-note">
+<b>Phần chiếm bộ nhớ lớn nhất</b><br>
+Danh sách cạnh có E = n(n−1) phần tử, nên cần \(O(n^2)\).
+</div>
+<div class="cx-total-note">
+<small>Tính cả L ký tự đầu vào</small>
+<strong>\(O(L+n^2)\)</strong>
+</div>
+</div>
 </div>
 
 ::: {.notes}
@@ -613,69 +612,68 @@ Vì vậy bộ nhớ phụ trợ của PGREEDY cũng là O(n²+ell_max). Khi tí
 Lưu ý: thao tác sắp xếp cũng có thể sử dụng bộ nhớ tạm. Tuy nhiên, lượng bộ nhớ phụ của thuật toán sắp xếp so sánh thông dụng không vượt quá O(E), đã nằm trong O(n²) của danh sách cạnh.
 :::
 
-
 ## Tổng hợp độ phức tạp: Time vs Space {.smaller}
 
-<div class="cx-slide">
-  <div class="cx-kicker">PHẦN 5 · FINAL COMPARISON</div>
-  <p class="cx-lead">Hai thuật toán có bộ nhớ cùng bậc, nhưng thời gian tìm nghiệm rất khác nhau.</p>
+<div class="cx-slide" markdown="1">
+<div class="cx-kicker">PHẦN 5 · FINAL COMPARISON</div>
+<p class="cx-lead">Hai thuật toán có bộ nhớ cùng bậc, nhưng thời gian tìm nghiệm rất khác nhau.</p>
 
-  <table class="cx-summary-table">
-    <thead>
-      <tr>
-        <th>Tiêu chí</th>
-        <th>Brute Force</th>
-        <th>PGREEDY</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Ứng viên cần xét</td>
-        <td>\(n!\) đường đi</td>
-        <td>\(E=n(n-1)\) cạnh</td>
-      </tr>
-      <tr>
-        <td>Time (đã có trọng số)</td>
-        <td>\(O(n!\cdot n)\)</td>
-        <td>\(O(n^2\log n)\)</td>
-      </tr>
-      <tr>
-        <td>Auxiliary Space</td>
-        <td>\(O(n^2+\ell_{\max})\)</td>
-        <td>\(O(n^2+\ell_{\max})\)</td>
-      </tr>
-      <tr>
-        <td>Total Space</td>
-        <td>\(O(L+n^2)\)</td>
-        <td>\(O(L+n^2)\)</td>
-      </tr>
-    </tbody>
-  </table>
+<table class="cx-summary-table">
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Brute Force</th>
+<th>PGREEDY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ứng viên cần xét</td>
+<td>\(n!\) đường đi</td>
+<td>\(E=n(n-1)\) cạnh</td>
+</tr>
+<tr>
+<td>Time (đã có trọng số)</td>
+<td>\(O(n!\cdot n)\)</td>
+<td>\(O(n^2\log n)\)</td>
+</tr>
+<tr>
+<td>Auxiliary Space</td>
+<td>\(O(n^2+\ell_{\max})\)</td>
+<td>\(O(n^2+\ell_{\max})\)</td>
+</tr>
+<tr>
+<td>Total Space</td>
+<td>\(O(L+n^2)\)</td>
+<td>\(O(L+n^2)\)</td>
+</tr>
+</tbody>
+</table>
 
-  <div class="cx-grid">
-    <div class="cx-card bf">
-      <div class="cx-card-title">
-        <span class="cx-number">A</span>
-        <strong>Brute Force</strong>
-      </div>
-      <p style="font-size:15px;color:#52647b;margin:0">
-        Chậm do phải xét mọi hoán vị, nhưng tìm được nghiệm tối ưu toàn cục.
-      </p>
-    </div>
-    <div class="cx-card pg">
-      <div class="cx-card-title">
-        <span class="cx-number">B</span>
-        <strong>PGREEDY</strong>
-      </div>
-      <p style="font-size:15px;color:#52647b;margin:0">
-        Nhanh hơn nhờ không duyệt mọi đường đi, nhưng không bảo đảm nghiệm tối ưu toàn cục.
-      </p>
-    </div>
-  </div>
+<div class="cx-grid">
+<div class="cx-card bf">
+<div class="cx-card-title">
+<span class="cx-number">A</span>
+<strong>Brute Force</strong>
+</div>
+<p style="font-size:15px;color:#52647b;margin:0">
+Chậm do phải xét mọi hoán vị, nhưng tìm được nghiệm tối ưu toàn cục.
+</p>
+</div>
+<div class="cx-card pg">
+<div class="cx-card-title">
+<span class="cx-number">B</span>
+<strong>PGREEDY</strong>
+</div>
+<p style="font-size:15px;color:#52647b;margin:0">
+Nhanh hơn nhờ không duyệt mọi đường đi, nhưng không bảo đảm nghiệm tối ưu toàn cục.
+</p>
+</div>
+</div>
 
-  <div class="cx-footer">
-    <b>Điểm cần nhớ:</b> \(n!\) là số nghiệm cần thử, không phải số phần tử phải lưu. Độ phức tạp thời gian và bộ nhớ đo hai loại tài nguyên khác nhau.
-  </div>
+<div class="cx-footer">
+<b>Điểm cần nhớ:</b> \(n!\) là số nghiệm cần thử, không phải số phần tử phải lưu. Độ phức tạp thời gian và bộ nhớ đo hai loại tài nguyên khác nhau.
+</div>
 </div>
 
 ::: {.notes}
