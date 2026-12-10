@@ -1,0 +1,64 @@
+## NAIVE_GREEDY
+
+::: {.algo-box}
+::: {.algo-title}
+Thuật toán 3: Thuật toán $NAIVE\_GREEDY$
+:::
+
+::: {.algo-io}
+- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
+- *Yêu cầu:* Tìm SCS cho $S$
+:::
+
+- Lặp lại các bước sau cho đến khi $S$ chỉ còn một xâu:
+    - Bước một: Duyệt toàn bộ $n(n-1)$ cặp có thứ tự $(s_i, s_j)$, tính $\psi(s_i, s_j)$ và chọn cặp có $\psi$ lớn nhất
+    - Bước hai: Xóa $s_i, s_j$ khỏi $S$, thêm xâu mới $s_i \circ s_j$ vào $S$
+- Nếu không còn cặp nào chồng lấn, nối các xâu còn lại với nhau
+:::
+
+## NAIVE\_GREEDY: độ phức tạp
+
+* Mỗi vòng lặp duyệt $O(n^2)$ cặp xâu, mỗi cặp phải tính lại $\psi$ trong thời gian tỉ lệ với độ dài xâu $L$
+* Có $n - 1$ vòng lặp, nên tổng thời gian xấp xỉ $O(n^3 L)$
+* Sau mỗi vòng chỉ có một xâu mới xuất hiện, nhưng toàn bộ các chồng lấn bị tính lại từ đầu
+* Bộ nhớ chỉ cần $O(m)$, với $m$ là tổng độ dài các xâu
+
+## PGREEDY
+
+GREEDY lặp lại hai việc: tìm cặp tốt nhất, rồi gộp cặp đó. PGREEDY cải tiến dựa trên một quan quan sát:
+
+* Với tập không có xâu con, xâu mới $s_i \circ s_j$ có tiền tố là tiền tố của $s_i$ và hậu tố là hậu tố của $s_j$
+* Vì vậy mọi chồng lấn của xâu mới đã nằm sẵn trong danh sách ban đầu, không có chồng lấn mới nào xuất hiện, các cạnh chỉ bị loại dần
+* Do đó có thể tính tất cả chồng lấn **một lần**, sắp xếp, rồi duyệt qua danh sách một lượt
+* Bước một trở thành: lấy cạnh hợp lệ dài nhất tiếp theo trong danh sách đã sắp xếp
+* Bước hai trở thành: gộp "ảo", đánh dấu cạnh đã dùng và hợp nhất hai đường đi bằng Union-Find, không cần tạo xâu mới
+
+## PGREEDY
+
+::: {.algo-box}
+::: {.algo-title}
+Thuật toán 4: Thuật toán PGREEDY (Turner, 1986)
+:::
+
+::: {.algo-io}
+* Dữ liệu đầu vào: Đồ thị chồng lấn $G = (V, E)$, mỗi đỉnh là một xâu, mỗi cạnh $(u, v)$ có độ dài $\psi(s_u, s_v)$
+* Yêu cầu: Chọn các cạnh tạo thành những đường đi rời nhau có tổng độ dài lớn
+:::
+
+* Sắp xếp $E$ theo độ dài giảm dần
+* Với mỗi cạnh $(u, v)$ theo thứ tự đó, chọn cạnh nếu thỏa cả ba điều kiện:
+    * $u$ chưa có xâu đứng sau
+    * $v$ chưa có xâu đứng trước
+    * $u$ và $v$ thuộc hai đường đi khác nhau (để không tạo chu trình)
+* Ghép các xâu dọc theo các đường đi đã chọn để được superstring
+:::
+
+## So sánh NAIVE\_GREEDY và PGREEDY
+
+| | NAIVE\_GREEDY | PGREEDY |
+|:--|:--|:--|
+| Bước một: tìm cặp tốt nhất | Duyệt mọi cặp ở mỗi vòng | Tính chồng lấn một lần, sắp xếp, lấy theo thứ tự |
+| Bước hai: gộp cặp | Tạo xâu mới, xóa hai xâu cũ | Đánh dấu cạnh và hợp nhất bằng Union-Find |
+| Tránh chu trình | Không cần, vì xâu cũ đã bị xóa | `find(a) != find(b)` |
+| Thời gian | xấp xỉ $O(n^3 L)$ | $O(n^2 \log n)$ trong trường hợp xấu nhất |
+| Bộ nhớ | $O(m)$ | $O(m + E)$ |

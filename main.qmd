@@ -58,7 +58,10 @@ bibliography: references.bib
 
 # Code python
 
+{{< include slides/03_1-additional_def.qmd >}}
+
 {{< include slides/03-python-impl.qmd >}}
+
 
 # Visualization
 
