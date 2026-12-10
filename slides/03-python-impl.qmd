@@ -146,6 +146,46 @@
   font-size: 19px;
 }
 
+.reveal .slides section.impl-slide table.impl-cx {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.reveal .slides section.impl-slide table.impl-cx th,
+.reveal .slides section.impl-slide table.impl-cx td {
+  padding: 6px 10px;
+}
+
+.reveal .slides section.impl-slide table.impl-cx td:nth-child(2) {
+  color: #a95328;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reveal .slides section.impl-slide table.impl-cx td:nth-child(3) {
+  color: #2f69a9;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reveal .slides section.impl-slide table.impl-cx tr:last-child td {
+  background: #edf4ff;
+  border-top: 3px solid #004AAD;
+  font-size: 24px;
+}
+
+.reveal .impl-legend {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  color: #475569;
+}
+
+.reveal .impl-foot {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #64748b;
+}
+
 .reveal .impl-ok {
   color: #16834b;
   font-weight: 700;
@@ -354,6 +394,40 @@ Pha 2 duyệt toàn bộ n giai thừa hoán vị chỉ số đỉnh và chỉ t
 Pha 3 chỉ ghép chuỗi đúng một lần duy nhất theo best_path tìm được.
 :::
 
+## Độ phức tạp từng hàm: `hamilton_bruteforce_superstring.py` {.impl-slide}
+
+::: {.impl-legend}
+**Ký hiệu:** $n$ = số xâu, $\ell$ = độ dài xâu dài nhất, $\sigma = |\Sigma|$ = kích thước bảng chữ cái. **Trung bình:** các xâu ngẫu nhiên, phân bố đều trên $\Sigma$.
+:::
+
+| Hàm / bước | Xấu nhất | Trung bình | Vì sao |
+|:--------------------|:---------:|:---------:|:----------------------------------------------|
+| `calculate_overlap` (1 cặp) | $O(\ell^2)$ | $O(\ell^2/\sigma)$ | Xấu nhất: `left = AAAA…`, `right = AA…ABB…B` → **mọi** vị trí khớp ký tự đầu, mỗi lần `startswith` so ~$\ell/2$ ký tự. Trung bình: chỉ ~$\ell/\sigma$ vị trí khớp, nhưng mỗi lần cắt lát `left_str[start_idx:]` sao chép $O(\ell)$ |
+| `remove_substrings` | $O(n^2\ell^2)$ | $O(n^2\ell)$ | $n(n-1)$ phép `in`. Xấu nhất khi không xâu nào là xâu con (`any` không dừng sớm), mỗi phép so khớp $O(\ell^2)$\*; trung bình $O(\ell)$ |
+| `brute_hamilton` · khử trùng `dict.fromkeys` | $O(n\ell)$ | $O(n\ell)$ | Băm $n$ xâu, mỗi xâu $O(\ell)$ |
+| `brute_hamilton` · Pha 1 `overlap_matrix` | $O(n^2\ell^2)$ | $O(n^2\ell^2/\sigma)$ | $n(n-1)$ lần gọi `calculate_overlap` |
+| `brute_hamilton` · Pha 2 `permutations` | $\Theta(n!\cdot n)$ | $\Theta(n!\cdot n)$ | Không cắt tỉa → luôn duyệt đủ $n!$ hoán vị; mỗi hoán vị sinh tuple $O(n)$ + $n-1$ phép cộng |
+| `brute_hamilton` · Pha 3 ghép chuỗi | $O(n\ell)$ | $O(n\ell)$ | Nối $n-1$ phần đuôi, mỗi phần $\le \ell$ |
+| `main` (đọc `input().split()`) | $O(n\ell)$ | $O(n\ell)$ | Đọc toàn bộ ký tự đầu vào |
+| **Cả chương trình** | $O(n^2\ell^2 + n!\cdot n)$ | $O(n^2\ell^2/\sigma + n!\cdot n)$ | Cộng các dòng trên, giữ số hạng trội |
+: {.impl-table .impl-cx}
+
+::: {.impl-callout}
+**Số hạng $n!\cdot n$ áp đảo** ngay khi $n$ vượt ~10. Đo thực tế ($\ell = 8$): $n = 7 \to 0{,}003$ s, $n = 8 \to 0{,}026$ s, $n = 9 \to 0{,}23$ s — tăng $n$ thêm 1 thì thời gian tăng ~9 lần.
+:::
+
+::: {.impl-foot}
+\* Theo mô hình so khớp ngây thơ. CPython ≥ 3.10 dùng thuật toán Two-Way cho mẫu đủ dài nên `in` thường chạy tuyến tính; $O(\ell^2)$ là cận an toàn.
+:::
+
+::: {.notes}
+Slide này tính độ phức tạp của từng hàm trong file vét cạn, với n là số xâu, l là độ dài xâu dài nhất, sigma là kích thước bảng chữ cái.
+calculate_overlap: trường hợp xấu nhất là xâu trái toàn chữ A và xâu phải gồm nửa đầu A nửa sau B. Khi đó mọi vị trí đều khớp ký tự đầu, mỗi lần startswith phải so khoảng l/2 ký tự rồi mới thất bại, nên O(l²). Trung bình chỉ khoảng l/sigma vị trí khớp ký tự đầu, nhưng mỗi lần cắt lát left_str[start_idx:] lại sao chép một xâu mới dài O(l), nên vẫn là O(l²/sigma).
+remove_substrings làm n(n-1) phép kiểm tra xâu con. Xấu nhất khi không có xâu nào là xâu con, hàm any không dừng sớm.
+brute_hamilton gồm ba pha: pha 1 gọi calculate_overlap n(n-1) lần; pha 2 duyệt đủ n giai thừa hoán vị, không có cắt tỉa nên trường hợp xấu nhất, trung bình và tốt nhất đều như nhau, Theta(n! · n); pha 3 chỉ ghép chuỗi một lần.
+Cộng lại, cả chương trình là O(n²l² + n!·n). Số hạng giai thừa áp đảo rất nhanh: đo thực tế, mỗi lần tăng n thêm 1 thời gian tăng khoảng 9 lần.
+:::
+
 ## Từ Greedy co đỉnh sang Fast Greedy {.impl-slide}
 
 Vì sao `fast_greedy.py` không xoá và ghép chuỗi trực tiếp trên danh sách qua từng vòng như lúc trace tay?
@@ -384,7 +458,7 @@ Giữ nguyên mảng `reads`, nâng cấp bằng **3 cấu trúc dữ liệu**:
 
 1. **Bảng băm tiền tố `prefix_idx`:** Lọc thẳng các cặp có chồng lấp $\ge \text{min\_overlap}$, không xét các cặp bằng `0`.
 2. **Mảng cạnh sắp xếp `edges`:** Tính trọng số **1 lần duy nhất**, sắp xếp giảm dần theo `overlap_len`.
-3. **Con trỏ `left`/`right` + Union-Find `parent`:** Kiểm tra nhánh rẽ trong $O(1)$ và chu trình trong $O(\alpha(n))$, chỉ nối chuỗi thật ở bước cuối!
+3. **Con trỏ `left`/`right` + Union-Find `parent`:** Kiểm tra nhánh rẽ trong $O(1)$ và chu trình trong khấu hao $O(\log n)$, chỉ nối chuỗi thật ở bước cuối!
 :::
 :::
 ::::
@@ -439,9 +513,9 @@ Từ **$3{,}483{,}822$** cặp có hướng, lọc ra đúng **$17{,}710$** cạ
 **Nhận xét cốt lõi:**  
 Để hậu tố `suffix` của `read_a` khớp tiền tố của `reads[j]` với độ dài $\ge m$, thì **$m$ ký tự đầu của `suffix`** bắt buộc phải bằng **$m$ ký tự đầu của `reads[j]`**.
 
-- **Bước 1 (Dòng 27–29):** Băm tiền tố `read[:min_overlap]` của mọi chuỗi vào `defaultdict(list)`.
-- **Bước 2 (Dòng 32–36):** Trượt `start_pos` từ `1` để trích từng `suffix` và khóa `prefix_kmer`.
-- **Bước 3 (Dòng 37–40):** Tra bảng băm $O(1)$ lấy đúng các ứng viên `j`, rồi kiểm chứng đầy đủ bằng `reads[j].startswith(suffix)`.
+- **Bước 1 (Dòng 23–25):** Băm tiền tố `read[:min_overlap]` của mọi chuỗi vào `defaultdict(list)`.
+- **Bước 2 (Dòng 28–31):** Trượt `start_pos` từ `1` để trích từng `suffix` và khóa `prefix_kmer`.
+- **Bước 3 (Dòng 33–36):** Tra bảng băm $O(1)$ lấy đúng các ứng viên `j`, rồi kiểm chứng đầy đủ bằng `reads[j].startswith(suffix)`.
 :::
 :::
 ::::
@@ -506,7 +580,7 @@ Khóa `(-e[0], e[1], e[2])` xét cạnh có `overlap_len` lớn nhất trước;
 
 1. `right[a] is None`: Đỉnh `a` chưa nối sang đỉnh nào phía sau (**bậc ra $\le 1$**).
 2. `left[b] is None`: Đỉnh `b` chưa có đỉnh nào nối vào phía trước (**bậc vào $\le 1$**).
-3. `find_root(a) != find_root(b)`: `a` và `b` khác thành phần liên thông (**không khép chu trình**), dùng DSU có nén đường đi *path compression*.
+3. `find_root(a) != find_root(b)`: `a` và `b` khác thành phần liên thông (**không khép chu trình**), dùng DSU nén đường kiểu *path halving* (`parent[x] = parent[parent[x]]`).
 
 ::: {.impl-callout}
 Hợp lệ → gán liên kết `right[a]`, `left[b]`, gộp gốc `parent[root_b] = root_a` và ghi log `events`.
@@ -519,7 +593,7 @@ Hợp lệ → gán liên kết `right[a]`, `left[b]`, gộp gốc `parent[root_
 Sau khi có danh sách cạnh, greedy_events sắp xếp tất cả cạnh giảm dần theo độ chồng lấp trong O(E log E).
 Một đường đi hợp lệ trên đồ thị không được phép phân nhánh và không được phép tạo chu trình khép kín. Chương trình kiểm soát hai ràng buộc này cực nhanh:
 Thứ nhất, hai mảng right và left đóng vai trò danh sách liên kết kép, đảm bảo mỗi đỉnh có tối đa một đỉnh kế tiếp và một đỉnh đứng trước trong O(1).
-Thứ hai, cấu trúc Disjoint Set Union với mảng parent và hàm find_root có nén đường đi kiểm tra xem a và b đã nằm trên cùng một đoạn lắp ráp hay chưa; nếu cùng gốc thì cạnh a -> b sẽ đóng chu trình nên bị loại bỏ.
+Thứ hai, cấu trúc Disjoint Set Union với mảng parent và hàm find_root nén đường kiểu path halving kiểm tra xem a và b đã nằm trên cùng một đoạn lắp ráp hay chưa; nếu cùng gốc thì cạnh a -> b sẽ đóng chu trình nên bị loại bỏ.
 :::
 
 ## Dựng chuỗi `contigs` & Trace trên ví dụ {.impl-slide}
@@ -586,6 +660,37 @@ def calculate_n50(lengths: List[int]) -> int:
 Khi lắp ráp dữ liệu DNA thật có thể sinh nhiều contigs rời nhau, hàm calculate_n50 phía dưới dùng để đánh giá độ liên tục của bộ lắp ráp ở phần 6.
 :::
 
+## Độ phức tạp từng hàm: `fast_greedy.py` {.impl-slide}
+
+::: {.impl-legend}
+**Ký hiệu:** $n$ = số reads, $\ell$ = độ dài read, $m$ = `min_overlap`, $E$ = số cạnh tìm được, $k$ = số contig. **Trung bình:** reads lấy từ genome không lặp, $\sigma^m \gg n$ ($4^{20} \approx 10^{12}$) nên gần như không có ứng viên giả, $E/n = O(\ell)$.
+:::
+
+| Hàm / bước | Xấu nhất | Trung bình | Vì sao |
+|:--------------------|:---------:|:---------:|:----------------------------------------------|
+| `read_fastq` + `dict.fromkeys` | $O(n\ell)$ | $O(n\ell)$ | Đọc $4n$ dòng, băm $n$ reads |
+| `find_overlaps` · lập `prefix_idx` | $O(nm)$ | $O(nm)$ | Băm $n$ tiền tố dài $m$ |
+| `find_overlaps` · quét hậu tố | $O(n\ell^2)$ | $O(n\ell^2)$ | $n(\ell-m)$ vị trí, mỗi vị trí cắt lát `read_a[start_pos:]` $O(\ell)$ + băm k-mer $O(m)$ |
+| `find_overlaps` · kiểm tra ứng viên | $O(n^2\ell^2)$ | $O(E\ell)$ | Mỗi `startswith` $O(\ell)$. Xấu nhất: vùng lặp (vd. `A…A` + 1 ký tự riêng) → mọi lần tra bảng trả về **cả $n$** ứng viên |
+| `greedy_events` · sắp xếp `edges` | $O(E\log E)$ | $O(E\log E)$ | Timsort. Xấu nhất $E = n(n-1)(\ell-m)$ khi reads trùng/tuần hoàn |
+| `greedy_events` · vòng chọn cạnh + `find_root` | $O(E\log n)$ | $\approx O(E)$ | Kiểm tra `left`/`right` $O(1)$; DSU chỉ nén đường (path halving), **không** hợp theo hạng → khấu hao $O(\log n)$ mỗi `find` |
+| `greedy_events` · dựng `contigs` | $O(n\ell)$ | $O(n\ell)$ | Mỗi read được nối đúng 1 lần |
+| `calculate_n50` | $O(k\log k)$ | $O(k\log k)$ | Sắp xếp $k \le n$ độ dài contig |
+| **Cả chương trình** | $O(n^2\ell(\ell + \log n))$ | $O(n\ell^2 + E\log E)$ | Cộng các dòng trên, thay $E = O(n^2\ell)$ ở trường hợp xấu nhất |
+: {.impl-table .impl-cx}
+
+::: {.impl-callout}
+**Đo thực tế:** `ads1_week4_reads.fq` ($n = 1{,}867$, $\ell = 100$, $E = 17{,}710$) → `greedy_events` chạy hết **0,04 s**. Input xấu nhất tự dựng (`A`×99 + 1 ký tự riêng, $E = 0$): $n = 100 \to 200 \to 400$ mất $0{,}03 \to 0{,}11 \to 0{,}46$ s — $n$ gấp đôi thì thời gian gấp 4, đúng bậc $n^2$.
+:::
+
+::: {.notes}
+Với fast_greedy.py, n là số reads, l là độ dài read, m là min_overlap, E là số cạnh tìm được.
+Đọc file và khử trùng tốn O(nl).
+find_overlaps có ba phần. Lập bảng băm tiền tố tốn O(nm). Quét hậu tố: mỗi read có l-m vị trí, mỗi vị trí cắt lát một hậu tố mới O(l), nên O(nl²). Phần kiểm tra ứng viên phụ thuộc dữ liệu: trên genome không lặp, bảng băm gần như chỉ trả về đúng các cạnh thật, nên tốn O(El). Nhưng nếu dữ liệu có vùng lặp, ví dụ các read toàn chữ A với một ký tự cuối khác nhau, thì mỗi lần tra bảng trả về cả n ứng viên, mỗi ứng viên so O(l), tổng O(n²l²), dù cuối cùng không có cạnh nào.
+greedy_events sắp xếp E cạnh bằng Timsort O(E log E). Vòng chọn cạnh kiểm tra left, right O(1) và gọi find_root. Lưu ý DSU ở đây chỉ nén đường kiểu path halving, không hợp theo hạng, nên mỗi lần find khấu hao O(log n) chứ không phải alpha(n); trên dữ liệu thật cây rất nông nên gần như O(E).
+Cộng lại: xấu nhất O(n²l(l + log n)), trung bình O(nl² + E log E). Đo thực tế trên 1867 reads chỉ mất 0,04 giây; còn input xấu nhất tăng gấp 4 khi n gấp đôi, đúng bậc n².
+:::
+
 ## Đối chiếu hai bản cài đặt & Thực nghiệm {.impl-slide}
 
 | Tiêu chí đối chiếu | `hamilton_bruteforce_superstring.py` | `fast_greedy.py` |
@@ -599,12 +704,12 @@ Khi lắp ráp dữ liệu DNA thật có thể sinh nhiều contigs rời nhau,
 : {.impl-table}
 
 ::: {.impl-callout}
-**Tiếp theo (Phần 4 & 5):** Trực quan hoá từng bước chọn cạnh từ log `events` của hai thuật toán và phân tích định lượng độ phức tạp thời gian — bộ nhớ.
+**Tiếp theo:** Phần 4 tổng hợp độ phức tạp của cả hai chương trình; Phần 5 trực quan hoá từng bước chọn cạnh từ log `events`.
 :::
 
 ::: {.notes}
 Bảng tổng kết đối chiếu trực tiếp hai bản hiện thực cả về cấu trúc dữ liệu lẫn kết quả chạy thực nghiệm.
 Trên 3 bộ test nhỏ từ phần trace tay: Hamilton luôn ra độ dài tối ưu 7 và 8 bất chấp thứ tự đầu vào; trong khi Fast Greedy ra 7 ở bộ thứ nhất nhưng bị rơi vào nghiệm 9 ký tự gồm 2 contigs rời nhau khi đổi thứ tự đầu vào hoặc gặp bẫy tham lam ABCD CDBC BCDA.
 Ngược lại, khi đưa vào tập dữ liệu thật gồm 1,867 đoạn đọc DNA dài 100 ký tự với ngưỡng chồng lấp 20, bản vét cạn Hamilton hoàn toàn tê liệt vì 1867 giai thừa, còn fast_greedy.py thực hiện đúng 1,866 lần ghép từ 17,710 cạnh để khôi phục trọn vẹn 1 contig duy nhất dài 15,894 bp chỉ trong tích tắc.
-Phần tiếp theo sẽ trực quan hóa quá trình chạy của các thuật toán này.
+Phần tiếp theo sẽ tổng hợp độ phức tạp của hai chương trình, sau đó trực quan hóa quá trình chạy.
 :::

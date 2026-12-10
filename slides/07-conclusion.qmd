@@ -1,0 +1,15 @@
+## Kết luận
+
+::: {style="font-size: 0.8em;"}
+- **SCS là bài toán NP-hard** [@gallant1980], mô hình hoá được thành bài toán tìm **đường đi Hamilton có tổng trọng số lớn nhất** trên đồ thị chồng lấp.
+- **Duyệt toàn bộ** luôn cho nghiệm tối ưu nhưng tốn $\Theta(n!\cdot n)$ → chỉ dùng được khi $n \lesssim 10$.
+- **GREEDY** chạy trong thời gian đa thức nhưng **không bảo đảm tối ưu** (phản ví dụ `ABCD, CDBC, BCDA`: 9 so với 8). Nghiệm của GREEDY được chứng minh không dài quá **4 lần** nghiệm tối ưu [@blum1994]; xem thêm [@tarhio1988; @turner1989].
+- **Cấu trúc dữ liệu quyết định tốc độ:** bảng băm tiền tố + sắp xếp cạnh + Union-Find giúp `fast_greedy.py` lắp ráp **1.867 reads** thành **1 contig 15.894 bp** trong **0,04 s** [@langmead_ads].
+:::
+
+## Tài liệu tham khảo {.smaller}
+
+::: {#refs}
+:::
+
+## Cảm ơn thầy cô và các bạn đã lắng nghe! {.center}

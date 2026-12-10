@@ -157,7 +157,7 @@ Với $s_{1}=ABAA$, $s_{2} = AAAB$, ta có bảng giá trị cho k:
 | 3   | $\{B, A, A\}$ | $\{A,A,A\}$ |
 | 4   | $\{A,B,A,A\}$   | $\{A,A,A,B\}$            |
 
-Dễ dàng nhận thấy từ $k=3$,  $a_{4-k+i} \neq b_{i}$  , vậy $\{k\geq_{0}|\,a_{r-k+i} = b_{i} \forall_{1}\leq i\leq k\} = \{1, 2\}$ , và $\psi({s_{1},s_{2}})=2$
+Dễ dàng nhận thấy từ $k=3$ trở đi, $a_{4-k+i} \neq b_{i}$, vậy $\{k \geq 0 \mid a_{r-k+i} = b_{i},\ \forall\, 1\leq i\leq k\} = \{0, 1, 2\}$ và $\psi(s_{1},s_{2})=2$
 
 Do đó $s_{1} \circ s_{2} = ABAAAB$
 
@@ -179,7 +179,7 @@ $$
 
 ## Phương pháp duyệt toàn bộ 
 
-SCS là bài toán NP-hard. Các phương pháp khác nhau đã được đề xuất để giải bài toán trên. Trong đó có thể kể đến thuật toán duyệt toàn bộ sau đây: 
+SCS là bài toán NP-hard [@gallant1980]. Các phương pháp khác nhau đã được đề xuất để giải bài toán trên. Trong đó có thể kể đến thuật toán duyệt toàn bộ sau đây: 
 
 ::: {.algo-box}
 ::: {.algo-title}
@@ -191,22 +191,22 @@ Thuật toán 1: Duyệt toàn bộ tìm SCS
 - *Yêu cầu:* Tìm SCS cho $S$
 :::
 
-- Gọi $P^*$ là đường đi tốt nhất tại thời điểm hiện tại
-- Duyệt toàn bộ $n!$ tổ hợp các đường đi có thể, với mỗi đường đi $P \in \{1, \dots, n \}$:
-	- Tính tổng $\phi(P)=\phi(s_{i},\dots,s_{n}) = |s_{i} \circ \dots \circ s_{n}|$ 
-	- Nếu $\phi(P)$ < $\phi(P^*)$, cập đường đi tốt nhất $P^*$ là $P$
-- $P^*$ là đường đi tốt nhất tìm được SCS
+- Gọi $P^*$ là đường đi tốt nhất tại thời điểm hiện tại, ban đầu $\phi(P^*) = +\infty$
+- Duyệt toàn bộ $n!$ hoán vị $P = (p_{1}, \dots, p_{n})$ của $\{1, \dots, n\}$, với mỗi hoán vị:
+	- Tính $\phi(P) = |s_{p_{1}} \circ s_{p_{2}} \circ \dots \circ s_{p_{n}}|$
+	- Nếu $\phi(P) < \phi(P^*)$, cập nhật đường đi tốt nhất $P^* \leftarrow P$
+- Xâu $s_{p^*_{1}} \circ \dots \circ s_{p^*_{n}}$ ứng với $P^*$ là SCS
 :::
 
 ## Thuật toán gần đúng 
 
 ::: {style="font-size: 0.8em;"}
-- Thuật toán duyệt toàn bộ để giải SCS có độ phức tạp lớn và chỉ có thể để sử dụng để xây dựng xâu mẹ từ tối đa vài chục xâu con. Vì vậy, cần phải áp dụng nhưng phương pháp gần đúng để tìm superstring cho các tập dữ liệu có kích thước lớn.
+- Thuật toán duyệt toàn bộ để giải SCS có độ phức tạp lớn và chỉ có thể sử dụng để xây dựng xâu mẹ từ tối đa vài chục xâu con. Vì vậy, cần phải áp dụng những phương pháp gần đúng để tìm superstring cho các tập dữ liệu có kích thước lớn.
 - Một trong các thuật toán gần đúng được nghiên cứu rộng rãi là thuật toán sử dụng phương pháp tham lam $GREEDY$: 
 
 ::: {.algo-box}
 ::: {.algo-title}
-Thuật toán 2: Thuật tham lam $GREEDY$
+Thuật toán 2: Thuật toán tham lam $GREEDY$
 :::
 
 ::: {.algo-io}
@@ -214,10 +214,10 @@ Thuật toán 2: Thuật tham lam $GREEDY$
 - *Yêu cầu:* Tìm SCS cho $S$
 :::
 
-- Lặp lại các bước sau cho đến khi $S$ chỉ còn một sâu duy nhất:
+- Lặp lại các bước sau cho đến khi $S$ chỉ còn một xâu duy nhất:
 	- Bước một: Tìm một cặp xâu $s_{1},s_{2} \in S$ sao cho $\psi(s_{1},s_{2})$ là lớn nhất.
-	- Bước hai: Thay thế $s_{1},s_{2}$ bằng $s_{1} \circ s_{2}$ trong S
--  Sâu duy nhất còn lại là SCS
+	- Bước hai: Thay thế $s_{1},s_{2}$ bằng $s_{1} \circ s_{2}$ trong $S$
+-  Xâu duy nhất còn lại là một superstring của $S$ (gần đúng, **không** bảo đảm ngắn nhất)
 :::
 :::
 

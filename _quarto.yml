@@ -1,6 +1,9 @@
 project:
   type: default
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "!template.qmd"
 
 format:
   revealjs:

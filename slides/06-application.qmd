@@ -1,6 +1,8 @@
 ## DNA & Quá trình tổng hợp protein
 
-![](/assets/06-application/protein-synthesis.jpg)
+DNA mang thông tin di truyền dưới dạng chuỗi 4 loại nucleotide (A, T, G, C). Thông tin này được phiên mã sang RNA rồi dịch mã thành protein.
+
+![](/assets/06-application/protein-synthesis.jpg){fig-align="center" height="620"}
 
 ## Nhiễm sắc thể và hệ gene
 
@@ -101,15 +103,15 @@ Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nh�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:8.67%; top:30.00%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:42.76%; top:67.43%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:78.57%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Reads: short fragments, original order unknown</div>
+<div data-id="label" class="label">Các đoạn đọc (reads) ngắn, không biết thứ tự ban đầu</div>
 </div>
 ```
 
-## Sắp hàng trình tự gene
+## Lắp ráp trình tự gene
 
-Bởi đầu ra của các máy giải trình tự là các đoạn DNA rời rạc được phân khúc từ mọi vị trí (locus) trên hệ gene, để khôi phục lại được hệ gene hoàn chỉnh cần phải có bước sắp hàng lại chúng.
+Bởi đầu ra của các máy giải trình tự là các đoạn DNA rời rạc được phân khúc từ mọi vị trí (locus) trên hệ gene, để khôi phục lại được hệ gene hoàn chỉnh cần phải **lắp ráp** (assembly) chúng: tìm thứ tự sao cho các đoạn chồng lấp lên nhau. Nếu coi mỗi đoạn đọc là một xâu, bài toán lắp ráp chính là bài toán **SCS**.
 
-## Assembly of a Virus
+## Lắp ráp hệ gene của một virus
 
 ```{=html}
 {{< include /assets/06-application/graph.html >}}

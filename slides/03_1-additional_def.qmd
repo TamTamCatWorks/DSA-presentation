@@ -25,7 +25,7 @@ Thuật toán 3: Thuật toán $NAIVE\_GREEDY$
 
 ## PGREEDY
 
-GREEDY lặp lại hai việc: tìm cặp tốt nhất, rồi gộp cặp đó. PGREEDY cải tiến dựa trên một quan quan sát:
+GREEDY lặp lại hai việc: tìm cặp tốt nhất, rồi gộp cặp đó. PGREEDY cải tiến dựa trên một quan sát:
 
 * Với tập không có xâu con, xâu mới $s_i \circ s_j$ có tiền tố là tiền tố của $s_i$ và hậu tố là hậu tố của $s_j$
 * Vì vậy mọi chồng lấn của xâu mới đã nằm sẵn trong danh sách ban đầu, không có chồng lấn mới nào xuất hiện, các cạnh chỉ bị loại dần
@@ -37,7 +37,7 @@ GREEDY lặp lại hai việc: tìm cặp tốt nhất, rồi gộp cặp đó. 
 
 ::: {.algo-box}
 ::: {.algo-title}
-Thuật toán 4: Thuật toán PGREEDY (Turner, 1986)
+Thuật toán 4: Thuật toán PGREEDY [@turner1989]
 :::
 
 ::: {.algo-io}
@@ -56,9 +56,9 @@ Thuật toán 4: Thuật toán PGREEDY (Turner, 1986)
 ## So sánh NAIVE\_GREEDY và PGREEDY
 
 | | NAIVE\_GREEDY | PGREEDY |
-|:--|:--|:--|
+|:---|:---|:---|
 | Bước một: tìm cặp tốt nhất | Duyệt mọi cặp ở mỗi vòng | Tính chồng lấn một lần, sắp xếp, lấy theo thứ tự |
 | Bước hai: gộp cặp | Tạo xâu mới, xóa hai xâu cũ | Đánh dấu cạnh và hợp nhất bằng Union-Find |
 | Tránh chu trình | Không cần, vì xâu cũ đã bị xóa | `find(a) != find(b)` |
-| Thời gian | xấp xỉ $O(n^3 L)$ | $O(n^2 \log n)$ trong trường hợp xấu nhất |
+| Thời gian | xấp xỉ $O(n^3 L)$ | $O(n^2 \log n)$ trong trường hợp xấu nhất (chưa tính bước tính chồng lấp) |
 | Bộ nhớ | $O(m)$ | $O(m + E)$ |

@@ -3,7 +3,6 @@ title: "Shortest Common Superstring"
 subtitle: "and Its Applications"
 author: "Team 8"
 format: 
-  docx: default
   revealjs: 
     theme: [default, uet.scss]
     width: 1920
@@ -45,6 +44,7 @@ format:
               border-left: 1.5px solid #999;
             }
           </style>
+  docx: default
 bibliography: references.bib
 
 ---
@@ -74,3 +74,7 @@ bibliography: references.bib
 # Ứng dụng 
 
 {{< include slides/06-application.qmd >}}
+
+# Kết luận
+
+{{< include slides/07-conclusion.qmd >}}
