@@ -10,6 +10,7 @@ format:
     margin: 0
     center: false
     slide-level: 2
+    embed-resources: true
 bibliography: references.bib
 
 ---
