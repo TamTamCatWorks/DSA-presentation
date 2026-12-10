@@ -1,3 +1,4 @@
+
 ## Độ phức tạp: Brute Force vs PGREEDY {.smaller}
 
 <span class="ht-step">Phần 5 · Complexity Analysis</span>
@@ -23,13 +24,13 @@ $$
 <div class="ht-box warn">
   <b>Time Complexity</b>
   $$O(n^2 C_{ov}+n!\cdot n)$$
-  <span class="hl">Phần duyệt n! đường đi tăng theo giai thừa.</span>
+  <span class="hl">Phần n! tăng theo giai thừa.</span>
 </div>
 
 <div class="ht-box">
   <b>Auxiliary Space</b>
   $$O(n^2)$$
-  <small>Bảng overlap n × n; chỉ giữ đường đi hiện tại và tốt nhất, không lưu toàn bộ n! đường đi.</small>
+  <small>Lưu bảng overlap n × n; chỉ giữ đường đi hiện tại và tốt nhất, không lưu toàn bộ n! đường đi.</small>
 </div>
 :::
 
@@ -60,10 +61,10 @@ $$
 ::::
 
 <div class="ht-box">
-  <b>Điểm khác biệt:</b> Cả hai đều tính overlap một lần và lưu trọng số. Brute Force duyệt mọi hoán vị; PGREEDY sắp xếp các cạnh rồi chọn cạnh hợp lệ. Cả hai cần O(n²) bộ nhớ phụ trợ khi lưu bảng overlap hoặc danh sách cạnh.
+  <b>Điểm khác biệt:</b> Cả hai đều tính overlap một lần và lưu trọng số. Brute Force duyệt mọi hoán vị; PGREEDY sắp xếp các cạnh rồi chọn cạnh hợp lệ. Cả hai cần O(n²) bộ nhớ phụ trợ.
 </div>
 
-<small>Ghi chú: Hai cận bộ nhớ trên không tính dữ liệu chuỗi đầu vào. Nếu tính cả việc lưu L ký tự đầu vào, tổng bộ nhớ là O(L + n²).</small>
+<small>Chưa tính dữ liệu chuỗi đầu vào. Nếu tính cả việc lưu L ký tự đầu vào, tổng bộ nhớ là O(L + n²).</small>
 
 ::: {.notes}
 Ở đây, em dùng n là số chuỗi và E bằng n nhân (n trừ 1) là số cạnh có hướng. C_ov là chi phí tính overlap cho một cặp chuỗi.
@@ -77,4 +78,102 @@ Thay E bằng n nhân (n trừ 1), ta thu được O(n bình phương nhân C_ov
 Về bộ nhớ, Brute Force lưu bảng overlap n nhân n. PGREEDY lưu danh sách n nhân (n trừ 1) cạnh để sắp xếp. Vì vậy, cả hai đều cần O(n bình phương) bộ nhớ phụ trợ. Nếu tính cả dữ liệu chuỗi đầu vào có L ký tự thì tổng bộ nhớ là O(L cộng n bình phương).
 
 Lưu ý rằng PGREEDY ở đây là thuật toán trên đồ thị trong Section 2.3 của Turner, không phải thuật toán ghép hai chuỗi và tính lại overlap sau mỗi lần ghép.
+:::
+
+---
+
+## Ví dụ trực quan: n = 5 {.smaller}
+
+<span class="ht-step">Phần 5 · Cùng một đầu vào, hai lượng công việc</span>
+
+:::: {.columns}
+::: {.column width="50%"}
+<div style="text-align:center; border:2px solid #B8460F; border-radius:12px; padding:14px 8px;">
+  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#B8460F; font-weight:700;">Brute Force</div>
+  <div style="font-size:2.1em; line-height:1.15; color:#B8460F; font-weight:800;">20 + 480</div>
+  <div style="font-size:0.72em; color:#6B7280;">lần tính overlap + phép cộng trọng số</div>
+  <div style="font-size:0.9em; margin-top:8px;">5 × 4 = 20 &nbsp;·&nbsp; 5! × 4 = 480</div>
+</div>
+:::
+::: {.column width="50%"}
+<div style="text-align:center; border:2px solid #1F5FBF; border-radius:12px; padding:14px 8px;">
+  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#1F5FBF; font-weight:700;">PGREEDY</div>
+  <div style="font-size:2.1em; line-height:1.15; color:#1F5FBF; font-weight:800;">20 + Sort</div>
+  <div style="font-size:0.72em; color:#6B7280;">lần tính overlap + sắp xếp cạnh</div>
+  <div style="font-size:0.9em; margin-top:8px;">20 cạnh · O(20 log 20)</div>
+</div>
+:::
+::::
+
+**PGREEDY qua 3 bước:**
+
+| Bước | Số thao tác |
+|:--|--:|
+| Tính overlap cho mọi cặp có hướng | 5 × 4 = 20 |
+| Sắp xếp danh sách cạnh | O(20 log 20) |
+| Duyệt và kiểm tra các cạnh | O(20) |
+
+<div class="ht-box">
+  <b>Với n = 5:</b> Brute Force phải đánh giá 120 đường đi Hamilton. PGREEDY không duyệt các hoán vị mà sắp xếp và duyệt 20 cạnh. Chi phí sắp xếp tăng theo E log E, nhưng nhỏ hơn rất nhiều so với việc duyệt n! đường đi khi n tăng.
+</div>
+
+::: {.notes}
+Với năm chuỗi, cả hai thuật toán đều cần tính overlap cho 5 nhân 4 bằng 20 cặp có hướng.
+
+Brute Force tiếp tục duyệt 5 giai thừa bằng 120 hoán vị. Mỗi đường đi có 4 cạnh, nên cần 120 nhân 4 bằng 480 phép cộng trọng số.
+
+PGREEDY không duyệt 120 đường đi. Nó sắp xếp 20 cạnh theo trọng số giảm dần, với chi phí O(20 log 20), rồi duyệt 20 cạnh để kiểm tra điều kiện lựa chọn và cập nhật đường đi.
+
+Vì vậy, ta không thể ghi PGREEDY chỉ có 40 phép tính như thuật toán Greedy ghép chuỗi cũ. PGREEDY có thêm bước sắp xếp danh sách cạnh.
+:::
+
+---
+
+## Khả năng mở rộng: Scalability {.smaller}
+
+<span class="ht-step">Phần 5 · Khi số chuỗi tăng</span>
+
+| Số chuỗi (n) | Số cạnh E = n(n − 1) | Brute Force: cộng trọng số n!(n − 1) | PGREEDY: chi phí sắp xếp |
+|--:|--:|--:|--:|
+| **5** | 20 | 480 | O(20 log 20) |
+| **8** | 56 | 282.240 | O(56 log 56) |
+| **10** | 90 | 32.659.200 | O(90 log 90) |
+
+:::: {.columns}
+::: {.column width="50%"}
+**Time Complexity**
+
+- Brute Force:
+  <span class="hl">O(n²·C<sub>ov</sub> + n!·n)</span>
+- PGREEDY:
+  <span class="good">O(n²·C<sub>ov</sub> + n²·log n)</span>
+
+<small>Brute Force tăng theo giai thừa; PGREEDY tăng theo đa thức.</small>
+:::
+::: {.column width="50%"}
+**Auxiliary Space Complexity**
+
+- Brute Force: **O(n²)**
+- PGREEDY: **O(n²)**
+
+<small>Cả hai đều cần lưu n² trọng số hoặc cạnh. PGREEDY không cần lưu n! đường đi.</small>
+:::
+::::
+
+<div class="ht-box warn">
+  <b>Kết luận:</b> Brute Force tìm được nghiệm tối ưu toàn cục nhưng không mở rộng tốt. PGREEDY giảm đáng kể thời gian tìm kiếm nhờ không duyệt mọi hoán vị, đổi lại không đảm bảo tìm được nghiệm tối ưu.
+</div>
+
+<small>Thời gian trên chưa tính riêng chi phí dựng chuỗi kết quả. L là tổng độ dài các chuỗi; nếu tính cả dữ liệu chuỗi, bộ nhớ tổng của cả hai là O(L + n²).</small>
+
+::: {.notes}
+Bảng này cho thấy sự khác biệt khi số chuỗi tăng.
+
+Cả hai thuật toán đều tính overlap cho n nhân (n trừ 1) cặp. Sự khác biệt xuất hiện sau khi có bảng trọng số.
+
+Brute Force phải duyệt n giai thừa hoán vị, mỗi hoán vị cần cộng n trừ 1 trọng số. Vì vậy, số phép cộng tăng rất nhanh: từ 480 khi có 5 chuỗi lên hơn 32 triệu khi có 10 chuỗi.
+
+PGREEDY chỉ cần sắp xếp n nhân (n trừ 1) cạnh và duyệt danh sách đó. Chi phí sắp xếp là O(n bình phương log n), còn duyệt cạnh là O(n bình phương).
+
+Về bộ nhớ phụ trợ, cả hai đều cần O(n bình phương). Brute Force lưu bảng overlap, còn PGREEDY lưu danh sách cạnh cùng các mảng theo dõi đường đi. Điểm khác biệt chính giữa hai thuật toán nằm ở thời gian, không phải bậc độ phức tạp bộ nhớ.
 :::
