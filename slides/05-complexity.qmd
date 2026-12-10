@@ -9,7 +9,7 @@ Cùng một đồ thị có hướng gồm **n đỉnh** và **E = n(n − 1) c�
 
 ::: {.column width="50%"}
 
-::: {.ht-box .warn}
+::::: {.ht-box .warn}
 **A · BRUTE FORCE**
 
 **01 — Tính overlap**
@@ -31,13 +31,13 @@ $$
 $$
 
 <span class="hl">Chi phí chính: duyệt n! đường đi.</span>
-:::
+:::::
 
 :::
 
 ::: {.column width="50%"}
 
-::: {.ht-box}
+::::: {.ht-box}
 **B · PGREEDY**
 
 **01 — Tính overlap**
@@ -63,16 +63,16 @@ $$
 $$
 
 <span class="good">Không cần duyệt n! đường đi.</span>
-:::
+:::::
 
 :::
 
 ::::
 
 <div class="ht-box">
-**KẾT LUẬN**
+  **KẾT LUẬN**
 
-Brute Force thử mọi thứ tự. PGREEDY sắp xếp và quét các cạnh để xây dựng đường đi.
+  Brute Force thử mọi thứ tự. PGREEDY sắp xếp và quét các cạnh để xây dựng đường đi.
 </div>
 
 <small>\(C_{ov}\): chi phí tính overlap giữa một cặp chuỗi. Khi đồ thị đã có trọng số, thời gian riêng của PGREEDY là \(O(n^2\log n)\).</small>
@@ -105,7 +105,7 @@ $$
 
 ::: {.column width="50%"}
 
-::: {.ht-box .warn}
+::::: {.ht-box .warn}
 **BRUTE FORCE**
 
 <div style="font-size:2.8em;font-weight:800;text-align:center;color:#B8460F;line-height:1.2">120</div>
@@ -121,13 +121,13 @@ $$
 $$
 120\times(5-1)=480
 $$
-:::
+:::::
 
 :::
 
 ::: {.column width="50%"}
 
-::: {.ht-box}
+::::: {.ht-box}
 **PGREEDY**
 
 <div style="font-size:2.8em;font-weight:800;text-align:center;color:#2874C8;line-height:1.2">20</div>
@@ -143,16 +143,16 @@ $$
 $$
 O(20\log20)+O(20)
 $$
-:::
+:::::
 
 :::
 
 ::::
 
 <div class="ht-box">
-**KHÁC BIỆT CỐT LÕI**
+  **KHÁC BIỆT CỐT LÕI**
 
-Brute Force đánh giá 120 đường đi. PGREEDY sắp xếp và kiểm tra 20 cạnh, không duyệt mọi hoán vị.
+  Brute Force đánh giá 120 đường đi. PGREEDY sắp xếp và kiểm tra 20 cạnh, không duyệt mọi hoán vị.
 </div>
 
 ::: {.notes}
@@ -171,92 +171,84 @@ Lưu ý, O(20 log 20) là cận thời gian sắp xếp, không phải số phé
 
 <span class="ht-step">PHẦN 5 · SPACE COMPLEXITY</span>
 
-**Bộ nhớ được sử dụng để lưu những gì khi thuật toán đang chạy?**
+**Bộ nhớ phụ trợ được dùng để lưu những cấu trúc nào?**
 
-Gọi \(L\) là tổng số ký tự và \(\ell_{\max}\) là độ dài chuỗi lớn nhất.
+Ký hiệu: \(n\) = số chuỗi · \(E=n(n-1)\) · \(L\) = tổng ký tự · \(\ell_{\max}\) = chuỗi dài nhất.
 
 :::: {.columns}
 
 ::: {.column width="50%"}
 
-::: {.ht-box .warn}
+::::: {.ht-box .warn}
 **A · BRUTE FORCE**
 
-**CÁC VÙNG BỘ NHỚ**
+**BỘ NHỚ ĐƯỢC SỬ DỤNG**
 
-| Cấu trúc | Kích thước |
-|:--|--:|
-| Ma trận overlap \(W\) | \(O(n^2)\) |
-| Hoán vị hiện tại | \(O(n)\) |
-| Hoán vị tốt nhất | \(O(n)\) |
-| Stack đệ quy (nếu có) | \(O(n)\) |
-| KMP tạm thời | \(O(\ell_{\max})\) |
+- Ma trận overlap \(W[n][n]\): \(O(n^2)\)
+- Hoán vị hiện tại và tốt nhất: \(O(n)\)
+- Bộ nhớ tạm KMP: \(O(\ell_{\max})\)
 
 <hr>
 
-**BỘ NHỚ PHỤ TRỢ**
+**AUXILIARY SPACE**
 
 $$
 \boxed{O(n^2+\ell_{\max})}
 $$
 
-Ma trận \(W\) chiếm phần lớn bộ nhớ.
-:::
+<small>Ma trận overlap chiếm phần lớn bộ nhớ.</small>
+:::::
 
 :::
 
 ::: {.column width="50%"}
 
-::: {.ht-box}
+::::: {.ht-box}
 **B · PGREEDY**
 
-**CÁC VÙNG BỘ NHỚ**
+**BỘ NHỚ ĐƯỢC SỬ DỤNG**
 
-| Cấu trúc | Kích thước |
-|:--|--:|
-| Danh sách E cạnh | \(O(n^2)\) |
-| `left`, `right` | \(O(n)\) |
-| `leftend`, `rightend` | \(O(n)\) |
-| KMP tạm thời | \(O(\ell_{\max})\) |
+- Danh sách E cạnh: \(O(n^2)\)
+- Bốn mảng endpoint: \(O(n)\)
+- Bộ nhớ tạm KMP: \(O(\ell_{\max})\)
 
 <hr>
 
-**BỘ NHỚ PHỤ TRỢ**
+**AUXILIARY SPACE**
 
 $$
 \boxed{O(n^2+\ell_{\max})}
 $$
 
-Danh sách cạnh chiếm phần lớn bộ nhớ.
-:::
+<small>Danh sách cạnh chiếm phần lớn bộ nhớ.</small>
+:::::
 
 :::
 
 ::::
 
 <div class="ht-box">
-**PHÂN BIỆT HAI CÁCH TÍNH**
+  **TOTAL SPACE · TÍNH CẢ DỮ LIỆU ĐẦU VÀO**
 
-| Cách tính | Brute Force | PGREEDY |
-|:--|--:|--:|
-| Bộ nhớ phụ trợ | \(O(n^2+\ell_{\max})\) | \(O(n^2+\ell_{\max})\) |
-| Tính cả dữ liệu đầu vào | \(O(L+n^2)\) | \(O(L+n^2)\) |
+  $$
+  \boxed{O(L+n^2)}
+  $$
+
+  Brute Force chỉ sinh từng hoán vị một, không lưu toàn bộ \(n!\) hoán vị.
 </div>
 
-**Vì sao không phải \(O(n!)\)?**
-
-Brute Force sinh và xử lý từng hoán vị một, chỉ giữ hoán vị hiện tại và kết quả tốt nhất. Nó không lưu toàn bộ \(n!\) hoán vị trong RAM.
+<small>Nếu hàm overlap dùng bộ nhớ tạm \(O(1)\) thay vì KMP, bộ nhớ phụ trợ của cả hai giảm còn \(O(n^2)\).</small>
 
 ::: {.notes}
 Ở phần này, em phân biệt bộ nhớ đầu vào và bộ nhớ phụ trợ.
 
 Gọi L là tổng số ký tự của toàn bộ chuỗi, còn ell max là độ dài chuỗi dài nhất.
 
-Với Brute Force, chương trình lưu ma trận overlap kích thước n nhân n. Ngoài ra, nó chỉ cần giữ hoán vị hiện tại và hoán vị tốt nhất, mỗi cái có n phần tử. Nếu dùng KMP để tính overlap, mỗi lần gọi có thể cần một mảng tiền tố tạm thời kích thước tối đa tỷ lệ với ell max. Các mảng này được tạo và sử dụng lần lượt, không phải lưu cho tất cả các cặp cùng lúc.
+Với Brute Force, chương trình lưu ma trận overlap kích thước n nhân n, nên cần O(n bình phương) bộ nhớ. Nó còn giữ hoán vị hiện tại và hoán vị tốt nhất, mỗi hoán vị có n phần tử, nên cần O(n). Nếu dùng KMP để tính overlap, mỗi lần gọi có thể cần một mảng tiền tố tạm thời kích thước tối đa tỷ lệ với ell max. Các mảng này được tạo và sử dụng lần lượt, không phải lưu cho tất cả các cặp cùng lúc.
 
 Vì vậy, bộ nhớ phụ trợ là O(n bình phương cộng ell max). Nếu hàm overlap sử dụng bộ nhớ tạm O(1), cận trở thành O(n bình phương).
 
-Với PGREEDY, chương trình lưu danh sách E cạnh để sắp xếp, tức O(n bình phương) phần tử. Bốn mảng left, right, leftend và rightend chỉ cần O(n) phần tử. Nếu dùng KMP để tính overlap thì cũng cần tối đa O(ell max) bộ nhớ tạm.
+Với PGREEDY, chương trình lưu danh sách E cạnh để sắp xếp, tức O(n bình phương) phần tử. Bốn mảng left, right, leftend và rightend chỉ cần O(n). Nếu dùng KMP để tính overlap thì cũng cần tối đa O(ell max) bộ nhớ tạm.
 
 Vậy bộ nhớ phụ trợ của hai thuật toán đều là O(n bình phương cộng ell max). Nếu tính cả L ký tự đầu vào thì tổng bộ nhớ là O(L cộng n bình phương), vì ell max không vượt quá L.
 
