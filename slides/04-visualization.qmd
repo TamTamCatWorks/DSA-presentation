@@ -1,12 +1,12 @@
 # Visualization
 
-## Brute
+## Brute-force Hamilton
 
 ```{=html}
 {{< include /assets/04-visualization/brute.html >}}
 ```
 
-## GREEDY 
+## Fast greedy
 
 ```{=html}
 {{< include /assets/04-visualization/greedy.html >}}
