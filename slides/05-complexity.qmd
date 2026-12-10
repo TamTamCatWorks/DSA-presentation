@@ -43,6 +43,14 @@
   font-size: 25px;
   color: #172338;
 }
+.reveal .cx-ex-title {
+  font-size: 25px;
+  font-weight: 800;
+  color: #172338;
+  margin: 0 0 6px;
+}
+.reveal .cx-ex-title p { margin: 0; }
+
 .reveal .cx-badge {
   display: inline-grid;
   place-items: center;
@@ -134,16 +142,11 @@
   font-size: 32px;
   line-height: 1.15;
 }
-.reveal .cx-metric span {
+.reveal .cx-metric .cx-metric-label {
   display: block;
   margin-top: 4px;
   color: #475569;
   font-size: 16px;
-}
-.reveal .cx-example-card h3 {
-  margin: 0 0 6px;
-  font-size: 24px;
-  color: #172338;
 }
 .reveal .cx-example-value {
   font-size: 34px;
@@ -344,21 +347,26 @@ PHẦN 5 · SAME INPUT, DIFFERENT SEARCH
 ::: {.cx-metrics}
 ::: {.cx-metric}
 **5**
-[Chuỗi đầu vào ($n$)]{}
+
+[Chuỗi đầu vào ($n$)]{.cx-metric-label}
 :::
 ::: {.cx-metric}
 **20**
-[Cạnh có hướng $E = 5 \times 4$]{}
+
+[Cạnh có hướng $E = 5 \times 4$]{.cx-metric-label}
 :::
 ::: {.cx-metric}
 **120**
-[Hoán vị $5!$]{}
+
+[Hoán vị $5!$]{.cx-metric-label}
 :::
 :::
 
 ::: {.cx-grid}
 ::: {.cx-example-card .bf}
-### Brute Force
+::: {.cx-ex-title}
+Brute Force
+:::
 ::: {.cx-example-value style="color:#b65b2d"}
 120 đường đi
 :::
@@ -378,7 +386,9 @@ $$120 \times 4 = 480 \text{ phép cộng}$$
 :::
 
 ::: {.cx-example-card .pg}
-### PGREEDY
+::: {.cx-ex-title}
+PGREEDY
+:::
 ::: {.cx-example-value style="color:#3473b9"}
 20 cạnh
 :::
