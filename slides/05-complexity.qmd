@@ -1,256 +1,693 @@
 
+<style>
+.reveal .cx-slide {
+  font-size: 19px;
+  line-height: 1.25;
+  color: #26364b;
+}
+.reveal .cx-kicker {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  margin: 0 0 12px;
+}
+.reveal .cx-lead {
+  color: #52647b;
+  font-size: 19px;
+  margin: 0 0 16px;
+}
+.reveal .cx-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.reveal .cx-card {
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 15px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.reveal .cx-card.bf { border-top: 5px solid #c56a35; }
+.reveal .cx-card.pg { border-top: 5px solid #3974bd; }
+.reveal .cx-card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.reveal .cx-number {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  flex: none;
+}
+.reveal .bf .cx-number { background: #c56a35; }
+.reveal .pg .cx-number { background: #3974bd; }
+.reveal .cx-card-title strong {
+  font-size: 21px;
+  color: #172338;
+}
+.reveal .cx-tag {
+  margin-left: auto;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 4px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.reveal .cx-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+.reveal .cx-step-no {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 800;
+}
+.reveal .cx-step strong {
+  display: block;
+  font-size: 16px;
+  color: #26364b;
+}
+.reveal .cx-step small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.reveal .cx-formula {
+  margin-top: 12px;
+  padding: 10px;
+  text-align: center;
+  background: #f5f8fc;
+  border: 1px solid #e3eaf2;
+  border-radius: 10px;
+  color: #173b67;
+  font-size: 17px;
+}
+.reveal .cx-result {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e6ebf1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.reveal .cx-result span {
+  color: #64748b;
+  font-size: 13px;
+}
+.reveal .cx-result strong {
+  color: #173b67;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.reveal .cx-footer {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: #f1f6fc;
+  color: #334b68;
+  font-size: 15px;
+}
+.reveal .cx-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin: 12px 0 15px;
+}
+.reveal .cx-metric {
+  background: #f5f8fc;
+  border: 1px solid #e2e9f1;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.reveal .cx-metric strong {
+  display: block;
+  color: #172338;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.reveal .cx-metric span {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+.reveal .cx-example-value {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 850;
+  margin: 5px 0;
+}
+.reveal .cx-example-sub {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.reveal .cx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.reveal .cx-table th,
+.reveal .cx-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e8edf3;
+}
+.reveal .cx-table th {
+  color: #64748b;
+  font-size: 12px;
+  text-align: left;
+}
+.reveal .cx-table td:last-child,
+.reveal .cx-table th:last-child {
+  text-align: right;
+}
+.reveal .cx-memory-card {
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 15px;
+  padding: 17px 20px;
+}
+.reveal .cx-memory-card.bf { border-left: 5px solid #c56a35; }
+.reveal .cx-memory-card.pg { border-left: 5px solid #3974bd; }
+.reveal .cx-memory-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.reveal .cx-memory-title strong {
+  color: #172338;
+  font-size: 22px;
+}
+.reveal .cx-memory-title span {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+}
+.reveal .cx-memory-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 11px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f5;
+}
+.reveal .cx-memory-key {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #40556e;
+  font-size: 12px;
+  font-weight: 850;
+}
+.reveal .cx-memory-row strong {
+  display: block;
+  color: #26364b;
+  font-size: 16px;
+}
+.reveal .cx-memory-row small {
+  display: block;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 13px;
+}
+.reveal .cx-memory-total {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f6fc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.reveal .cx-memory-total span {
+  color: #64748b;
+  font-size: 14px;
+}
+.reveal .cx-memory-total strong {
+  color: #173b67;
+  font-size: 21px;
+  white-space: nowrap;
+}
+.reveal .cx-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 13px;
+}
+.reveal .cx-note {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #fff8ed;
+  border: 1px solid #f0dfc6;
+  color: #76512f;
+  font-size: 14px;
+}
+.reveal .cx-total-note {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #edf4fc;
+  border: 1px solid #d7e5f5;
+}
+.reveal .cx-total-note small {
+  display: block;
+  color: #52677f;
+  font-size: 12px;
+}
+.reveal .cx-total-note strong {
+  display: block;
+  margin-top: 3px;
+  color: #173b67;
+  font-size: 21px;
+}
+.reveal .cx-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  margin: 12px 0;
+}
+.reveal .cx-summary-table th,
+.reveal .cx-summary-table td {
+  border-bottom: 1px solid #e5eaf0;
+  padding: 10px 12px;
+  text-align: left;
+}
+.reveal .cx-summary-table th {
+  color: #64748b;
+  font-size: 13px;
+}
+.reveal .cx-summary-table td:first-child {
+  font-weight: 750;
+  color: #26364b;
+}
+.reveal .cx-summary-table td:nth-child(2) {
+  color: #a95328;
+}
+.reveal .cx-summary-table td:nth-child(3) {
+  color: #2f69a9;
+}
+@media (max-width: 900px) {
+  .reveal .cx-grid,
+  .reveal .cx-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+
 ## Độ phức tạp thời gian: Brute Force vs PGREEDY {.smaller}
 
-<span class="ht-step">PHẦN 5 · TIME COMPLEXITY</span>
+<div class="cx-slide">
+  <div class="cx-kicker">PHẦN 5 · TIME COMPLEXITY</div>
+  <p class="cx-lead">Cùng một đồ thị có hướng gồm <b>n đỉnh</b> và <b>E = n(n−1) cạnh</b>.</p>
 
-Cùng một đồ thị có hướng gồm **n đỉnh** và **E = n(n − 1) cạnh**.
+  <div class="cx-grid">
+    <div class="cx-card bf">
+      <div class="cx-card-title">
+        <span class="cx-number">A</span>
+        <strong>Brute Force</strong>
+        <span class="cx-tag">Vét cạn</span>
+      </div>
 
-:::: {.columns}
+      <div class="cx-step">
+        <span class="cx-step-no">01</span>
+        <div>
+          <strong>Tính overlap</strong>
+          <small>Tính trọng số cho E cạnh và lưu vào ma trận W.</small>
+        </div>
+      </div>
 
-::: {.column width="50%"}
+      <div class="cx-step">
+        <span class="cx-step-no">02</span>
+        <div>
+          <strong>Duyệt n! hoán vị</strong>
+          <small>Mỗi đường đi có n−1 cạnh; chỉ đọc và cộng trọng số đã lưu.</small>
+        </div>
+      </div>
 
-::::: {.ht-box .warn}
-**A · BRUTE FORCE**
+      <div class="cx-formula">
+        \(T_{BF}=EC_{ov}+n!(n-1)\)
+      </div>
 
-**01 — Tính overlap**
+      <div class="cx-result">
+        <span>Time Complexity</span>
+        <strong>\(O(n^2C_{ov}+n!\cdot n)\)</strong>
+      </div>
+    </div>
 
-Tính trọng số cho E cạnh và lưu vào ma trận \(W\).
+    <div class="cx-card pg">
+      <div class="cx-card-title">
+        <span class="cx-number">B</span>
+        <strong>PGREEDY</strong>
+        <span class="cx-tag">Tham lam</span>
+      </div>
 
-**02 — Duyệt mọi đường đi**
+      <div class="cx-step">
+        <span class="cx-step-no">01</span>
+        <div>
+          <strong>Tính overlap</strong>
+          <small>Tính trọng số cho E cạnh và lưu vào danh sách cạnh.</small>
+        </div>
+      </div>
 
-Có \(n!\) hoán vị. Mỗi đường đi gồm \(n-1\) cạnh, chỉ cần đọc và cộng trọng số đã lưu.
+      <div class="cx-step">
+        <span class="cx-step-no">02</span>
+        <div>
+          <strong>Sắp xếp cạnh</strong>
+          <small>Sắp xếp E cạnh giảm dần; sau đó duyệt và kiểm tra tính hợp lệ.</small>
+        </div>
+      </div>
 
-$$
-T_{BF}=EC_{ov}+n!(n-1)
-$$
+      <div class="cx-formula">
+        \(T_{PG}=EC_{ov}+O(E\log E)\)
+      </div>
 
-**TIME COMPLEXITY**
+      <div class="cx-result">
+        <span>Time Complexity</span>
+        <strong>\(O(n^2C_{ov}+n^2\log n)\)</strong>
+      </div>
+    </div>
+  </div>
 
-$$
-\boxed{O(n^2C_{ov}+n!\cdot n)}
-$$
-
-<span class="hl">Chi phí chính: duyệt n! đường đi.</span>
-:::::
-
-:::
-
-::: {.column width="50%"}
-
-::::: {.ht-box}
-**B · PGREEDY**
-
-**01 — Tính overlap**
-
-Tính trọng số cho E cạnh và lưu vào danh sách cạnh.
-
-**02 — Sắp xếp cạnh**
-
-Sắp xếp E cạnh theo trọng số giảm dần.
-
-**03 — Chọn cạnh hợp lệ**
-
-Duyệt tối đa E cạnh; mỗi lần kiểm tra và cập nhật mất \(O(1)\).
-
-$$
-T_{PG}=EC_{ov}+O(E\log E)
-$$
-
-**TIME COMPLEXITY**
-
-$$
-\boxed{O(n^2C_{ov}+n^2\log n)}
-$$
-
-<span class="good">Không cần duyệt n! đường đi.</span>
-:::::
-
-:::
-
-::::
-
-<div class="ht-box">
-  **KẾT LUẬN**
-
-  Brute Force thử mọi thứ tự. PGREEDY sắp xếp và quét các cạnh để xây dựng đường đi.
-</div>
-
-<small>\(C_{ov}\): chi phí tính overlap giữa một cặp chuỗi. Khi đồ thị đã có trọng số, thời gian riêng của PGREEDY là \(O(n^2\log n)\).</small>
-
-::: {.notes}
-Ta xét hai thuật toán trên cùng một đồ thị có hướng gồm n đỉnh và E bằng n nhân (n trừ 1) cạnh.
-
-Với Brute Force, trước tiên ta tính overlap cho tất cả E cạnh rồi lưu vào ma trận W. Sau đó, thuật toán duyệt n giai thừa hoán vị. Mỗi đường đi có n trừ 1 cạnh, và mỗi cạnh chỉ cần đọc trọng số trong ma trận rồi cộng lại. Vì vậy, tổng thời gian là E nhân C_ov cộng n giai thừa nhân n trừ 1.
-
-Với PGREEDY của Turner, ta cũng tính trọng số cho E cạnh một lần. Sau đó sắp xếp chúng theo thứ tự giảm dần, tốn O(E log E). Cuối cùng, thuật toán duyệt các cạnh và kiểm tra điều kiện chọn cạnh hợp lệ. Mỗi lần kiểm tra và cập nhật có chi phí O(1), nên bước này tốn O(E).
-
-Thay E bằng n nhân (n trừ 1), ta thu được O(n bình phương nhân C_ov cộng n bình phương log n).
-
-Lưu ý: Turner phân tích PGREEDY trên đồ thị đã có trọng số với cận O(n bình phương log n). Phần C_ov là chi phí bổ sung khi ta tính overlap trực tiếp từ tập chuỗi.
-:::
-
----
-
-## Ví dụ trực quan: n = 5 {.smaller}
-
-<span class="ht-step">PHẦN 5 · SO SÁNH LƯỢNG CÔNG VIỆC</span>
-
-Với 5 chuỗi đầu vào:
-
-$$
-E=5(5-1)=20,\qquad 5!=120
-$$
-
-:::: {.columns}
-
-::: {.column width="50%"}
-
-::::: {.ht-box .warn}
-**BRUTE FORCE**
-
-<div style="font-size:2.8em;font-weight:800;text-align:center;color:#B8460F;line-height:1.2">120</div>
-
-<p style="text-align:center;font-size:.8em;color:#64748b">ĐƯỜNG ĐI HAMILTON</p>
-
-| Công việc | Số lượng |
-|:--|--:|
-| Tính overlap | 20 lần |
-| Đường đi cần xét | 120 |
-| Phép cộng trọng số | 480 |
-
-$$
-120\times(5-1)=480
-$$
-:::::
-
-:::
-
-::: {.column width="50%"}
-
-::::: {.ht-box}
-**PGREEDY**
-
-<div style="font-size:2.8em;font-weight:800;text-align:center;color:#2874C8;line-height:1.2">20</div>
-
-<p style="text-align:center;font-size:.8em;color:#64748b">CẠNH CÓ HƯỚNG</p>
-
-| Công việc | Số lượng |
-|:--|--:|
-| Tính overlap | 20 lần |
-| Cạnh cần sắp xếp | 20 |
-| Cạnh cần kiểm tra | Tối đa 20 |
-
-$$
-O(20\log20)+O(20)
-$$
-:::::
-
-:::
-
-::::
-
-<div class="ht-box">
-  **KHÁC BIỆT CỐT LÕI**
-
-  Brute Force đánh giá 120 đường đi. PGREEDY sắp xếp và kiểm tra 20 cạnh, không duyệt mọi hoán vị.
+  <div class="cx-footer">
+    <b>Khác biệt:</b> Brute Force xét mọi thứ tự; PGREEDY chỉ sắp xếp và quét E cạnh.
+  </div>
 </div>
 
 ::: {.notes}
-Với năm chuỗi, đồ thị có 5 nhân 4 bằng 20 cạnh có hướng.
+Ta dùng n là số chuỗi, E=n(n−1) là số cạnh có hướng và C_ov là chi phí tính overlap cho một cặp chuỗi.
 
-Brute Force duyệt 5 giai thừa, tức 120 đường đi Hamilton. Mỗi đường có 4 cạnh nên cần tổng cộng 480 phép cộng trọng số. Phần tính overlap chỉ thực hiện 20 lần trước đó và được lưu vào ma trận.
+Với Brute Force, trước tiên ta tính overlap cho tất cả E cạnh rồi lưu vào ma trận W. Sau đó thuật toán duyệt n giai thừa hoán vị. Mỗi đường đi có n−1 cạnh, nên mỗi hoán vị cần n−1 phép cộng trọng số đã lưu. Tổng thời gian là E nhân C_ov cộng n giai thừa nhân n−1.
 
-PGREEDY cũng tính overlap 20 lần, sau đó sắp xếp 20 cạnh theo trọng số giảm dần và duyệt tối đa 20 cạnh để kiểm tra tính hợp lệ.
+Với PGREEDY của Turner, ta cũng tính trọng số cho E cạnh một lần. Sau đó sắp xếp chúng theo trọng số giảm dần, tốn O(E log E). Cuối cùng, thuật toán duyệt các cạnh và kiểm tra điều kiện chọn cạnh hợp lệ. Mỗi lần kiểm tra và cập nhật mất O(1), nên bước này tốn O(E).
 
-Lưu ý, O(20 log 20) là cận thời gian sắp xếp, không phải số phép so sánh chính xác. Hai con số 480 và 20 biểu diễn hai loại công việc khác nhau.
+Thay E bằng n(n−1), ta thu được O(n² C_ov + n² log n). Nếu đồ thị đã có trọng số từ đầu, thời gian riêng của PGREEDY là O(n² log n).
 :::
 
----
 
-## Độ phức tạp không gian: Brute Force vs PGREEDY {.smaller}
+## Ví dụ đếm công việc: n = 5 {.smaller}
 
-<span class="ht-step">PHẦN 5 · SPACE COMPLEXITY</span>
+<div class="cx-slide">
+  <div class="cx-kicker">PHẦN 5 · SAME INPUT, DIFFERENT SEARCH</div>
 
-**Bộ nhớ phụ trợ được dùng để lưu những cấu trúc nào?**
+  <div class="cx-metrics">
+    <div class="cx-metric">
+      <strong>5</strong>
+      <span>Chuỗi đầu vào (n)</span>
+    </div>
+    <div class="cx-metric">
+      <strong>20</strong>
+      <span>Cạnh có hướng E = 5×4</span>
+    </div>
+    <div class="cx-metric">
+      <strong>120</strong>
+      <span>Hoán vị 5!</span>
+    </div>
+  </div>
 
-Ký hiệu: \(n\) = số chuỗi · \(E=n(n-1)\) · \(L\) = tổng ký tự · \(\ell_{\max}\) = chuỗi dài nhất.
+  <div class="cx-grid">
+    <div class="cx-example-card bf">
+      <h3>Brute Force</h3>
+      <div class="cx-example-value" style="color:#b65b2d">120 đường đi</div>
+      <div class="cx-example-sub">Mỗi đường đi có 4 cạnh</div>
 
-:::: {.columns}
+      <div class="cx-formula">
+        \(120\times4=480\) phép cộng
+      </div>
 
-::: {.column width="50%"}
+      <table class="cx-table">
+        <tr><th>Công việc</th><th>Số lượng</th></tr>
+        <tr><td>Tính overlap</td><td>20 lần</td></tr>
+        <tr><td>Đường đi cần xét</td><td>120</td></tr>
+        <tr><td>Cộng trọng số</td><td>480</td></tr>
+      </table>
+    </div>
 
-::::: {.ht-box .warn}
-**A · BRUTE FORCE**
+    <div class="cx-example-card pg">
+      <h3>PGREEDY</h3>
+      <div class="cx-example-value" style="color:#3473b9">20 cạnh</div>
+      <div class="cx-example-sub">Sắp xếp theo trọng số giảm dần</div>
 
-**BỘ NHỚ ĐƯỢC SỬ DỤNG**
+      <div class="cx-formula">
+        \(O(20\log20)+O(20)\)
+      </div>
 
-- Ma trận overlap \(W[n][n]\): \(O(n^2)\)
-- Hoán vị hiện tại và tốt nhất: \(O(n)\)
-- Bộ nhớ tạm KMP: \(O(\ell_{\max})\)
+      <table class="cx-table">
+        <tr><th>Công việc</th><th>Số lượng</th></tr>
+        <tr><td>Tính overlap</td><td>20 lần</td></tr>
+        <tr><td>Cạnh cần sắp xếp</td><td>20</td></tr>
+        <tr><td>Cạnh cần kiểm tra</td><td>Tối đa 20</td></tr>
+      </table>
+    </div>
+  </div>
 
-<hr>
-
-**AUXILIARY SPACE**
-
-$$
-\boxed{O(n^2+\ell_{\max})}
-$$
-
-<small>Ma trận overlap chiếm phần lớn bộ nhớ.</small>
-:::::
-
-:::
-
-::: {.column width="50%"}
-
-::::: {.ht-box}
-**B · PGREEDY**
-
-**BỘ NHỚ ĐƯỢC SỬ DỤNG**
-
-- Danh sách E cạnh: \(O(n^2)\)
-- Bốn mảng endpoint: \(O(n)\)
-- Bộ nhớ tạm KMP: \(O(\ell_{\max})\)
-
-<hr>
-
-**AUXILIARY SPACE**
-
-$$
-\boxed{O(n^2+\ell_{\max})}
-$$
-
-<small>Danh sách cạnh chiếm phần lớn bộ nhớ.</small>
-:::::
-
-:::
-
-::::
-
-<div class="ht-box">
-  **TOTAL SPACE · TÍNH CẢ DỮ LIỆU ĐẦU VÀO**
-
-  $$
-  \boxed{O(L+n^2)}
-  $$
-
-  Brute Force chỉ sinh từng hoán vị một, không lưu toàn bộ \(n!\) hoán vị.
+  <div class="cx-footer">
+    <b>Lưu ý:</b> 480 phép cộng của Brute Force và 20 cạnh của PGREEDY là hai loại công việc khác nhau; không thể coi chúng là cùng một đơn vị thời gian.
+  </div>
 </div>
 
-<small>Nếu hàm overlap dùng bộ nhớ tạm \(O(1)\) thay vì KMP, bộ nhớ phụ trợ của cả hai giảm còn \(O(n^2)\).</small>
+::: {.notes}
+Với n=5, đồ thị có E=5×4=20 cạnh. Brute Force duyệt 5!=120 đường đi. Mỗi đường có 4 cạnh, nên cần 120 nhân 4 bằng 480 phép cộng trọng số sau khi đã tính overlap và lưu ma trận.
+
+PGREEDY cũng tính overlap 20 lần, sau đó sắp xếp danh sách 20 cạnh rồi quét tối đa 20 cạnh để kiểm tra tính hợp lệ. Chi phí sắp xếp là O(20 log 20), không phải một số phép so sánh cố định.
+
+Vì vậy, slide này so sánh quy mô công việc của hai cách tìm nghiệm, không khẳng định 480 phép cộng tương đương với 20 phép kiểm tra cạnh.
+:::
+
+
+## Space Complexity: Brute Force lưu những gì? {.smaller}
+
+<div class="cx-slide">
+  <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 01</div>
+  <p class="cx-lead">Brute Force cần lưu bảng trọng số và một số trạng thái để đánh giá từng hoán vị.</p>
+
+  <div class="cx-memory-card bf">
+    <div class="cx-memory-title">
+      <strong>BRUTE FORCE</strong>
+      <span>MA TRẬN OVERLAP</span>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">W</div>
+      <div>
+        <strong>Ma trận overlap \(n\times n\)</strong>
+        <small>Lưu trọng số của các cạnh đã tính: \(O(n^2)\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">π</div>
+      <div>
+        <strong>Hoán vị hiện tại và hoán vị tốt nhất</strong>
+        <small>Mỗi danh sách chứa n chỉ số: \(O(n)\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">KMP</div>
+      <div>
+        <strong>Mảng tiền tố tạm thời</strong>
+        <small>Chỉ dùng cho một cặp chuỗi đang tính overlap: \(O(\ell_{\max})\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-total">
+      <span>Auxiliary Space</span>
+      <strong>\(O(n^2+\ell_{\max})\)</strong>
+    </div>
+  </div>
+
+  <div class="cx-bottom-grid">
+    <div class="cx-note">
+      <b>Không cần O(n!) bộ nhớ</b><br>
+      Chương trình sinh từng hoán vị, đánh giá xong rồi chuyển sang hoán vị tiếp theo.
+    </div>
+    <div class="cx-total-note">
+      <small>Tính cả L ký tự đầu vào</small>
+      <strong>\(O(L+n^2)\)</strong>
+    </div>
+  </div>
+</div>
 
 ::: {.notes}
-Ở phần này, em phân biệt bộ nhớ đầu vào và bộ nhớ phụ trợ.
+Slide này chỉ xét bộ nhớ của Brute Force.
 
-Gọi L là tổng số ký tự của toàn bộ chuỗi, còn ell max là độ dài chuỗi dài nhất.
+Trước hết, chương trình lưu ma trận overlap W gồm n hàng và n cột. Mỗi ô lưu trọng số của một cặp chuỗi, nên cần O(n²) bộ nhớ.
 
-Với Brute Force, chương trình lưu ma trận overlap kích thước n nhân n, nên cần O(n bình phương) bộ nhớ. Nó còn giữ hoán vị hiện tại và hoán vị tốt nhất, mỗi hoán vị có n phần tử, nên cần O(n). Nếu dùng KMP để tính overlap, mỗi lần gọi có thể cần một mảng tiền tố tạm thời kích thước tối đa tỷ lệ với ell max. Các mảng này được tạo và sử dụng lần lượt, không phải lưu cho tất cả các cặp cùng lúc.
+Khi duyệt hoán vị, chương trình chỉ cần giữ thứ tự hiện tại và thứ tự tốt nhất. Mỗi danh sách có n phần tử, vì vậy cần O(n) bộ nhớ. Nếu dùng itertools.permutations, các hoán vị được sinh lần lượt chứ không tạo thành danh sách n! phần tử trong RAM.
 
-Vì vậy, bộ nhớ phụ trợ là O(n bình phương cộng ell max). Nếu hàm overlap sử dụng bộ nhớ tạm O(1), cận trở thành O(n bình phương).
+Nếu hàm overlap dùng KMP, một mảng tiền tố tạm thời được tạo khi xử lý một cặp chuỗi. Vì các cặp được xử lý tuần tự, ta chỉ cần giữ một mảng tạm có kích thước tối đa O(ell_max) tại một thời điểm.
 
-Với PGREEDY, chương trình lưu danh sách E cạnh để sắp xếp, tức O(n bình phương) phần tử. Bốn mảng left, right, leftend và rightend chỉ cần O(n). Nếu dùng KMP để tính overlap thì cũng cần tối đa O(ell max) bộ nhớ tạm.
+Vậy bộ nhớ phụ trợ là O(n² + ell_max). Nếu tính cả dữ liệu đầu vào có tổng L ký tự thì tổng bộ nhớ là O(L+n²), chưa kể các hằng số và chi tiết cấp phát của ngôn ngữ lập trình.
+:::
 
-Vậy bộ nhớ phụ trợ của hai thuật toán đều là O(n bình phương cộng ell max). Nếu tính cả L ký tự đầu vào thì tổng bộ nhớ là O(L cộng n bình phương), vì ell max không vượt quá L.
 
-Cuối cùng, Brute Force không cần O(n giai thừa) bộ nhớ. Nó có n giai thừa trường hợp cần xét, nhưng chỉ lưu một hoán vị tại một thời điểm.
+## Space Complexity: PGREEDY lưu những gì? {.smaller}
+
+<div class="cx-slide">
+  <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 02</div>
+  <p class="cx-lead">PGREEDY lưu danh sách cạnh để sắp xếp và bốn mảng theo dõi các đường đi.</p>
+
+  <div class="cx-memory-card pg">
+    <div class="cx-memory-title">
+      <strong>PGREEDY</strong>
+      <span>DANH SÁCH CẠNH</span>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">E</div>
+      <div>
+        <strong>Danh sách E cạnh có trọng số</strong>
+        <small>\(E=n(n-1)\), lưu để sắp xếp: \(O(n^2)\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">4 × n</div>
+      <div>
+        <strong>Bốn mảng endpoint</strong>
+        <small>`left`, `right`, `leftend`, `rightend`: tổng \(O(n)\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-row">
+      <div class="cx-memory-key">KMP</div>
+      <div>
+        <strong>Mảng tiền tố tạm thời</strong>
+        <small>Chỉ dùng khi tính overlap cho một cặp: \(O(\ell_{\max})\).</small>
+      </div>
+    </div>
+
+    <div class="cx-memory-total">
+      <span>Auxiliary Space</span>
+      <strong>\(O(n^2+\ell_{\max})\)</strong>
+    </div>
+  </div>
+
+  <div class="cx-bottom-grid">
+    <div class="cx-note">
+      <b>Phần chiếm bộ nhớ lớn nhất</b><br>
+      Danh sách cạnh có E = n(n−1) phần tử, nên cần \(O(n^2)\).
+    </div>
+    <div class="cx-total-note">
+      <small>Tính cả L ký tự đầu vào</small>
+      <strong>\(O(L+n^2)\)</strong>
+    </div>
+  </div>
+</div>
+
+::: {.notes}
+Với PGREEDY, cấu trúc chiếm bộ nhớ lớn nhất là danh sách E cạnh có trọng số. Vì E=n(n−1), danh sách này cần O(n²) bộ nhớ.
+
+Tiếp theo là bốn mảng left, right, leftend và rightend. Mỗi mảng có n phần tử, do đó tổng cộng vẫn chỉ là O(n).
+
+Nếu việc tính overlap sử dụng KMP, mảng tiền tố tạm thời cần O(ell_max) bộ nhớ. Các lần tính overlap được thực hiện lần lượt nên không cần giữ mảng của mọi cặp.
+
+Vì vậy bộ nhớ phụ trợ của PGREEDY cũng là O(n²+ell_max). Khi tính cả dữ liệu đầu vào có tổng L ký tự, tổng bộ nhớ là O(L+n²).
+
+Lưu ý: thao tác sắp xếp cũng có thể sử dụng bộ nhớ tạm. Tuy nhiên, lượng bộ nhớ phụ của thuật toán sắp xếp so sánh thông dụng không vượt quá O(E), đã nằm trong O(n²) của danh sách cạnh.
+:::
+
+
+## Tổng hợp độ phức tạp: Time vs Space {.smaller}
+
+<div class="cx-slide">
+  <div class="cx-kicker">PHẦN 5 · FINAL COMPARISON</div>
+  <p class="cx-lead">Hai thuật toán có bộ nhớ cùng bậc, nhưng thời gian tìm nghiệm rất khác nhau.</p>
+
+  <table class="cx-summary-table">
+    <thead>
+      <tr>
+        <th>Tiêu chí</th>
+        <th>Brute Force</th>
+        <th>PGREEDY</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ứng viên cần xét</td>
+        <td>\(n!\) đường đi</td>
+        <td>\(E=n(n-1)\) cạnh</td>
+      </tr>
+      <tr>
+        <td>Time (đã có trọng số)</td>
+        <td>\(O(n!\cdot n)\)</td>
+        <td>\(O(n^2\log n)\)</td>
+      </tr>
+      <tr>
+        <td>Auxiliary Space</td>
+        <td>\(O(n^2+\ell_{\max})\)</td>
+        <td>\(O(n^2+\ell_{\max})\)</td>
+      </tr>
+      <tr>
+        <td>Total Space</td>
+        <td>\(O(L+n^2)\)</td>
+        <td>\(O(L+n^2)\)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cx-grid">
+    <div class="cx-card bf">
+      <div class="cx-card-title">
+        <span class="cx-number">A</span>
+        <strong>Brute Force</strong>
+      </div>
+      <p style="font-size:15px;color:#52647b;margin:0">
+        Chậm do phải xét mọi hoán vị, nhưng tìm được nghiệm tối ưu toàn cục.
+      </p>
+    </div>
+    <div class="cx-card pg">
+      <div class="cx-card-title">
+        <span class="cx-number">B</span>
+        <strong>PGREEDY</strong>
+      </div>
+      <p style="font-size:15px;color:#52647b;margin:0">
+        Nhanh hơn nhờ không duyệt mọi đường đi, nhưng không bảo đảm nghiệm tối ưu toàn cục.
+      </p>
+    </div>
+  </div>
+
+  <div class="cx-footer">
+    <b>Điểm cần nhớ:</b> \(n!\) là số nghiệm cần thử, không phải số phần tử phải lưu. Độ phức tạp thời gian và bộ nhớ đo hai loại tài nguyên khác nhau.
+  </div>
+</div>
+
+::: {.notes}
+Tổng kết lại, hai thuật toán có cùng đồ thị với E=n(n−1) cạnh.
+
+Brute Force có n! đường đi Hamilton cần xét. Mỗi đường đi cần cộng n−1 trọng số. Vì vậy, khi đồ thị đã có trọng số, thời gian là O(n! nhân n).
+
+PGREEDY sắp xếp E cạnh rồi duyệt chúng. Vì E=O(n²), thời gian là O(n² log n).
+
+Về bộ nhớ, Brute Force giữ ma trận overlap và trạng thái hoán vị. PGREEDY giữ danh sách cạnh và bốn mảng endpoint. Nếu dùng KMP, cả hai còn cần một vùng nhớ tạm O(ell_max). Do đó, trong cách cài đặt đang xét, bộ nhớ phụ trợ của cả hai là O(n²+ell_max), còn tổng bộ nhớ tính cả dữ liệu đầu vào là O(L+n²).
+
+Một điểm rất quan trọng là n! chỉ biểu diễn số lượng đường đi cần đánh giá. Nó không có nghĩa chương trình phải lưu n! đường đi cùng một lúc. Vì vậy, không thể suy ra bộ nhớ O(n!) chỉ từ việc thuật toán có n! trường hợp.
+
+Kết luận: Brute Force tối ưu nhưng khó mở rộng vì thời gian giai thừa. PGREEDY có thời gian đa thức và mở rộng tốt hơn, nhưng phải đánh đổi bảo đảm tối ưu toàn cục.
 :::
