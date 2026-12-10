@@ -7,9 +7,9 @@
 
 ```{=html}
 <div class="stage">
-<img data-id="cell" src="../assets/06-application/cell.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:48.81%; top:38.81%; width:16.67%; height:16.67%; opacity:1;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="left:57.92%; top:46.81%; width:2.09%; height:2.09%; opacity:0;">
+<img data-id="cell" src="assets/06-application/cell.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:48.81%; top:38.81%; width:16.67%; height:16.67%; opacity:1;">
+<img data-id="dna" src="assets/06-application/dna.svg" style="left:57.92%; top:46.81%; width:2.09%; height:2.09%; opacity:0;">
 <div data-id="label" class="label">A cell</div>
 </div>
 ```
@@ -18,9 +18,9 @@
 
 ```{=html}
 <div class="stage">
-<img data-id="cell" src="../assets/06-application/cell.svg" style="left:-292.86%; top:-232.86%; width:600%; height:600%; opacity:1;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="left:54.7%; top:48.04%; width:12.5%; height:12.5%; opacity:0;">
+<img data-id="cell" src="assets/06-application/cell.svg" style="left:-292.86%; top:-232.86%; width:600%; height:600%; opacity:1;">
+<img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<img data-id="dna" src="assets/06-application/dna.svg" style="left:54.7%; top:48.04%; width:12.5%; height:12.5%; opacity:0;">
 <div data-id="label" class="label">Chromosomes in the nucleus</div>
 </div>
 ```
@@ -29,9 +29,9 @@
 
 ```{=html}
 <div class="stage">
-<img data-id="cell" src="../assets/06-application/cell.svg" style="left:-2780.48%; top:-2247.14%; width:4800%; height:4800%; opacity:0;">
-<img data-id="nucleus" src="../assets/06-application/nucleus.svg" style="left:-437.62%; top:-384.29%; width:800%; height:800%; opacity:0;">
-<img data-id="dna" src="../assets/06-application/dna.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
+<img data-id="cell" src="assets/06-application/cell.svg" style="left:-2780.48%; top:-2247.14%; width:4800%; height:4800%; opacity:0;">
+<img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:-437.62%; top:-384.29%; width:800%; height:800%; opacity:0;">
+<img data-id="dna" src="assets/06-application/dna.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
 <div data-id="label" class="label">DNA</div>
 </div>
 ```
