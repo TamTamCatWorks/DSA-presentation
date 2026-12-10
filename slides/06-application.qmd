@@ -1,6 +1,6 @@
 ## DNA & Quá trình tổng hợp protein
 
-![](assets/06-application/protein-synthesis.jpg/protein-synthesis.jpg)
+![](/assets/06-application/protein-synthesis.jpg)
 
 ## Nhiễm sắc thể và hệ gene
 
