@@ -225,7 +225,7 @@ File thứ nhất là hamilton_bruteforce_superstring.py cài đặt hướng du
 File thứ hai là fast_greedy.py cài đặt thuật toán tham lam tăng tốc theo hướng sắp xếp cạnh kết hợp bảng băm tiền tố và cấu trúc Union-Find, cho phép chạy trực tiếp trên dữ liệu giải trình tự DNA định dạng FASTQ hàng nghìn chuỗi.
 :::
 
-## A · Tiền xử lý & Tính độ dài chồng lấp {.impl-slide}
+## Tiền xử lý & Tính độ dài chồng lấp {.impl-slide}
 
 :::: {.columns .impl-columns}
 ::: {.column width="54%"}
@@ -284,7 +284,7 @@ Trước khi quy bài toán về đường đi Hamilton, dữ liệu phải th�
 Ở hàm calculate_overlap, thay vì cắt lát và thử mọi độ dài k, hàm dùng left_str.find để nhảy trực tiếp tới các vị trí khớp ký tự đầu tiên của right_str từ trái sang phải. Nhờ start_idx tăng dần từ 0, phép khớp đầu tiên tìm thấy luôn tương ứng với phần chồng lấp dài nhất.
 :::
 
-## A · Ma trận kề & Duyệt `n!` đường đi Hamilton {.impl-slide}
+## Ma trận kề & Duyệt `n!` đường đi Hamilton {.impl-slide}
 
 :::: {.columns .impl-columns}
 ::: {.column width="56%"}
@@ -354,7 +354,7 @@ Pha 2 duyệt toàn bộ n giai thừa hoán vị chỉ số đỉnh và chỉ t
 Pha 3 chỉ ghép chuỗi đúng một lần duy nhất theo best_path tìm được.
 :::
 
-## B · Từ Greedy co đỉnh sang Fast Greedy {.impl-slide}
+## Từ Greedy co đỉnh sang Fast Greedy {.impl-slide}
 
 Vì sao `fast_greedy.py` không xoá và ghép chuỗi trực tiếp trên danh sách qua từng vòng như lúc trace tay?
 
@@ -396,7 +396,7 @@ Giữ nguyên mảng `reads`, nâng cấp bằng **3 cấu trúc dữ liệu**:
 Vì vậy fast_greedy.py giữ nguyên ý tưởng chọn cạnh chồng lấp lớn nhất trước, nhưng thay thế hoàn toàn phần cài đặt bằng 3 cấu trúc dữ liệu: bảng băm tiền tố để lọc cạnh nhanh, mảng cạnh sắp xếp một lần duy nhất, và cặp mảng liên kết kết hợp Union-Find để nối đường đi mà không cần cắt ghép chuỗi giữa chừng.
 :::
 
-## B · Đánh chỉ mục tiền tố: `find_overlaps()` {.impl-slide}
+## Đánh chỉ mục tiền tố: `find_overlaps()` {.impl-slide}
 
 :::: {.columns .impl-columns}
 ::: {.column width="54%"}
@@ -452,7 +452,7 @@ Nhận xét mấu chốt là: nếu hai chuỗi chồng lấp ít nhất min_ove
 Ta lập bảng băm prefix_idx ánh xạ mỗi tiền tố độ dài min_overlap sang danh sách các chuỗi sở hữu tiền tố đó. Khi quét hậu tố của read_a, phép tra bảng prefix_idx.get giúp bỏ qua ngay lập tức hàng triệu cặp không khớp. Thực tế trên bộ dữ liệu 1867 đoạn đọc virus, thay vì xét 3.48 triệu cặp, hàm chỉ thu ra đúng 17,710 cạnh hợp lệ.
 :::
 
-## B · Sắp xếp cạnh & Union-Find: `greedy_events()` {.impl-slide}
+## Sắp xếp cạnh & Union-Find: `greedy_events()` {.impl-slide}
 
 :::: {.columns .impl-columns}
 ::: {.column width="55%"}
@@ -522,7 +522,7 @@ Thứ nhất, hai mảng right và left đóng vai trò danh sách liên kết k
 Thứ hai, cấu trúc Disjoint Set Union với mảng parent và hàm find_root có nén đường đi kiểm tra xem a và b đã nằm trên cùng một đoạn lắp ráp hay chưa; nếu cùng gốc thì cạnh a -> b sẽ đóng chu trình nên bị loại bỏ.
 :::
 
-## B · Dựng chuỗi `contigs` & Trace trên ví dụ {.impl-slide}
+## Dựng chuỗi `contigs` & Trace trên ví dụ {.impl-slide}
 
 :::: {.columns .impl-columns}
 ::: {.column width="52%"}
@@ -586,7 +586,7 @@ def calculate_n50(lengths: List[int]) -> int:
 Khi lắp ráp dữ liệu DNA thật có thể sinh nhiều contigs rời nhau, hàm calculate_n50 phía dưới dùng để đánh giá độ liên tục của bộ lắp ráp ở phần 6.
 :::
 
-## C · Đối chiếu hai bản cài đặt & Thực nghiệm {.impl-slide}
+## Đối chiếu hai bản cài đặt & Thực nghiệm {.impl-slide}
 
 | Tiêu chí đối chiếu | `hamilton_bruteforce_superstring.py` | `fast_greedy.py` |
 |:--|:--|:--|

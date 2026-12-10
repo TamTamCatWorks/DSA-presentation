@@ -53,7 +53,7 @@ bibliography: references.bib
 
 {{< include slides/01-problem-idea.qmd >}}
 
-# Minh họa từng bước
+# Hand-Trace
 
 {{< include slides/02-hand-trace.qmd >}}
 
@@ -63,14 +63,13 @@ bibliography: references.bib
 
 {{< include slides/03-python-impl.qmd >}}
 
+# Độ phức tạp
+
+{{< include slides/04-complexity.qmd >}}
 
 # Visualization
 
-{{< include slides/04-visualization.qmd >}}
-
-# Độ phức tạp
-
-{{< include slides/05-complexity.qmd >}}
+{{< include slides/05-visualization.qmd >}}
 
 # Ứng dụng 
 

@@ -154,10 +154,10 @@
 ```
 
 ::: {.ht-callout}
-**Trình tự minh hoạ:** **A · Duyệt toàn bộ (Đường đi Hamilton)** → **B · Tham lam (Greedy)** trên cùng bảng overlap này (5 cặp trọng số **2**, 6 cặp trọng số **1**).
+**Trình tự minh hoạ:** **Duyệt toàn bộ (Đường đi Hamilton)** → **Tham lam (Greedy)** trên cùng bảng overlap này (5 cặp trọng số **2**, 6 cặp trọng số **1**).
 :::
 
-## A · Duyệt toàn bộ: Đường đi Hamilton {.ht-slide}
+## Duyệt toàn bộ: Đường đi Hamilton {.ht-slide}
 
 Một thứ tự ghép = một đường đi qua cả **5 đỉnh** đúng 1 lần → tổng cộng **$5! = 120$** đường đi.  
 Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\text{Độ dài} = 15 - \text{tổng trọng số}$.
@@ -198,7 +198,7 @@ Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\t
 **Đặc điểm:** Duyệt đủ $120$ đường × $4$ cạnh = **$480$ phép cộng** → luôn tìm đúng nghiệm tối ưu nhưng bùng nổ giai thừa khi $n$ lớn.
 :::
 
-## B · Tham lam — Bước 1/4: gộp `AAA` + `AAB` {.ht-slide}
+## Tham lam — Bước 1/4: gộp `AAA` + `AAB` {.ht-slide}
 
 :::: {.columns .ht-columns}
 ::: {.column width="46%"}
@@ -225,7 +225,7 @@ Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\t
 :::
 ::::
 
-## B · Tham lam — Bước 2/4: gộp `ABB` + `BBB` {.ht-slide}
+## Tham lam — Bước 2/4: gộp `ABB` + `BBB` {.ht-slide}
 
 :::: {.columns .ht-columns}
 ::: {.column width="46%"}
@@ -252,7 +252,7 @@ Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\t
 :::
 ::::
 
-## B · Tham lam — Bước 3/4: gộp `ABBB` + `BBA` {.ht-slide}
+## Tham lam — Bước 3/4: gộp `ABBB` + `BBA` {.ht-slide}
 
 :::: {.columns .ht-columns}
 ::: {.column width="46%"}
@@ -279,7 +279,7 @@ Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\t
 :::
 ::::
 
-## B · Tham lam — Bước 4/4: gộp `AAAB` + `ABBBA` {.ht-slide}
+## Tham lam — Bước 4/4: gộp `AAAB` + `ABBBA` {.ht-slide}
 
 :::: {.columns .ht-columns}
 ::: {.column width="46%"}
@@ -306,7 +306,7 @@ Với mỗi đường đi, cộng trọng số 4 cạnh từ bảng overlap: $\t
 :::
 ::::
 
-## B · Khi nào Greedy đi lệch tối ưu? {.ht-slide}
+## Khi nào Greedy đi lệch tối ưu? {.ht-slide}
 
 :::: {.columns .ht-columns}
 ::: {.column width="50%"}
