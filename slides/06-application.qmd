@@ -1,5 +1,3 @@
-# Applications
-
 ## Data Compression
 
 ## Genome Assembly

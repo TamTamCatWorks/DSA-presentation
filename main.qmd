@@ -11,6 +11,39 @@ format:
     center: false
     slide-level: 2
     embed-resources: true
+    include-in-header:
+      - text: |
+          <style>
+            .algo-box {
+              font-size: 0.85em;
+              border-top: 2.5px solid #222;
+              border-bottom: 2.5px solid #222;
+              background: #f8f9fa;
+              padding: 0.6em 0.9em;
+              margin: 0.5em 0;
+              line-height: 1.45;
+            }
+            .algo-box .algo-title {
+              border-bottom: 1.5px solid #222;
+              padding-bottom: 0.3em;
+              margin-bottom: 0.45em;
+              font-weight: bold;
+            }
+            .algo-box .algo-io {
+              border-bottom: 1px solid #bbb;
+              padding-bottom: 0.4em;
+              margin-bottom: 0.45em;
+            }
+            .algo-box ol {
+              margin: 0;
+              padding-left: 1.4em;
+            }
+            .algo-box ol ol {
+              list-style-type: none;
+              padding-left: 1.2em;
+              border-left: 1.5px solid #999;
+            }
+          </style>
 bibliography: references.bib
 
 ---

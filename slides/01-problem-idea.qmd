@@ -72,3 +72,55 @@ $$
 ## Ví dụ đồ thị chồng lấp
 
 ![](/assets/01-problem-idea/yanki-media-yanki-obsidian-vault-id-0d7aeca391f25c20-6eb69cf3c064068e.png){.r-stretch fig-align="center"}
+
+## Phương pháp duyệt toàn bộ 
+
+SCS là bài toán NP-hard. Các phương pháp khác nhau đã được đề xuất để giải bài toán trên. Trong đó có thể kể đến thuật toán duyệt toàn bộ sau đây: 
+
+::: {.algo-box}
+::: {.algo-title}
+Thuật toán 1: Duyệt toàn bộ tìm SCS
+:::
+
+::: {.algo-io}
+- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
+- *Yêu cầu:* Tìm SCS cho $S$
+:::
+
+- Gọi $P^*$ là đường đi tốt nhất tại thời điểm hiện tại
+- Duyệt toàn bộ $n!$ tổ hợp các đường đi có thể, với mỗi đường đi $P \in \{1, \dots, n \}$:
+	- Tính tổng $\phi(P)=\phi(s_{i},\dots,s_{n}) = |s_{i} \circ \dots \circ s_{n}|$ 
+	- Nếu $\phi(P)$ < $\phi(P^*)$, cập đường đi tốt nhất $P^*$ là $P$
+- $P^*$ là đường đi tốt nhất tìm được SCS
+:::
+
+## Thuật toán gần đúng 
+
+::: {style="font-size: 0.8em;"}
+- Thuật toán duyệt toàn bộ để giải SCS có độ phức tạp lớn và chỉ có thể để sử dụng để xây dựng xâu mẹ từ tối đa vài chục xâu con. Vì vậy, cần phải áp dụng nhưng phương pháp gần đúng để tìm superstring cho các tập dữ liệu có kích thước lớn.
+- Một trong các thuật toán gần đúng được nghiên cứu rộng rãi là thuật toán sử dụng phương pháp tham lam $GREEDY$: 
+
+::: {.algo-box}
+::: {.algo-title}
+Thuật toán 2: Thuật tham lam $GREEDY$
+:::
+
+::: {.algo-io}
+- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
+- *Yêu cầu:* Tìm SCS cho $S$
+:::
+
+- Lặp lại các bước sau cho đến khi $S$ chỉ còn một sâu duy nhất:
+	- Bước một: Tìm một cặp xâu $s_{1},s_{2} \in S$ sao cho $\psi(s_{1},s_{2})$ là lớn nhất.
+	- Bước hai: Thay thế $s_{1},s_{2}$ bằng $s_{1} \circ s_{2}$ trong S
+-  Sâu duy nhất còn lại là SCS
+:::
+:::
+
+## Các thuật toán $GREEDY$
+
+- Dù ý tưởng của thuật toán $GREEDY$ là đơn giản, nhưng tùy theo cách cài đặt mà độ phức tạp của thuật toán có thể sẽ rất khác nhau. Trong bài trình bày này, nhóm mình sẽ trình bày thuật toán vét cạn và hai biến thể của $GREEDY$: $NAIVE\_GREEDY$ và $PGREEDY$
+  - Thuật toán vét cạn là thuật toán 1 được trình bày như trên
+	- $NAIVE\_GREEDY$ là biến thể đơn giản nhất của $GREEDY$, nhưng cũng là biến thể yếu nhất.
+	- $PGREEDY$ cải thiện $NAIVE\_GREEDY$ qua Union-Find và Hash table. 
+
