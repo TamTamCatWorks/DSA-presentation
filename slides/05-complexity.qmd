@@ -1,4 +1,3 @@
-
 ## Độ phức tạp thời gian: Brute Force vs PGREEDY {.smaller}
 
 <span class="ht-step">PHẦN 5 · TIME COMPLEXITY</span>
