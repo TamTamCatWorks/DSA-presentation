@@ -121,11 +121,17 @@ function rope(){glideN=0;
   const r0=(LEN[u]-ovOf[v])*U;nv.x=nu.x+dx*r0;nv.y=nu.y+dy*r0;nv.vx=nu.vx;nv.vy=nu.vy;}
  unfMove=0;if(unf>0.0005){const w=unf*1.5;for(let i=0;i<N;i++){const n=nodes[i],dx=(TGT[i][0]-n.x)*w,dy=(TGT[i][1]-n.y)*w;n.x+=dx;n.y+=dy;unfMove+=Math.abs(dx)+Math.abs(dy);}unfMove/=N;}}
 function spring(alpha){for(let u=0;u<usableN;u++){const q=usable[u],a=nodes[EI[q]],b=nodes[EJ[q]];
- let dx=b.x+b.vx-a.x-a.vx,dy=b.y+b.vy-a.y-a.vy;const d=Math.hypot(dx,dy)||1e-6,r0=34+(100-EO[q])*0.15,f=(d-r0)/d*alpha*0.3*EO[q]/100;dx*=f;dy*=f;
+ let dx=b.x+b.vx-a.x-a.vx,dy=b.y+b.vy-a.y-a.vy;const d=Math.hypot(dx,dy)||1e-6,r0=34+(100-EO[q])*0.15,f=(d-r0)/d*alpha*0.3*EO[q]/100*(bestIn[EJ[q]]===q?1:0.35);dx*=f;dy*=f;
  b.vx-=dx*.5;b.vy-=dy*.5;a.vx+=dx*.5;a.vy+=dy*.5;}}
+function unify(){let mx=0,my=0;for(let i=0;i<N;i++){mx+=nodes[i].vx;my+=nodes[i].vy;}mx/=N;my/=N;
+ for(let i=0;i<N;i++){const n=nodes[i];n.vx-=mx;n.vy-=my;}
+ for(let s=0;s<headsN;s++){let c=heads[s],ax=0,ay=0,m=0;
+  for(;;){ax+=nodes[c].vx;ay+=nodes[c].vy;m++;const nx=succ[c];if(nx<0||glide[nx])break;c=nx;}
+  ax/=m;ay/=m;c=heads[s];for(;;){nodes[c].vx=ax;nodes[c].vy=ay;const nx=succ[c];if(nx<0||glide[nx])break;c=nx;}}
+ for(let i=0;i<N;i++){const n=nodes[i],v=Math.hypot(n.vx,n.vy);if(v>10){n.vx*=10/v;n.vy*=10/v;}}}   // a snake moves as one body: mean of its reads' velocities
 const sim=d3.forceSimulation(nodes).randomSource(lcg(7)).alphaDecay(0.02).velocityDecay(0.35).stop()
  .force("charge",d3.forceManyBody().strength(-26).distanceMax(150).theta(0.9))
- .force("cx",d3.forceX(0).strength(0.012)).force("cy",d3.forceY(0).strength(0.012)).force("spring",spring);
+ .force("cx",d3.forceX(0).strength(0.012)).force("cy",d3.forceY(0).strength(0.012)).force("spring",spring).force("unify",unify);
 goto(0);sim.alpha(1);for(let t=0;t<150;t++)sim.tick();sim.alpha(0);INIT=nodes.map(n=>[n.x,n.y]);
 // ---- camera: 0 free, 1 fit, 2 focus on the latest merge
 let K=1,TX=0,TY=0,mode=1;
@@ -164,16 +170,19 @@ function draw(){
    const dx=bx-ax,dy=by-ay,d=Math.hypot(dx,dy);if(d<4)continue;const ux=dx/d,uy=dy/d,tx=bx-ux*Math.min(7,d*0.4),ty=by-uy*Math.min(7,d*0.4);
    ctx.beginPath();ctx.moveTo(tx+ux*5,ty+uy*5);ctx.lineTo(tx-ux*3-uy*3.5,ty-uy*3+ux*3.5);ctx.lineTo(tx-ux*3+uy*3.5,ty-uy*3-ux*3.5);ctx.fill();
    if(K>=1.5&&d>26)ctx.fillText(EO[q],(ax+bx)/2-uy*8,(ay+by)/2+ux*8+4);}}
- // contig ribbons; a snake whose head is still gliding to its new tail is drawn as its own ribbon until it arrives
+ const nb=new Set();if(hover>=0){nb.add(hover);for(const[j]of outL[hover])nb.add(j);for(const[j]of inL[hover])nb.add(j);}
  const segs=[];
+ function drawRibbons(){
+ // contig ribbons; a snake whose head is still gliding to its new tail is drawn as its own ribbon until it arrives
  if(BODY){const starts=Array.from(heads.subarray(0,headsN));for(let v=0;v<N;v++)if(glide[v])starts.push(v);
   ctx.lineCap="round";ctx.lineJoin="round";ctx.globalAlpha=dim?0.4:(PILE?0.35:1);
   for(const st of starts){const rt=rootOf[st],r=chainPath(st),P2=r[0];segs.push([st,r[1]]);ctx.lineWidth=wR+2;ctx.strokeStyle=hue(rt,50,30);ctx.stroke(P2);ctx.lineWidth=wR;ctx.strokeStyle=hue(rt,62,56);ctx.stroke(P2);
    if(wR>5){ctx.lineWidth=wR*0.3;ctx.strokeStyle="rgba(255,255,255,.4)";ctx.stroke(P2);}}
   ctx.globalAlpha=1;ctx.lineCap="butt";
   ctx.setLineDash([4,3]);ctx.lineWidth=1.4;ctx.strokeStyle="#e07b00";ctx.beginPath();for(let v=0;v<N;v++){const g=glide[v];if(!g)continue;const a=nodes[g.a],b=nodes[v];ctx.moveTo(sx(a),sy(a));ctx.lineTo(sx(b),sy(b));}ctx.stroke();ctx.setLineDash([]);}
- const nb=new Set();if(hover>=0){nb.add(hover);for(const[j]of outL[hover])nb.add(j);for(const[j]of inL[hover])nb.add(j);}
+ }
  const P=new Array(N);
+ function drawReads(){
  for(let i=0;i<N;i++){const chain=pred[i]>=0||succ[i]>=0;if(chain&&!PILE)continue;const p=pose(i);P[i]=p;const w=NW(i);if(!inView(p[0],p[1],w))continue;
   ctx.globalAlpha=dim&&!nb.has(i)?0.3:(CELLS&&chain?0.6:1);const col=chain?hue(rootOf[i],62,50):"#5b9bd5";place(p[0],p[1],p[2]);
   if(CELLS){const S=reads[i],x0=-w/2;for(let k=0;k<S.length;k++){ctx.fillStyle=NUC[S[k]]||"#9aa5b1";ctx.fillRect(x0+k*cw,-h/2,cw+0.4,h);}
@@ -181,6 +190,8 @@ function draw(){
    if(LETTERS){ctx.fillStyle="#fff";ctx.font="700 "+Math.min(h*0.75,cw*0.95)+"px ui-monospace,Menlo,monospace";ctx.textAlign="center";ctx.textBaseline="middle";for(let k=0;k<S.length;k++)ctx.fillText(S[k],x0+(k+0.5)*cw,0.5);}}
   else{ctx.fillStyle=col;rrect(w,h,Math.min(3,h/2));ctx.fill();}}
  ctx.globalAlpha=1;flat();
+ }
+ if(PILE){drawRibbons();drawReads();}else{drawReads();drawRibbons();}
  // the latest merge, in place: its two reads on top, the shared letters boxed with the overlap length
  if(CELLS&&applied){const LN=h*1.2+0.5,e=EV[applied-1],a=e[0],b=e[1],pa=P[a]||pose(a),pb=P[b]||pose(b),ov=e[2],bw=ov*cw,wa=NW(a),yo=(LNE[b]-LNE[a])*LN,y0=Math.min(0,yo)-h/2-3,y1=Math.max(0,yo)+h/2+3;
   for(const i of [a,b]){const p=i===a?pa:pb,w=NW(i);if(!inView(p[0],p[1],w))continue;place(p[0],p[1],p[2]);ctx.lineWidth=3;ctx.strokeStyle="#e07b00";ctx.strokeRect(-w/2,-h/2,w,h);}
@@ -210,7 +221,7 @@ function drawSpark(){sc.setTransform(dpr,0,0,dpr,0,0);sc.clearRect(0,0,SW,SH);co
 function loop(){raf=0;let act=false;
  manV+=(manT-manV)*0.06;if(Math.abs(manT-manV)<0.002)manV=manT;
  if(manV!==manT||manV>0){const f=E?MAXL[i0]/MAXL[E]:1,x=Math.min(1,Math.max(0,(f-0.55)/0.4));unf=0.08*Math.max(x*x*(3-2*x),manV);}
- const simOn=sim.alpha()>sim.alphaMin(),unfOn=unf>0.0005&&still<25;
+ const simOn=sim.alpha()>sim.alphaMin()&&unf<0.02,unfOn=unf>0.0005&&still<25;
  if(simOn||unfOn||glideN>0||drag!==null){for(let r=0;r<2;r++){if(simOn)sim.tick();rope();}act=true;dirty=true;still=unf>0.0005&&unfMove<0.01?still+1:0;}
  if(mode){const t=camTarget(),lk=mode===2?0.14:0.12;if(Math.abs(t[0]/K-1)>1e-3||Math.abs(t[1]-TX)>0.05||Math.abs(t[2]-TY)>0.05){K*=Math.pow(t[0]/K,lk);TX+=(t[1]-TX)*lk;TY+=(t[2]-TY)*lk;act=true;dirty=true;}}
  if(dirty){draw();dirty=false;}
@@ -244,9 +255,10 @@ let timer=null,acc=0;
 function show(k){const before=i0;i0=Math.max(0,Math.min(E,Math.round(k)));GDUR=playing?Math.max(24,Math.min(100,2500/spd.value)):100;goto(i0);
  const f=E?MAXL[i0]/MAXL[E]:1,x=Math.min(1,Math.max(0,(f-0.55)/0.4));unf=0.08*Math.max(x*x*(3-2*x),manV);still=0;
  $(".s-merge").textContent=fmt(i0)+" / "+fmt(E);$(".s-left").textContent=fmt(N-i0);$(".s-long").textContent=fmt(MAXL[i0]);$(".s-ov").textContent=i0?EV[i0-1][2]:"–";
+ if(i0!==before)reheat(Math.abs(i0-before)>40?0.3:0.12);
  rng.value=i0;cnt.textContent="step "+fmt(i0)+" / "+fmt(E);drawSpark();kick();}
-function stop(){clearInterval(timer);timer=null;playing=false;pp.textContent="▶ Play";}
-function play(){if(i0>=E)show(0);pp.textContent="⏸ Pause";acc=0;playing=true;timer=setInterval(()=>{acc+=spd.value/20;const st=Math.floor(acc);acc-=st;if(i0>=E){stop();return;}show(i0+Math.max(st,0));if(i0>=E)stop();},50);}
+function stop(){clearInterval(timer);timer=null;playing=false;sim.alphaTarget(0);pp.textContent="▶ Play";}
+function play(){if(i0>=E)show(0);sim.alphaTarget(0.04);pp.textContent="⏸ Pause";acc=0;playing=true;timer=setInterval(()=>{acc+=spd.value/20;const st=Math.floor(acc);acc-=st;if(i0>=E){stop();return;}show(i0+Math.max(st,0));if(i0>=E)stop();},50);}
 const toggle=()=>timer?stop():play();
 const refit=()=>setMode(1),refocus=()=>setMode(mode===2?1:2);
 function shake(){reheat(0.8);kick();}

@@ -1,6 +1,9 @@
-## Data Compression
+## DNA & Quá trình tổng hợp protein
 
-## Genome Assembly
+Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa trình tự gene và chức năng cụ thể của toàn sinh vật. 
+
+## Nhiễm sắc thể và hệ gene
+
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
@@ -34,6 +37,7 @@
 </div>
 ```
 
+## Giải trình tự gene
 ## {auto-animate="true" auto-animate-duration="1.5"}
 
 ```{=html}
@@ -96,6 +100,9 @@
 </div>
 ```
 
+## Sắp hàng trình tự gene
+
+Bởi đầu ra của các máy giải trình tự là các đoạn DNA rời rạc được phân khúc từ mọi vị trí (locus) trên hệ gene, để khôi phục lại được hệ gene hoàn chỉnh cần phải có bước sắp hàng lại chúng.
 
 ## Assembly of a Virus
 
