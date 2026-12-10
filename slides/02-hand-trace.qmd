@@ -129,9 +129,9 @@ Tổng độ dài: 15 → 13 (tiết kiệm 2, cộng dồn 2)
 :::
 
 ::: {.column width="54%"}
-![](/assets/02-hand-trace/1.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/1.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 350px;"}
 
-![](/assets/02-hand-trace/2.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/2.png){fig-alt="Đồ thị vòng 1" fig-align="center" style="max-height: 350px;"}
 :::
 
 ::::
@@ -155,9 +155,9 @@ Tổng độ dài: 13 → 11 (tiết kiệm 2, cộng dồn 4)
 :::
 
 ::: {.column width="54%"}
-![](/assets/02-hand-trace/3.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/3.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 350px;"}
 
-![](/assets/02-hand-trace/4.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/4.png){fig-alt="Đồ thị vòng 2" fig-align="center" style="max-height: 350px;"}
 :::
 
 ::::
@@ -181,9 +181,9 @@ Tổng độ dài: 11 → 9 (tiết kiệm 2, cộng dồn 6)
 :::
 
 ::: {.column width="54%"}
-![](/assets/02-hand-trace/5.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/5.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 350px;"}
 
-![](/assets/02-hand-trace/6.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/6.png){fig-alt="Đồ thị vòng 3" fig-align="center" style="max-height: 350px;"}
 :::
 
 ::::
@@ -207,9 +207,9 @@ Tổng độ dài: 9 → 7 (tiết kiệm 2, cộng dồn 8)
 :::
 
 ::: {.column width="54%"}
-![](/assets/02-hand-trace/7.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/7.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 350px;"}
 
-![](/assets/02-hand-trace/8.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 300px;"}
+![](/assets/02-hand-trace/8.png){fig-alt="Đồ thị vòng 4" fig-align="center" style="max-height: 350px;"}
 :::
 
 ::::

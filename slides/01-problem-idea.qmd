@@ -42,58 +42,75 @@ s_{1} \circ s_{2} = a_{1},\dots, a_{r},\ b_{k+1},\dots, b_{s}
 $$
 :::
 
-## Ví dụ hàm và phép toán
+## Ví dụ hàm và phép toán {.overlap-example}
 
-::: {style="font-size: 0.82em;"}
-::: {.columns}
-::: {.column width="55%"}
-### 1. Tìm độ dài chồng lấp
+::: {.columns .overlap-columns}
+::: {.column width="54%"}
 
-Cho hai xâu:
+<div class="overlap-card">
+<div class="overlap-card-heading">
+  <span class="overlap-step">01</span>
+  <span>Tìm độ dài chồng lấp</span>
+</div>
 
-- $s_1 = \texttt{GATT}$
-- $s_2 = \texttt{TTAC}$
+<div class="overlap-inputs">
+  <span><b>s<sub>1</sub></b> = <code>GATT</code></span>
+  <span><b>s<sub>2</sub></b> = <code>TTAC</code></span>
+</div>
 
-Tìm **hậu tố dài nhất** của $s_1$ trùng với **tiền tố** của $s_2$.
+<p class="overlap-question">Tìm hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$.</p>
 
-| Độ dài | Hậu tố của `GATT` | Tiền tố của `TTAC` | Trùng? |
-|:---:|:---:|:---:|:---:|
-| 1 | `T` | `T` | ✓ |
-| 2 | `TT` | `TT` | ✓ |
-| 3 | `ATT` | `TTA` | ✗ |
+<table class="overlap-table">
+  <thead>
+    <tr><th>Độ dài</th><th>Hậu tố của GATT</th><th>Tiền tố của TTAC</th><th>Trùng?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>T</td><td>T</td><td class="match">✓</td></tr>
+    <tr class="winner"><td>2</td><td>TT</td><td>TT</td><td class="match">✓</td></tr>
+    <tr><td>3</td><td>ATT</td><td>TTA</td><td class="miss">✗</td></tr>
+  </tbody>
+</table>
 
-Vậy phần chồng lấp dài nhất là `TT`:
+<div class="overlap-result">
+  <span>Phần chồng lấp dài nhất</span>
+  <strong>$\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}$</strong>
+</div>
+</div>
 
-$$
-\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}
-$$
 :::
 
-::: {.column width="45%"}
-### 2. Gộp hai xâu
+::: {.column width="46%"}
 
-Phần `TT` đã có ở cuối $s_1$ và đầu $s_2$, vì vậy chỉ nối thêm phần còn lại `AC`.
+<div class="overlap-card">
+<div class="overlap-card-heading">
+  <span class="overlap-step">02</span>
+  <span>Gộp hai xâu</span>
+</div>
 
-$$
-\begin{aligned}
-s_1 \circ s_2
-&= \texttt{GATT} + \texttt{AC} \\
-&= \boxed{\texttt{GATTAC}}
-\end{aligned}
-$$
+<p class="overlap-question">Phần <code>TT</code> đã có ở cuối $s_1$ và đầu $s_2$, nên chỉ nối thêm phần còn lại <code>AC</code>.</p>
 
-**So sánh độ dài:**
+<div class="overlap-formula">
+  $s_1 \circ s_2 = \texttt{GATT} + \texttt{AC}
+  = \boxed{\texttt{GATTAC}}$
+</div>
 
-| Cách nối | Độ dài |
-|:--|:---:|
-| Nối thông thường | $4+4=8$ |
-| Gộp có chồng lấp | $4+4-2=6$ |
+<table class="overlap-table compare-table">
+  <thead>
+    <tr><th>Cách nối</th><th>Độ dài</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nối thông thường</td><td>$4+4=8$</td></tr>
+    <tr class="winner"><td>Gộp có chồng lấp</td><td>$4+4-2=6$</td></tr>
+  </tbody>
+</table>
 
-::: {.callout-tip appearance="minimal"}
-**Kết luận:** Chồng lấp 2 ký tự giúp tiết kiệm 2 ký tự khi gộp.
+<div class="overlap-conclusion">
+  Chồng lấp <strong>2 ký tự</strong> giúp tiết kiệm <strong>2 ký tự</strong> khi gộp.
+</div>
+</div>
+
 :::
-:::
-:::
+::::
 
 ## Đồ thị chồng lấp
 
