@@ -1,7 +1,7 @@
 ## Giới thiệu bài toán
 
 ::: {style="font-size: 0.8em;"}
-Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là **superstring** (xâu mẹ) của $s_{1}$ khi $s_{1}$ là **substring** (xâu con) của $s_{2}$.
+Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là *superstring* (xâu mẹ) của $s_{1}$ khi $s_{1}$ là *substring* (xâu con) của $s_{2}$.
 
 Bài toán **Shortest Common Superstring** được phát biểu như sau:
 
@@ -12,18 +12,18 @@ Bài toán **Shortest Common Superstring** được phát biểu như sau:
 
 ## Ví dụ bài toán
 
-**Đầu vào:**
+*Đầu vào:*
 
 $$
 S = \{\texttt{egiach},\ \texttt{bfgiak},\ \texttt{hfdegi},\ \texttt{iakhfdd},\ \texttt{fgiakh}\}
 $$
 
-**Lời giải:** xâu `bfgiakhfdegiach`, độ dài **15**.
+*Nghiệm :* xâu `bfgiakhfdegiach` với độ dài 15.
 
 ## Đồ thị chồng lấp
 
 ::: {style="font-size: 0.75em;"}
-SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên **đồ thị chồng lấp**. Để mô tả đồ thị này ta cần một số định nghĩa.
+SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên *đồ thị chồng lấp*. Để mô tả đồ thị này ta cần một số định nghĩa.
 
 ### Hàm độ dài chồng lấp
 
@@ -44,73 +44,18 @@ $$
 
 ## Ví dụ hàm và phép toán {.overlap-example}
 
-::: {.columns .overlap-columns}
-::: {.column width="54%"}
+Với $s_{1}=ABAA$, $s_{2} = AAAB$, ta có bảng giá trị cho k: 
 
-<div class="overlap-card">
-<div class="overlap-card-heading">
-  <span class="overlap-step">01</span>
-  <span>Tìm độ dài chồng lấp</span>
-</div>
+| $k$ | $a_{4-k+i}$   | $b_{i}$     |
+| --- | ------------- | ----------- |
+| 1   | $\{A\}$       | $\{A\}$     |
+| 2   | $\{A, A\}$    | $\{A,A\}$   |
+| 3   | $\{B, A, A\}$ | $\{A,A,A\}$ |
+| 4   | $\{A,B,A,A\}$   | $\{A,A,A,B\}$            |
 
-<div class="overlap-inputs">
-  <span><b>s<sub>1</sub></b> = <code>GATT</code></span>
-  <span><b>s<sub>2</sub></b> = <code>TTAC</code></span>
-</div>
+Dễ dàng nhận thấy từ $k=3$,  $a_{4-k+i} \neq b_{i}$, vậy $\{k\geq_{0}|\,a_{r-k+i} = b_{i} \forall_{1}\leq i\leq k\} = \{1, 2\}$ , và $\psi({s_{1},s_{2}})=2$
 
-<p class="overlap-question">Tìm hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$.</p>
-
-<table class="overlap-table">
-  <thead>
-    <tr><th>Độ dài</th><th>Hậu tố của GATT</th><th>Tiền tố của TTAC</th><th>Trùng?</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1</td><td>T</td><td>T</td><td class="match">✓</td></tr>
-    <tr class="winner"><td>2</td><td>TT</td><td>TT</td><td class="match">✓</td></tr>
-    <tr><td>3</td><td>ATT</td><td>TTA</td><td class="miss">✗</td></tr>
-  </tbody>
-</table>
-
-<div class="overlap-result">
-  <span>Phần chồng lấp dài nhất</span>
-  <strong>$\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}$</strong>
-</div>
-</div>
-
-:::
-
-::: {.column width="46%"}
-
-<div class="overlap-card">
-<div class="overlap-card-heading">
-  <span class="overlap-step">02</span>
-  <span>Gộp hai xâu</span>
-</div>
-
-<p class="overlap-question">Phần <code>TT</code> đã có ở cuối $s_1$ và đầu $s_2$, nên chỉ nối thêm phần còn lại <code>AC</code>.</p>
-
-<div class="overlap-formula">
-  $s_1 \circ s_2 = \texttt{GATT} + \texttt{AC}
-  = \boxed{\texttt{GATTAC}}$
-</div>
-
-<table class="overlap-table compare-table">
-  <thead>
-    <tr><th>Cách nối</th><th>Độ dài</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Nối thông thường</td><td>$4+4=8$</td></tr>
-    <tr class="winner"><td>Gộp có chồng lấp</td><td>$4+4-2=6$</td></tr>
-  </tbody>
-</table>
-
-<div class="overlap-conclusion">
-  Chồng lấp <strong>2 ký tự</strong> giúp tiết kiệm <strong>2 ký tự</strong> khi gộp.
-</div>
-</div>
-
-:::
-::::
+Do đó $s_{1} \circ s_{2} = ABAAAB$
 
 ## Đồ thị chồng lấp
 
