@@ -1,8 +1,10 @@
 ## DNA & Quá trình tổng hợp protein
 
-Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa trình tự gene và chức năng cụ thể của toàn sinh vật. 
+![](assets/06-application/protein-synthesis.jpg/protein-synthesis.jpg)
 
 ## Nhiễm sắc thể và hệ gene
+
+Nhiễm sắc thể là cấu trúc sinh học chứa DNA. Độ dài của trình tự DNA trong một nhiễm sắc thể có thể dài từ hàng nghìn đến hàng triệu nucleotide. 
 
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
@@ -11,7 +13,7 @@ Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa tr�
 <img data-id="cell" src="assets/06-application/cell.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
 <img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:48.81%; top:38.81%; width:16.67%; height:16.67%; opacity:1;">
 <img data-id="dna" src="assets/06-application/dna.svg" style="left:57.92%; top:46.81%; width:2.09%; height:2.09%; opacity:0;">
-<div data-id="label" class="label">A cell</div>
+<div data-id="label" class="label">Tế bào</div>
 </div>
 ```
 
@@ -22,7 +24,7 @@ Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa tr�
 <img data-id="cell" src="assets/06-application/cell.svg" style="left:-292.86%; top:-232.86%; width:600%; height:600%; opacity:1;">
 <img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
 <img data-id="dna" src="assets/06-application/dna.svg" style="left:54.7%; top:48.04%; width:12.5%; height:12.5%; opacity:0;">
-<div data-id="label" class="label">Chromosomes in the nucleus</div>
+<div data-id="label" class="label">Các nhiễm sắc thể</div>
 </div>
 ```
 
@@ -38,6 +40,9 @@ Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa tr�
 ```
 
 ## Giải trình tự gene
+
+Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nhằm xác định thứ tự của các trình tự DNA. Khi giải trình tự gene, ta phải chia nhỏ đoạn DNA. Lý do là với công nghệ hiện nay, việc đọc được toàn bộ hệ gene trong cùng một lúc là không thể.
+
 ## {auto-animate="true" auto-animate-duration="1.5"}
 
 ```{=html}
@@ -56,7 +61,7 @@ Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa tr�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:37.81%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:57.62%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:77.43%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Many copies of the DNA</div>
+<div data-id="label" class="label">Nhiều trình tự DNA</div>
 </div>
 ```
 
@@ -76,7 +81,7 @@ Quá trình tổng hợp protein là cơ sở chính để liên hệ giữa tr�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:36.19%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:59.24%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:82.29%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Each copy breaks at different places</div>
+<div data-id="label" class="label">Mỗi trình tự có thể phân tán sang nhiều chỗ</div>
 </div>
 ```
 
