@@ -6,74 +6,76 @@
 Cùng một đồ thị có hướng gồm **n đỉnh** và **E = n(n − 1) cạnh**.
 
 :::: {.columns}
+
 ::: {.column width="50%"}
 
-**A. BRUTE FORCE**
+::::: {.ht-box .warn}
+**A · BRUTE FORCE**
 
-::: {.ht-box .warn}
-**01 · Tính overlap**
+**01 — Tính overlap**
 
 Tính trọng số cho E cạnh và lưu vào ma trận \(W\).
 
-**02 · Duyệt mọi đường đi**
+**02 — Duyệt mọi đường đi**
 
 Có \(n!\) hoán vị. Mỗi đường đi gồm \(n-1\) cạnh, chỉ cần đọc và cộng trọng số đã lưu.
 
 $$
-T_{BF}=E C_{ov}+n!(n-1)
+T_{BF}=EC_{ov}+n!(n-1)
 $$
 
-<div class="ht-box warn">
-  **TIME COMPLEXITY**
+**TIME COMPLEXITY**
 
-  $$O(n^2 C_{ov}+n!\cdot n)$$
+$$
+\boxed{O(n^2C_{ov}+n!\cdot n)}
+$$
 
-  <span class="hl">Chi phí chính: duyệt n! đường đi.</span>
-</div>
-:::
+<span class="hl">Chi phí chính: duyệt n! đường đi.</span>
+:::::
 
 :::
 
 ::: {.column width="50%"}
 
-**B. PGREEDY**
+::::: {.ht-box}
+**B · PGREEDY**
 
-::: {.ht-box}
-**01 · Tính overlap**
+**01 — Tính overlap**
 
 Tính trọng số cho E cạnh và lưu vào danh sách cạnh.
 
-**02 · Sắp xếp cạnh**
+**02 — Sắp xếp cạnh**
 
 Sắp xếp E cạnh theo trọng số giảm dần.
 
-**03 · Chọn cạnh hợp lệ**
+**03 — Chọn cạnh hợp lệ**
 
-Duyệt tối đa E cạnh; mỗi lần kiểm tra và cập nhật mất O(1).
+Duyệt tối đa E cạnh; mỗi lần kiểm tra và cập nhật mất \(O(1)\).
 
 $$
-T_{PG}=E C_{ov}+O(E\log E)
+T_{PG}=EC_{ov}+O(E\log E)
 $$
 
-<div class="ht-box">
-  **TIME COMPLEXITY**
+**TIME COMPLEXITY**
 
-  $$O(n^2 C_{ov}+n^2\log n)$$
+$$
+\boxed{O(n^2C_{ov}+n^2\log n)}
+$$
 
-  <span class="good">Không cần duyệt n! đường đi.</span>
-</div>
+<span class="good">Không cần duyệt n! đường đi.</span>
+:::::
+
 :::
 
-:::
 ::::
 
 <div class="ht-box">
-  **KẾT LUẬN**
+**KẾT LUẬN**
 
-  Brute Force thử mọi thứ tự. PGREEDY sắp xếp và quét các cạnh để xây dựng đường đi.
+Brute Force thử mọi thứ tự. PGREEDY sắp xếp và quét các cạnh để xây dựng đường đi.
 </div>
 
-<small>\(C_{ov}\): chi phí tính overlap giữa một cặp chuỗi. Nếu đồ thị đã có trọng số, thời gian riêng của PGREEDY là \(O(n^2\log n)\).</small>
+<small>\(C_{ov}\): chi phí tính overlap giữa một cặp chuỗi. Khi đồ thị đã có trọng số, thời gian riêng của PGREEDY là \(O(n^2\log n)\).</small>
 
 ::: {.notes}
 Ta xét hai thuật toán trên cùng một đồ thị có hướng gồm n đỉnh và E bằng n nhân (n trừ 1) cạnh.
@@ -95,19 +97,20 @@ Lưu ý: Turner phân tích PGREEDY trên đồ thị đã có trọng số vớ
 
 Với 5 chuỗi đầu vào:
 
-\[
+$$
 E=5(5-1)=20,\qquad 5!=120
-\]
+$$
 
 :::: {.columns}
+
 ::: {.column width="50%"}
-::: {.ht-box .warn}
+
+::::: {.ht-box .warn}
 **BRUTE FORCE**
 
 <div style="font-size:2.8em;font-weight:800;text-align:center;color:#B8460F;line-height:1.2">120</div>
-<div style="text-align:center;font-size:.8em">đường đi Hamilton</div>
 
-<hr>
+<p style="text-align:center;font-size:.8em;color:#64748b">ĐƯỜNG ĐI HAMILTON</p>
 
 | Công việc | Số lượng |
 |:--|--:|
@@ -116,18 +119,20 @@ E=5(5-1)=20,\qquad 5!=120
 | Phép cộng trọng số | 480 |
 
 $$
-120\times4=480
+120\times(5-1)=480
 $$
+:::::
+
 :::
-:::
+
 ::: {.column width="50%"}
-::: {.ht-box}
+
+::::: {.ht-box}
 **PGREEDY**
 
 <div style="font-size:2.8em;font-weight:800;text-align:center;color:#2874C8;line-height:1.2">20</div>
-<div style="text-align:center;font-size:.8em">cạnh trong đồ thị</div>
 
-<hr>
+<p style="text-align:center;font-size:.8em;color:#64748b">CẠNH CÓ HƯỚNG</p>
 
 | Công việc | Số lượng |
 |:--|--:|
@@ -138,30 +143,26 @@ $$
 $$
 O(20\log20)+O(20)
 $$
+:::::
+
 :::
-:::
+
 ::::
 
-**So sánh quy trình**
-
-| Công việc | Brute Force | PGREEDY |
-|:--|--:|--:|
-| Tạo trọng số | 20 overlap | 20 overlap |
-| Tìm nghiệm | 120 đường đi | Sort 20 cạnh |
-| Đánh giá | 480 phép cộng | Quét 20 cạnh |
-
 <div class="ht-box">
-  **Điểm khác biệt:** Brute Force phải đánh giá tất cả 120 đường đi. PGREEDY chỉ cần sắp xếp và duyệt 20 cạnh.
+**KHÁC BIỆT CỐT LÕI**
+
+Brute Force đánh giá 120 đường đi. PGREEDY sắp xếp và kiểm tra 20 cạnh, không duyệt mọi hoán vị.
 </div>
 
 ::: {.notes}
-Với năm chuỗi, cả hai đều cần tính overlap cho 5 nhân 4 bằng 20 cạnh có hướng.
+Với năm chuỗi, đồ thị có 5 nhân 4 bằng 20 cạnh có hướng.
 
-Brute Force có 5 giai thừa, tức 120 hoán vị. Mỗi hoán vị có 4 cạnh, nên cần 120 nhân 4 bằng 480 phép cộng trọng số.
+Brute Force duyệt 5 giai thừa, tức 120 đường đi Hamilton. Mỗi đường có 4 cạnh nên cần tổng cộng 480 phép cộng trọng số. Phần tính overlap chỉ thực hiện 20 lần trước đó và được lưu vào ma trận.
 
-PGREEDY không xét 120 đường đi. Nó sắp xếp 20 cạnh rồi duyệt tối đa 20 cạnh để kiểm tra tính hợp lệ.
+PGREEDY cũng tính overlap 20 lần, sau đó sắp xếp 20 cạnh theo trọng số giảm dần và duyệt tối đa 20 cạnh để kiểm tra tính hợp lệ.
 
-Lưu ý, O(20 log 20) là cận thời gian sắp xếp, không phải số phép so sánh chính xác. Ta cũng không nên kết luận rằng PGREEDY chạy nhanh hơn đúng một tỷ lệ cố định chỉ từ bảng đếm này, bởi chi phí thực tế của các thao tác là khác nhau.
+Lưu ý, O(20 log 20) là cận thời gian sắp xếp, không phải số phép so sánh chính xác. Hai con số 480 và 20 biểu diễn hai loại công việc khác nhau.
 :::
 
 ---
@@ -172,19 +173,20 @@ Lưu ý, O(20 log 20) là cận thời gian sắp xếp, không phải số phé
 
 **Bộ nhớ được sử dụng để lưu những gì khi thuật toán đang chạy?**
 
-Gọi \(L\) là tổng số ký tự của tất cả chuỗi và \(\ell_{\max}\) là độ dài chuỗi lớn nhất.
+Gọi \(L\) là tổng số ký tự và \(\ell_{\max}\) là độ dài chuỗi lớn nhất.
 
 :::: {.columns}
+
 ::: {.column width="50%"}
 
-**A. BRUTE FORCE**
+::::: {.ht-box .warn}
+**A · BRUTE FORCE**
 
-::: {.ht-box .warn}
 **CÁC VÙNG BỘ NHỚ**
 
 | Cấu trúc | Kích thước |
 |:--|--:|
-| Ma trận overlap \(W\) | \(n\times n\) |
+| Ma trận overlap \(W\) | \(O(n^2)\) |
 | Hoán vị hiện tại | \(O(n)\) |
 | Hoán vị tốt nhất | \(O(n)\) |
 | Stack đệ quy (nếu có) | \(O(n)\) |
@@ -199,15 +201,15 @@ $$
 $$
 
 Ma trận \(W\) chiếm phần lớn bộ nhớ.
-:::
+:::::
 
 :::
 
 ::: {.column width="50%"}
 
-**B. PGREEDY**
+::::: {.ht-box}
+**B · PGREEDY**
 
-::: {.ht-box}
 **CÁC VÙNG BỘ NHỚ**
 
 | Cấu trúc | Kích thước |
@@ -226,18 +228,19 @@ $$
 $$
 
 Danh sách cạnh chiếm phần lớn bộ nhớ.
-:::
+:::::
 
 :::
+
 ::::
 
 <div class="ht-box">
-  **PHÂN BIỆT HAI CÁCH TÍNH**
+**PHÂN BIỆT HAI CÁCH TÍNH**
 
-  | Cách tính | Brute Force | PGREEDY |
-  |:--|--:|--:|
-  | Bộ nhớ phụ trợ | \(O(n^2+\ell_{\max})\) | \(O(n^2+\ell_{\max})\) |
-  | Tính cả dữ liệu đầu vào | \(O(L+n^2)\) | \(O(L+n^2)\) |
+| Cách tính | Brute Force | PGREEDY |
+|:--|--:|--:|
+| Bộ nhớ phụ trợ | \(O(n^2+\ell_{\max})\) | \(O(n^2+\ell_{\max})\) |
+| Tính cả dữ liệu đầu vào | \(O(L+n^2)\) | \(O(L+n^2)\) |
 </div>
 
 **Vì sao không phải \(O(n!)\)?**
