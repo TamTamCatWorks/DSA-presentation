@@ -56,7 +56,7 @@ bibliography: references.bib
 
 {{< include slides/02-hand-trace.qmd >}}
 
-# Code python
+# Các thuật toán SCS 
 
 {{< include slides/03_1-additional_def.qmd >}}
 
