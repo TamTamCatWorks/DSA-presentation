@@ -44,39 +44,56 @@ $$
 
 ## Ví dụ hàm và phép toán
 
-### Hàm độ dài chồng lấp
+::: {style="font-size: 0.82em;"}
+::: {.columns}
+::: {.column width="55%"}
+### 1. Tìm độ dài chồng lấp
 
-Với hai xâu $s_1 = \texttt{GATT}$ và $s_2 = \texttt{TTAC}$, ta cần tìm **hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$**.
+Cho hai xâu:
 
-Ví dụ:
+- $s_1 = \texttt{GATT}$
+- $s_2 = \texttt{TTAC}$
 
-- Hậu tố dài 1 của `GATT`: `T` $\rightarrow$ trùng tiền tố dài 1 của `TTAC`.
-- Hậu tố dài 2 của `GATT`: `TT` $\rightarrow$ trùng tiền tố dài 2 của `TTAC`.
-- Hậu tố dài 3 của `GATT`: `ATT` $\rightarrow$ không trùng tiền tố `TTA`.
+Tìm **hậu tố dài nhất** của $s_1$ trùng với **tiền tố** của $s_2$.
 
-Vậy phần chồng lấp dài nhất là `TT`, có độ dài bằng 2:
+| Độ dài | Hậu tố của `GATT` | Tiền tố của `TTAC` | Trùng? |
+|:---:|:---:|:---:|:---:|
+| 1 | `T` | `T` | ✓ |
+| 2 | `TT` | `TT` | ✓ |
+| 3 | `ATT` | `TTA` | ✗ |
+
+Vậy phần chồng lấp dài nhất là `TT`:
 
 $$
-\psi(\texttt{GATT}, \texttt{TTAC}) = 2
+\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}
 $$
+:::
 
-### Phép gộp
+::: {.column width="45%"}
+### 2. Gộp hai xâu
 
-Phép gộp hai xâu là nối chúng lại với nhau nhưng **không lặp lại phần ký tự đã chồng lấp**.
-
-Với ví dụ trên, phần `TT` đã xuất hiện ở cuối $s_1$ và đầu $s_2$, nên chỉ cần nối thêm phần `AC`:
+Phần `TT` đã có ở cuối $s_1$ và đầu $s_2$, vì vậy chỉ nối thêm phần còn lại `AC`.
 
 $$
 \begin{aligned}
 s_1 \circ s_2
-&= \texttt{GATT} + \texttt{AC}\\
-&= \texttt{GATTAC}
+&= \texttt{GATT} + \texttt{AC} \\
+&= \boxed{\texttt{GATTAC}}
 \end{aligned}
 $$
 
-Kết quả: `GATTAC`, có độ dài 6 ký tự.
+**So sánh độ dài:**
 
-**Nhận xét:** Nhờ tận dụng phần chồng lấp dài 2 ký tự, ta giảm được độ dài từ 8 ký tự (nối thông thường) xuống còn 6 ký tự.
+| Cách nối | Độ dài |
+|:--|:---:|
+| Nối thông thường | $4+4=8$ |
+| Gộp có chồng lấp | $4+4-2=6$ |
+
+::: {.callout-tip appearance="minimal"}
+**Kết luận:** Chồng lấp 2 ký tự giúp tiết kiệm 2 ký tự khi gộp.
+:::
+:::
+:::
 
 ## Đồ thị chồng lấp
 
