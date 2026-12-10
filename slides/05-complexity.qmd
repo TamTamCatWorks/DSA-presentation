@@ -1,61 +1,677 @@
-<style> .reveal h2 { font-size: 1.45em; margin-bottom: 14px; } .reveal .cx-slide { font-size: 24px; line-height: 1.3; color: #26364b; text-align: left; } .reveal .cx-slide i { font-family: "Times New Roman", serif; font-size: 1.08em; } .reveal .cx-slide code { font-size: .85em; background: #eef2f7; padding: 1px 6px; border-radius: 5px; color: #173b67; } .reveal .cx-kicker { color: #64748b; font-size: 17px; font-weight: 800; letter-spacing: .12em; margin: 0 0 8px; } .reveal .cx-lead { color: #46586f; font-size: 24px; margin: 0 0 14px; } .reveal .cx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; } .reveal .cx-card { background: #fff; border: 1px solid #dbe3ed; border-radius: 14px; padding: 16px 18px; min-width: 0; } .reveal .cx-card.bf { border-top: 6px solid #c56a35; } .reveal .cx-card.pg { border-top: 6px solid #3974bd; } .reveal .cx-card-title { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .reveal .cx-number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: #fff; font-size: 20px; font-weight: 800; flex: none; } .reveal .bf .cx-number { background: #c56a35; } .reveal .pg .cx-number { background: #3974bd; } .reveal .cx-card-title strong { font-size: 28px; color: #172338; } .reveal .cx-tag { margin-left: auto; background: #f1f5f9; color: #55677e; padding: 4px 10px; border-radius: 99px; font-size: 16px; font-weight: 800; white-space: nowrap; } .reveal .cx-step { display: grid; grid-template-columns: 38px 1fr; gap: 6px; margin: 10px 0; } .reveal .cx-step-no { color: #64748b; font-size: 19px; font-weight: 800; } .reveal .cx-step strong { display: block; font-size: 23px; color: #26364b; } .reveal .cx-step small { display: block; margin-top: 2px; color: #55677e; font-size: 18px; line-height: 1.25; } .reveal .cx-formula { margin-top: 10px; padding: 10px; text-align: center; background: #f5f8fc; border: 1px solid #e3eaf2; border-radius: 10px; color: #173b67; font-size: 25px; } .reveal .cx-result { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e6ebf1; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .reveal .cx-result span { color: #55677e; font-size: 18px; } .reveal .cx-result strong { color: #173b67; font-size: 25px; white-space: nowrap; } .reveal .cx-footer { margin-top: 14px; padding: 10px 16px; border-radius: 11px; background: #f1f6fc; color: #334b68; font-size: 21px; } .reveal .cx-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 14px; } .reveal .cx-metric { background: #f5f8fc; border: 1px solid #e2e9f1; border-radius: 12px; padding: 8px; text-align: center; } .reveal .cx-metric strong { display: block; color: #172338; font-size: 42px; line-height: 1.1; } .reveal .cx-metric span { display: block; margin-top: 2px; color: #55677e; font-size: 18px; } .reveal .cx-example-value { font-size: 38px; line-height: 1.15; font-weight: 850; margin: 2px 0 6px; } .reveal .cx-table { width: 100%; border-collapse: collapse; font-size: 20px; margin: 10px 0 0; } .reveal .cx-table th, .reveal .cx-table td { padding: 6px 8px; border-bottom: 1px solid #e8edf3; } .reveal .cx-table th { color: #64748b; font-size: 17px; text-align: left; } .reveal .cx-table td:last-child, .reveal .cx-table th:last-child { text-align: right; } .reveal .cx-memory-card { background: #fff; border: 1px solid #dbe3ed; border-radius: 14px; padding: 14px 20px; } .reveal .cx-memory-card.bf { border-left: 6px solid #c56a35; } .reveal .cx-memory-card.pg { border-left: 6px solid #3974bd; } .reveal .cx-memory-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; } .reveal .cx-memory-title strong { color: #172338; font-size: 28px; } .reveal .cx-memory-title span { padding: 4px 10px; border-radius: 99px; background: #f1f5f9; color: #55677e; font-size: 16px; font-weight: 800; } .reveal .cx-memory-row { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid #edf1f5; } .reveal .cx-memory-key { display: grid; place-items: center; min-height: 40px; border-radius: 9px; background: #f1f5f9; color: #40556e; font-size: 20px; font-weight: 850; } .reveal .cx-memory-row strong { display: block; color: #26364b; font-size: 22px; } .reveal .cx-memory-row small { display: block; margin-top: 2px; color: #55677e; font-size: 19px; } .reveal .cx-memory-total { margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: #f1f6fc; display: flex; align-items: center; justify-content: space-between; } .reveal .cx-memory-total span { color: #55677e; font-size: 20px; } .reveal .cx-memory-total strong { color: #173b67; font-size: 28px; white-space: nowrap; } .reveal .cx-bottom-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; margin-top: 12px; } .reveal .cx-note { padding: 10px 14px; border-radius: 11px; background: #fff8ed; border: 1px solid #f0dfc6; color: #76512f; font-size: 20px; } .reveal .cx-total-note { padding: 10px 14px; border-radius: 11px; background: #edf4fc; border: 1px solid #d7e5f5; } .reveal .cx-total-note small { display: block; color: #4a5f78; font-size: 17px; } .reveal .cx-total-note strong { display: block; margin-top: 2px; color: #173b67; font-size: 28px; } .reveal .cx-summary-table { width: 100%; border-collapse: collapse; font-size: 22px; margin: 8px 0 12px; } .reveal .cx-summary-table th, .reveal .cx-summary-table td { border-bottom: 1px solid #e5eaf0; padding: 8px 12px; text-align: left; } .reveal .cx-summary-table th { color: #64748b; font-size: 18px; } .reveal .cx-summary-table td:first-child { font-weight: 750; } .reveal .cx-summary-table td:nth-child(2) { color: #a95328; } .reveal .cx-summary-table td:nth-child(3) { color: #2f69a9; } .reveal .cx-card p { font-size: 21px; color: #46586f; margin: 0; } </style>
-Độ phức tạp thời gian: Brute Force vs PGREEDY
-<div class="cx-slide"> <div class="cx-kicker">PHẦN 5 · TIME COMPLEXITY</div> <p class="cx-lead">Cùng đồ thị có hướng: <b><i>n</i> đỉnh</b>, <b><i>E</i> = <i>n</i>(<i>n</i> − 1)</b> cạnh.</p> <div class="cx-grid"> <div class="cx-card bf"> <div class="cx-card-title"><span class="cx-number">A</span><strong>Brute Force</strong><span class="cx-tag">Vét cạn</span></div> <div class="cx-step"><span class="cx-step-no">01</span><div><strong>Tính overlap</strong><small>Tính <i>E</i> cạnh, lưu vào ma trận <i>W</i>.</small></div></div> <div class="cx-step"><span class="cx-step-no">02</span><div><strong>Duyệt <i>n</i>! hoán vị</strong><small>Mỗi đường đi có <i>n</i> − 1 cạnh, chỉ cộng trọng số đã lưu.</small></div></div> <div class="cx-formula"><i>T</i><sub>BF</sub> = <i>E</i>·<i>C</i><sub>ov</sub> + <i>n</i>!·(<i>n</i> − 1)</div> <div class="cx-result"><span>Time</span><strong>O(<i>n</i>²<i>C</i><sub>ov</sub> + <i>n</i>!·<i>n</i>)</strong></div> </div> <div class="cx-card pg"> <div class="cx-card-title"><span class="cx-number">B</span><strong>PGREEDY</strong><span class="cx-tag">Tham lam</span></div> <div class="cx-step"><span class="cx-step-no">01</span><div><strong>Tính overlap</strong><small>Tính <i>E</i> cạnh, lưu vào danh sách cạnh.</small></div></div> <div class="cx-step"><span class="cx-step-no">02</span><div><strong>Sắp xếp cạnh</strong><small>Sắp xếp giảm dần, rồi quét và kiểm tra hợp lệ.</small></div></div> <div class="cx-formula"><i>T</i><sub>PG</sub> = <i>E</i>·<i>C</i><sub>ov</sub> + O(<i>E</i> log <i>E</i>)</div> <div class="cx-result"><span>Time</span><strong>O(<i>n</i>²<i>C</i><sub>ov</sub> + <i>n</i>² log <i>n</i>)</strong></div> </div> </div> <div class="cx-footer"><b>Khác biệt:</b> Brute Force xét mọi thứ tự; PGREEDY chỉ sắp xếp và quét <i>E</i> cạnh.</div> </div>
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <title>Độ phức tạp thuật toán: Brute Force vs PGREEDY</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #1e293b;
+      background: #e2e8f0;
+    }
+    .slide-container {
+      width: 1280px;
+      height: 720px;
+      margin: 0 auto;
+      padding: 44px 64px;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin: 0 0 8px 0;
+    }
+    .slide-title {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+      line-height: 1.2;
+    }
+    .slide-lead {
+      font-size: 20px;
+      color: #475569;
+      margin: 0 0 24px 0;
+      line-height: 1.35;
+    }
+    .code-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+  </style>
+<style>.lms-source-label {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #e0e0e0;
+    color: #333;
+    border-radius: 10px;
+    padding: 4px 4px;
+    font-family: sans-serif;
+    font-size: 10px;
+    pointer-events: none;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+</style><style>/* The container that fills available space and centers the slide. */
+#slideshow-holder {
+    flex-grow: 1;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+}
 
-::: {.notes} Ta dùng n là số chuỗi, E = n(n−1) là số cạnh có hướng và C_ov là chi phí tính overlap cho một cặp chuỗi.
+/* UI controls should not be text-selectable. */
+#nav-controls.select-none,
+#theme-toggle.select-none {
+    user-select: none;
+    -webkit-user-select: none;
+}
 
-Với Brute Force, trước tiên tính overlap cho tất cả E cạnh rồi lưu vào ma trận W. Sau đó duyệt n! hoán vị. Mỗi đường đi có n−1 cạnh nên cần n−1 phép cộng. Tổng thời gian là E·C_ov + n!·(n−1).
+/* The slide canvas, scaled via CSS zoom to fit available space. */
+#slideshow-wrapper {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    overflow: hidden;
+}
 
-Với PGREEDY của Turner, ta cũng tính trọng số cho E cạnh một lần, sắp xếp giảm dần tốn O(E log E), rồi duyệt các cạnh và kiểm tra điều kiện chọn cạnh. Mỗi lần kiểm tra và cập nhật mất O(1), nên bước này tốn O(E).
+/* Update slide container styles */
+.slide-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
 
-Thay E = n(n−1), ta được O(n² C_ov + n² log n). Nếu đồ thị đã có trọng số, riêng PGREEDY là O(n² log n). :::
+/* Make the active slide visible */
+.slide-container.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+</style><script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config = {
+  darkMode: 'class',
+  corePlugins: {
+    preflight: false,
+  },
+};
+</script></head>
+<body class="bg-white dark:bg-[#1f1f1f] flex flex-col h-screen transition-colors duration-300 gap-3">
 
-Ví dụ đếm công việc: n = 5
-<div class="cx-slide"> <div class="cx-kicker">PHẦN 5 · CÙNG ĐẦU VÀO, KHÁC CÁCH TÌM</div> <div class="cx-metrics"> <div class="cx-metric"><strong>5</strong><span>Chuỗi đầu vào (<i>n</i>)</span></div> <div class="cx-metric"><strong>20</strong><span>Cạnh <i>E</i> = 5 × 4</span></div> <div class="cx-metric"><strong>120</strong><span>Hoán vị 5!</span></div> </div> <div class="cx-grid"> <div class="cx-card bf"> <div class="cx-card-title"><strong>Brute Force</strong></div> <div class="cx-example-value" style="color:#b65b2d">120 đường đi</div> <div class="cx-formula">120 × 4 = 480 phép cộng</div> <table class="cx-table"> <tr><th>Công việc</th><th>Số lượng</th></tr> <tr><td>Tính overlap</td><td>20 lần</td></tr> <tr><td>Đường đi cần xét</td><td>120</td></tr> <tr><td>Cộng trọng số</td><td>480</td></tr> </table> </div> <div class="cx-card pg"> <div class="cx-card-title"><strong>PGREEDY</strong></div> <div class="cx-example-value" style="color:#3473b9">20 cạnh</div> <div class="cx-formula">O(20 log 20) + O(20)</div> <table class="cx-table"> <tr><th>Công việc</th><th>Số lượng</th></tr> <tr><td>Tính overlap</td><td>20 lần</td></tr> <tr><td>Cạnh cần sắp xếp</td><td>20</td></tr> <tr><td>Cạnh cần kiểm tra</td><td>tối đa 20</td></tr> </table> </div> </div> <div class="cx-footer"><b>Lưu ý:</b> 480 phép cộng và 20 cạnh là hai loại công việc khác nhau, không cùng đơn vị thời gian.</div> </div>
+  <!-- SLIDE 1: TIME COMPLEXITY COMPARISON -->
+  
 
-::: {.notes} Với n = 5, đồ thị có E = 5×4 = 20 cạnh. Brute Force duyệt 5! = 120 đường đi. Mỗi đường có 4 cạnh nên cần 120 × 4 = 480 phép cộng trọng số sau khi đã tính overlap và lưu ma trận.
+  <!-- SLIDE 2: WORKED EXAMPLE n = 5 -->
+  
 
-PGREEDY cũng tính overlap 20 lần, sau đó sắp xếp 20 cạnh rồi quét tối đa 20 cạnh. Chi phí sắp xếp là O(20 log 20), không phải một số phép so sánh cố định.
+  <!-- SLIDE 3: SPACE COMPLEXITY - BRUTE FORCE (SPLIT LAYOUT) -->
+  
 
-Slide này so sánh quy mô công việc của hai cách tìm nghiệm, không khẳng định 480 phép cộng tương đương 20 phép kiểm tra cạnh. :::
+  <!-- SLIDE 4: SPACE COMPLEXITY - PGREEDY (3-CARD GRID + SUMMARY BAR) -->
+  
 
-Space Complexity: Brute Force lưu những gì?
-<div class="cx-slide"> <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 01</div> <div class="cx-memory-card bf"> <div class="cx-memory-title"><strong>BRUTE FORCE</strong><span>MA TRẬN OVERLAP</span></div> <div class="cx-memory-row"><div class="cx-memory-key"><i>W</i></div><div><strong>Ma trận overlap <i>n</i> × <i>n</i></strong><small>Trọng số các cạnh đã tính: O(<i>n</i>²)</small></div></div> <div class="cx-memory-row"><div class="cx-memory-key">π</div><div><strong>Hoán vị hiện tại và tốt nhất</strong><small>Mỗi danh sách <i>n</i> chỉ số: O(<i>n</i>)</small></div></div> <div class="cx-memory-row"><div class="cx-memory-key">KMP</div><div><strong>Mảng tiền tố tạm thời</strong><small>Chỉ cho một cặp chuỗi đang xử lý: O(ℓ<sub>max</sub>)</small></div></div> <div class="cx-memory-total"><span>Auxiliary Space</span><strong>O(<i>n</i>² + ℓ<sub>max</sub>)</strong></div> </div> <div class="cx-bottom-grid"> <div class="cx-note"><b>Không cần O(<i>n</i>!) bộ nhớ:</b> sinh từng hoán vị, đánh giá rồi bỏ.</div> <div class="cx-total-note"><small>Tính cả <i>L</i> ký tự đầu vào</small><strong>O(<i>L</i> + <i>n</i>²)</strong></div> </div> </div>
+  <!-- SLIDE 5: FINAL SUMMARY TABLE -->
+  
 
-::: {.notes} Slide này chỉ xét bộ nhớ của Brute Force.
 
-Chương trình lưu ma trận overlap W gồm n hàng, n cột; mỗi ô là trọng số của một cặp chuỗi, nên cần O(n²).
 
-Khi duyệt hoán vị, chỉ cần giữ thứ tự hiện tại và thứ tự tốt nhất, mỗi danh sách n phần tử nên O(n). Nếu dùng itertools.permutations, các hoán vị được sinh lần lượt chứ không tạo danh sách n! phần tử trong RAM.
+<div id="nav-controls" class="select-none flex-shrink-0 w-full flex items-center justify-between py-2 px-8">
+    <div class="inline-flex items-center h-9 bg-[#FAF9F9] dark:bg-gray-800 rounded-[48px] p-1 gap-3 overflow-hidden">
+        <button id="prev-slide" class="flex items-center justify-center h-8 w-8 text-black dark:text-gray-200 disabled:opacity-30 disabled:cursor-not-allowed border-none bg-transparent p-0 leading-[0] cursor-pointer transition-colors overflow-hidden">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <span id="slide-counter" data-format="compact" class="font-normal text-black dark:text-gray-200 tabular-nums select-none" style="font-size:15px;line-height:20px;"></span>
+        <button id="next-slide" class="flex items-center justify-center h-8 w-8 text-black dark:text-gray-200 disabled:opacity-30 disabled:cursor-not-allowed border-none bg-transparent p-0 leading-[0] cursor-pointer transition-colors overflow-hidden">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+    <button id="theme-toggle" class="select-none bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-2 rounded-full shadow-md text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 z-20 border-none leading-[0] cursor-pointer">
+        <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z"></path></svg>
+    </button>
+</div>
 
-Nếu overlap dùng KMP, một mảng tiền tố tạm thời được tạo cho mỗi cặp. Các cặp xử lý tuần tự nên chỉ cần O(ℓ_max) tại một thời điểm.
+<div id="slideshow-holder"><div id="slideshow-wrapper"><div class="slide-container" id="slide1" style="background:#ffffff;">
+    <p class="eyebrow" contenteditable="true">PHẦN 5 · ĐỘ PHỨC TẠP THỜI GIAN</p>
+    <h2 class="slide-title" contenteditable="true">Thời gian chạy: Brute Force vs PGREEDY</h2>
+    <p class="slide-lead" contenteditable="true">Cùng đồ thị có hướng gồm <b><i>n</i> đỉnh</b> và <b><i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh</b> có trọng số overlap.</p>
 
-Vậy bộ nhớ phụ trợ là O(n² + ℓ_max). Tính cả dữ liệu đầu vào tổng L ký tự thì tổng là O(L + n²), chưa kể hằng số và chi tiết cấp phát của ngôn ngữ lập trình. :::
+    <div style="flex-grow:1;display:flex;gap:40px;align-items:center;">
+      <!-- Left Column: Brute Force -->
+      <div style="flex:1 1 0;background:#fff7ed;border-radius:16px;padding:28px 32px;">
+        <h3 contenteditable="true" style="font-size:24px;font-weight:800;color:#b45309;margin:0 0 18px 0;">
+          A. Brute Force (Vét cạn)
+        </h3>
+        <ul style="list-style:none;margin:0 0 20px 0;padding:0;">
+          <li contenteditable="true" style="font-size:19px;color:#1e293b;margin:0 0 12px 0;line-height:1.35;">
+            <b>Bước 1 — Tính overlap:</b> Lưu trọng số <i>E</i> cạnh vào ma trận <i>W</i>.
+          </li>
+          <li contenteditable="true" style="font-size:19px;color:#1e293b;margin:0;line-height:1.35;">
+            <b>Bước 2 — Duyệt <i>n</i>! hoán vị:</b> Cộng <i>n</i> − 1 trọng số cho mỗi đường đi.
+          </li>
+        </ul>
+        <div style="background:#ffffff;border-radius:12px;padding:14px 18px;margin:0 0 14px 0;text-align:center;">
+          <div id="formula-container" style="display: math; font-size: 24px; font-weight: 700; color: #0f172a;">
+            <math>
+              <msub><mi>T</mi><mtext>BF</mtext></msub>
+              <mo>=</mo>
+              <mi>E</mi><mo>·</mo><msub><mi>C</mi><mtext>ov</mtext></msub>
+              <mo>+</mo>
+              <mi>n</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo>
+            </math>
+          </div>
+        </div>
+        <p contenteditable="true" style="font-size:20px;font-weight:700;color:#b45309;margin:0;">
+          Độ phức tạp: <i>O</i>(<i>n</i><sup>2</sup><i>C</i><sub>ov</sub> + <i>n</i>! · <i>n</i>)
+        </p>
+      </div>
 
-Space Complexity: PGREEDY lưu những gì?
-<div class="cx-slide"> <div class="cx-kicker">PHẦN 5 · SPACE COMPLEXITY · 02</div> <div class="cx-memory-card pg"> <div class="cx-memory-title"><strong>PGREEDY</strong><span>DANH SÁCH CẠNH</span></div> <div class="cx-memory-row"><div class="cx-memory-key"><i>E</i></div><div><strong>Danh sách <i>E</i> cạnh có trọng số</strong><small><i>E</i> = <i>n</i>(<i>n</i> − 1), lưu để sắp xếp: O(<i>n</i>²)</small></div></div> <div class="cx-memory-row"><div class="cx-memory-key">4 × <i>n</i></div><div><strong>Bốn mảng endpoint</strong><small><code>left</code>, <code>right</code>, <code>leftend</code>, <code>rightend</code>: O(<i>n</i>)</small></div></div> <div class="cx-memory-row"><div class="cx-memory-key">KMP</div><div><strong>Mảng tiền tố tạm thời</strong><small>Chỉ cho một cặp đang tính overlap: O(ℓ<sub>max</sub>)</small></div></div> <div class="cx-memory-total"><span>Auxiliary Space</span><strong>O(<i>n</i>² + ℓ<sub>max</sub>)</strong></div> </div> <div class="cx-bottom-grid"> <div class="cx-note"><b>Chiếm nhiều nhất:</b> danh sách <i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh, tức O(<i>n</i>²).</div> <div class="cx-total-note"><small>Tính cả <i>L</i> ký tự đầu vào</small><strong>O(<i>L</i> + <i>n</i>²)</strong></div> </div> </div>
+      <!-- Right Column: PGREEDY -->
+      <div style="flex:1 1 0;background:#eff6ff;border-radius:16px;padding:28px 32px;">
+        <h3 contenteditable="true" style="font-size:24px;font-weight:800;color:#1d4ed8;margin:0 0 18px 0;">
+          B. PGREEDY (Tham lam)
+        </h3>
+        <ul style="list-style:none;margin:0 0 20px 0;padding:0;">
+          <li contenteditable="true" style="font-size:19px;color:#1e293b;margin:0 0 12px 0;line-height:1.35;">
+            <b>Bước 1 — Tính overlap:</b> Lưu trọng số <i>E</i> cạnh vào danh sách cạnh.
+          </li>
+          <li contenteditable="true" style="font-size:19px;color:#1e293b;margin:0;line-height:1.35;">
+            <b>Bước 2 — Sắp xếp &amp; quét:</b> Sắp xếp <i>E</i> cạnh giảm dần rồi duyệt hợp lệ.
+          </li>
+        </ul>
+        <div style="background:#ffffff;border-radius:12px;padding:14px 18px;margin:0 0 14px 0;text-align:center;">
+          <div id="formula-container" style="display: math; font-size: 24px; font-weight: 700; color: #0f172a;">
+            <math>
+              <msub><mi>T</mi><mtext>PG</mtext></msub>
+              <mo>=</mo>
+              <mi>E</mi><mo>·</mo><msub><mi>C</mi><mtext>ov</mtext></msub>
+              <mo>+</mo>
+              <mi>O</mi><mo>(</mo><mi>E</mi><mi>log</mi><mi>E</mi><mo>)</mo>
+            </math>
+          </div>
+        </div>
+        <p contenteditable="true" style="font-size:20px;font-weight:700;color:#1d4ed8;margin:0;">
+          Độ phức tạp: <i>O</i>(<i>n</i><sup>2</sup><i>C</i><sub>ov</sub> + <i>n</i><sup>2</sup> log <i>n</i>)
+        </p>
+      </div>
+    </div>
 
-::: {.notes} Với PGREEDY, cấu trúc chiếm bộ nhớ lớn nhất là danh sách E cạnh có trọng số. Vì E = n(n−1), danh sách này cần O(n²).
+    <p contenteditable="true" style="font-size:19px;color:#334155;margin:18px 0 0 0;padding:14px 20px;background:#f1f5f9;border-radius:12px;">
+      <b>Khác biệt cốt lõi:</b> Brute Force duyệt mọi hoán vị <i>n</i>!; PGREEDY chỉ sắp xếp và quét <i>E</i> cạnh.
+    </p>
+  </div><div class="slide-container" id="slide2" style="background:#f8fafc;">
+    <p class="eyebrow" contenteditable="true">PHẦN 5 · VÍ DỤ MINH HỌA CỤ THỂ</p>
+    <h2 class="slide-title" contenteditable="true">Ví dụ đếm khối lượng công việc: <i>n</i> = 5</h2>
 
-Tiếp theo là bốn mảng left, right, leftend, rightend. Mỗi mảng n phần tử nên tổng vẫn là O(n).
+    <!-- Top Stat Row -->
+    <div style="display:flex;gap:32px;margin:8px 0 24px 0;padding:16px 24px;background:#ffffff;border-radius:14px;">
+      <div style="flex:1 1 0;text-align:center;">
+        <p contenteditable="true" style="font-size:40px;font-weight:800;color:#0f172a;margin:0;line-height:1.1;">5</p>
+        <p contenteditable="true" style="font-size:18px;color:#475569;margin:4px 0 0 0;">Chuỗi đầu vào (<i>n</i>)</p>
+      </div>
+      <div style="width:1px;background:#e2e8f0;"></div>
+      <div style="flex:1 1 0;text-align:center;">
+        <p contenteditable="true" style="font-size:40px;font-weight:800;color:#1d4ed8;margin:0;line-height:1.1;">20</p>
+        <p contenteditable="true" style="font-size:18px;color:#475569;margin:4px 0 0 0;">Cạnh có hướng <i>E</i> = 5 × 4</p>
+      </div>
+      <div style="width:1px;background:#e2e8f0;"></div>
+      <div style="flex:1 1 0;text-align:center;">
+        <p contenteditable="true" style="font-size:40px;font-weight:800;color:#b45309;margin:0;line-height:1.1;">120</p>
+        <p contenteditable="true" style="font-size:18px;color:#475569;margin:4px 0 0 0;">Hoán vị đường đi (5!)</p>
+      </div>
+    </div>
 
-Nếu overlap dùng KMP, mảng tiền tố tạm thời cần O(ℓ_max). Các lần tính overlap thực hiện lần lượt nên không cần giữ mảng của mọi cặp.
+    <!-- Split Comparison -->
+    <div style="flex-grow:1;display:flex;gap:32px;align-items:center;">
+      <div style="flex:1 1 0;background:#ffffff;border-radius:16px;padding:24px 28px;">
+        <h3 contenteditable="true" style="font-size:22px;font-weight:800;color:#b45309;margin:0 0 10px 0;">
+          Brute Force: 120 đường đi (mỗi đường 4 cạnh)
+        </h3>
+        <div style="background:#fff7ed;border-radius:10px;padding:12px;margin:0 0 14px 0;text-align:center;">
+          <div id="formula-container" style="display: math; font-size: 24px; font-weight: 800; color: #b45309;">
+            <math>
+              <mn>120</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>480</mn>
+              <mtext> phép cộng trọng số</mtext>
+            </math>
+          </div>
+        </div>
+        <table>
+          <tbody><tr>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;border-bottom:1px solid #e2e8f0;color:#334155;">Tính overlap ban đầu</td>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:700;text-align:right;color:#0f172a;">20 lần</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;color:#334155;">Tổng phép cộng đánh giá</td>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;font-weight:700;text-align:right;color:#b45309;">480 phép cộng</td>
+          </tr>
+        </tbody></table>
+      </div>
 
-Vì vậy bộ nhớ phụ trợ của PGREEDY cũng là O(n² + ℓ_max). Tính cả dữ liệu đầu vào L ký tự, tổng là O(L + n²).
+      <div style="flex:1 1 0;background:#ffffff;border-radius:16px;padding:24px 28px;">
+        <h3 contenteditable="true" style="font-size:22px;font-weight:800;color:#1d4ed8;margin:0 0 10px 0;">
+          PGREEDY: Sắp xếp và quét 20 cạnh
+        </h3>
+        <div style="background:#eff6ff;border-radius:10px;padding:12px;margin:0 0 14px 0;text-align:center;">
+          <div id="formula-container" style="display: math; font-size: 24px; font-weight: 800; color: #1d4ed8;">
+            <math>
+              <mi>O</mi><mo>(</mo><mn>20</mn><mi>log</mi><mn>20</mn><mo>)</mo>
+              <mo>+</mo>
+              <mi>O</mi><mo>(</mo><mn>20</mn><mo>)</mo>
+            </math>
+          </div>
+        </div>
+        <table>
+          <tbody><tr>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;border-bottom:1px solid #e2e8f0;color:#334155;">Tính overlap ban đầu</td>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-weight:700;text-align:right;color:#0f172a;">20 lần</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;color:#334155;">Số cạnh cần kiểm tra</td>
+            <td contenteditable="true" style="font-size:18px;padding:8px 0;font-weight:700;text-align:right;color:#1d4ed8;">Tối đa 20 cạnh</td>
+          </tr>
+        </tbody></table>
+      </div>
+    </div>
 
-Lưu ý: thao tác sắp xếp có thể dùng bộ nhớ tạm, nhưng với thuật toán sắp xếp so sánh thông dụng không vượt quá O(E), đã nằm trong O(n²) của danh sách cạnh. :::
+    <p contenteditable="true" style="font-size:18px;color:#334155;margin:18px 0 0 0;padding:12px 18px;background:#e2e8f0;border-radius:10px;">
+      <b>Lưu ý:</b> 480 phép cộng và 20 phép kiểm tra cạnh thuộc hai loại thao tác khác nhau, không quy đổi trực tiếp 1:1.
+    </p>
+  </div><div class="slide-container" id="slide3" style="background:#ffffff;">
+    <p class="eyebrow" contenteditable="true">PHẦN 5 · ĐỘ PHỨC TẠP KHÔNG GIAN · 01</p>
+    <h2 class="slide-title" contenteditable="true">Bộ nhớ Brute Force lưu trữ những gì?</h2>
+    <p class="slide-lead" contenteditable="true">Chỉ lưu bảng trọng số và trạng thái hiện tại, <b>không lưu toàn bộ <i>n</i>! hoán vị</b> trong RAM.</p>
 
-Tổng hợp độ phức tạp: Time vs Space
-<div class="cx-slide"> <div class="cx-kicker">PHẦN 5 · SO SÁNH CUỐI</div> <p class="cx-lead" style="margin-bottom:6px">Bộ nhớ cùng bậc, nhưng thời gian tìm nghiệm rất khác nhau.</p> <table class="cx-summary-table"> <thead><tr><th>Tiêu chí</th><th>Brute Force</th><th>PGREEDY</th></tr></thead> <tbody> <tr><td>Ứng viên cần xét</td><td><i>n</i>! đường đi</td><td><i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh</td></tr> <tr><td>Time (đã có trọng số)</td><td>O(<i>n</i>!·<i>n</i>)</td><td>O(<i>n</i>² log <i>n</i>)</td></tr> <tr><td>Auxiliary Space</td><td>O(<i>n</i>² + ℓ<sub>max</sub>)</td><td>O(<i>n</i>² + ℓ<sub>max</sub>)</td></tr> <tr><td>Total Space</td><td>O(<i>L</i> + <i>n</i>²)</td><td>O(<i>L</i> + <i>n</i>²)</td></tr> </tbody> </table> <div class="cx-grid"> <div class="cx-card bf"><div class="cx-card-title"><span class="cx-number">A</span><strong>Brute Force</strong></div><p>Chậm vì xét mọi hoán vị, nhưng tìm được nghiệm tối ưu toàn cục.</p></div> <div class="cx-card pg"><div class="cx-card-title"><span class="cx-number">B</span><strong>PGREEDY</strong></div><p>Nhanh vì không duyệt mọi đường đi, nhưng không bảo đảm tối ưu toàn cục.</p></div> </div> <div class="cx-footer"><b>Cần nhớ:</b> <i>n</i>! là số nghiệm phải thử, không phải số phần tử phải lưu.</div> </div>
+    <div style="flex-grow:1;display:flex;gap:40px;align-items:center;">
+      <!-- Left Hero Metrics (42%) -->
+      <div style="flex:0 0 42%;background:#fff7ed;border-radius:18px;padding:32px;">
+        <p contenteditable="true" style="font-size:18px;font-weight:700;color:#b45309;margin:0 0 8px 0;">
+          Bộ nhớ phụ trợ (Auxiliary Space)
+        </p>
+        <div style="margin:0 0 24px 0;">
+          <div id="formula-container" style="display: math; font-size: 38px; font-weight: 800; color: #0f172a;">
+            <math>
+              <mi>O</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msub><mi>ℓ</mi><mtext>max</mtext></msub><mo>)</mo>
+            </math>
+          </div>
+        </div>
 
-::: {.notes} Tổng kết: hai thuật toán cùng đồ thị với E = n(n−1) cạnh.
+        <p contenteditable="true" style="font-size:18px;font-weight:700;color:#475569;margin:0 0 6px 0;">
+          Tổng bộ nhớ (tính cả <i>L</i> ký tự đầu vào)
+        </p>
+        <div style="margin:0 0 20px 0;">
+          <div id="formula-container" style="display: math; font-size: 30px; font-weight: 800; color: #b45309;">
+            <math>
+              <mi>O</mi><mo>(</mo><mi>L</mi><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo>
+            </math>
+          </div>
+        </div>
 
-Brute Force có n! đường đi Hamilton cần xét, mỗi đường cộng n−1 trọng số. Khi đã có trọng số, thời gian là O(n!·n).
+        <p contenteditable="true" style="font-size:18px;color:#7c2d12;margin:0;line-height:1.4;">
+          Sinh từng hoán vị tuần tự, đánh giá xong rồi giải phóng ngay.
+        </p>
+      </div>
 
-PGREEDY sắp xếp E cạnh rồi duyệt. Vì E = O(n²), thời gian là O(n² log n).
+      <!-- Right Component Breakdown (58%) -->
+      <div style="flex:1 1 0;display:flex;flex-direction:column;gap:20px;">
+        <div style="background:#f8fafc;border-radius:14px;padding:22px 26px;">
+          <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 6px 0;">
+            1. Ma trận overlap <i>W</i> kích thước <i>n</i> × <i>n</i> — <i>O</i>(<i>n</i><sup>2</sup>)
+          </h3>
+          <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;">
+            Lưu sẵn trọng số overlap giữa mọi cặp chuỗi.
+          </p>
+        </div>
 
-Về bộ nhớ, Brute Force giữ ma trận overlap và trạng thái hoán vị; PGREEDY giữ danh sách cạnh và bốn mảng endpoint. Nếu dùng KMP, cả hai cần thêm vùng nhớ tạm O(ℓ_max). Bộ nhớ phụ trợ cả hai là O(n² + ℓ_max), tổng cả đầu vào là O(L + n²).
+        <div style="background:#f8fafc;border-radius:14px;padding:22px 26px;">
+          <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 6px 0;">
+            2. Hoán vị hiện tại &amp; tốt nhất (<i>π</i>) — <i>O</i>(<i>n</i>)
+          </h3>
+          <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;">
+            Mỗi danh sách chỉ chứa <i>n</i> chỉ số đỉnh đang xét.
+          </p>
+        </div>
 
-Điểm quan trọng: n! chỉ là số đường đi cần đánh giá, không có nghĩa phải lưu n! đường đi cùng lúc. Không thể suy ra bộ nhớ O(n!) từ việc có n! trường hợp.
+        <div style="background:#f8fafc;border-radius:14px;padding:22px 26px;">
+          <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 6px 0;">
+            3. Mảng tiền tố KMP tạm thời — <i>O</i>(ℓ<sub>max</sub>)
+          </h3>
+          <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;">
+            Tái sử dụng tuần tự cho từng cặp chuỗi khi tính overlap.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide4" style="background:#f8fafc;">
+    <p class="eyebrow" contenteditable="true">PHẦN 5 · ĐỘ PHỨC TẠP KHÔNG GIAN · 02</p>
+    <h2 class="slide-title" contenteditable="true">Bộ nhớ PGREEDY lưu trữ những gì?</h2>
+    <p class="slide-lead" contenteditable="true">Chiếm nhiều bộ nhớ nhất là danh sách <b><i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh</b> dùng để sắp xếp giảm dần.</p>
 
-Kết luận: Brute Force tối ưu nhưng khó mở rộng vì thời gian giai thừa. PGREEDY có thời gian đa thức, mở rộng tốt hơn, nhưng phải đánh đổi bảo đảm tối ưu toàn cục. :::
+    <!-- 3 Horizontal Cards -->
+    <div style="flex-grow:1;display:flex;gap:24px;align-items:center;">
+      <div style="flex:1 1 0;background:#ffffff;border-radius:16px;padding:28px 24px;">
+        <p contenteditable="true" style="font-size:28px;font-weight:800;color:#1d4ed8;margin:0 0 10px 0;">
+          <i>O</i>(<i>n</i><sup>2</sup>)
+        </p>
+        <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">
+          Danh sách <i>E</i> cạnh
+        </h3>
+        <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;line-height:1.35;">
+          Lưu <i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh có trọng số để sắp xếp.
+        </p>
+      </div>
+
+      <div style="flex:1 1 0;background:#ffffff;border-radius:16px;padding:28px 24px;">
+        <p contenteditable="true" style="font-size:28px;font-weight:800;color:#1d4ed8;margin:0 0 10px 0;">
+          <i>O</i>(<i>n</i>)
+        </p>
+        <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">
+          Bốn mảng endpoint
+        </h3>
+        <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;line-height:1.35;">
+          <span class="code-id">left</span>, <span class="code-id">right</span>, <span class="code-id">leftend</span>, <span class="code-id">rightend</span> kích thước <i>n</i>.
+        </p>
+      </div>
+
+      <div style="flex:1 1 0;background:#ffffff;border-radius:16px;padding:28px 24px;">
+        <p contenteditable="true" style="font-size:28px;font-weight:800;color:#1d4ed8;margin:0 0 10px 0;">
+          <i>O</i>(ℓ<sub>max</sub>)
+        </p>
+        <h3 contenteditable="true" style="font-size:21px;font-weight:800;color:#0f172a;margin:0 0 10px 0;">
+          Mảng tiền tố KMP
+        </h3>
+        <p contenteditable="true" style="font-size:19px;color:#475569;margin:0;line-height:1.35;">
+          Bộ nhớ tạm khi tính overlap cho từng cặp chuỗi.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Metrics Strip -->
+    <div style="display:flex;gap:24px;margin:16px 0 0 0;">
+      <div style="flex:1 1 0;background:#eff6ff;border-radius:14px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:19px;font-weight:700;color:#1e3a8a;">Bộ nhớ phụ trợ (Auxiliary Space)</span>
+        <div id="formula-container" style="display: math; font-size: 26px; font-weight: 800; color: #1d4ed8;">
+          <math>
+            <mi>O</mi><mo>(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msub><mi>ℓ</mi><mtext>max</mtext></msub><mo>)</mo>
+          </math>
+        </div>
+      </div>
+
+      <div style="flex:1 1 0;background:#e2e8f0;border-radius:14px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:19px;font-weight:700;color:#0f172a;">Tổng bộ nhớ (gồm <i>L</i> ký tự đầu vào)</span>
+        <div id="formula-container" style="display: math; font-size: 26px; font-weight: 800; color: #0f172a;">
+          <math>
+            <mi>O</mi><mo>(</mo><mi>L</mi><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo>)</mo>
+          </math>
+        </div>
+      </div>
+    </div>
+  </div><div class="slide-container" id="slide5" style="background:#ffffff;">
+    <p class="eyebrow" contenteditable="true">PHẦN 5 · TỔNG HỢP SO SÁNH</p>
+    <h2 class="slide-title" contenteditable="true">Tổng kết: Thời gian khác biệt, Bộ nhớ tương đương</h2>
+
+    <div style="flex-grow:1;display:flex;flex-direction:column;justify-content:center;">
+      <table style="margin:0 0 24px 0;">
+        <thead>
+          <tr style="background:#f1f5f9;">
+            <th contenteditable="true" style="font-size:19px;font-weight:800;color:#334155;padding:14px 20px;text-align:left;border-radius:10px 0 0 0;">Tiêu chí đánh giá</th>
+            <th contenteditable="true" style="font-size:20px;font-weight:800;color:#b45309;padding:14px 20px;text-align:left;">Brute Force</th>
+            <th contenteditable="true" style="font-size:20px;font-weight:800;color:#1d4ed8;padding:14px 20px;text-align:left;border-radius:0 10px 0 0;">PGREEDY</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true" style="font-size:19px;font-weight:700;color:#0f172a;padding:14px 20px;border-bottom:1px solid #e2e8f0;">Ứng viên cần xét</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:700;color:#b45309;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>n</i>! đường đi Hamilton</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:700;color:#1d4ed8;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>E</i> = <i>n</i>(<i>n</i> − 1) cạnh</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="font-size:19px;font-weight:700;color:#0f172a;padding:14px 20px;border-bottom:1px solid #e2e8f0;">Thời gian (đã có trọng số)</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:700;color:#b45309;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>n</i>! · <i>n</i>)</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:700;color:#1d4ed8;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>n</i><sup>2</sup> log <i>n</i>)</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="font-size:19px;font-weight:700;color:#0f172a;padding:14px 20px;border-bottom:1px solid #e2e8f0;">Bộ nhớ phụ trợ</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:600;color:#1e293b;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>n</i><sup>2</sup> + ℓ<sub>max</sub>)</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:600;color:#1e293b;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>n</i><sup>2</sup> + ℓ<sub>max</sub>)</td>
+          </tr>
+          <tr>
+            <td contenteditable="true" style="font-size:19px;font-weight:700;color:#0f172a;padding:14px 20px;border-bottom:1px solid #e2e8f0;">Tổng bộ nhớ</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:600;color:#1e293b;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>L</i> + <i>n</i><sup>2</sup>)</td>
+            <td contenteditable="true" style="font-size:20px;font-weight:600;color:#1e293b;padding:14px 20px;border-bottom:1px solid #e2e8f0;"><i>O</i>(<i>L</i> + <i>n</i><sup>2</sup>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display:flex;gap:24px;">
+        <div style="flex:1 1 0;background:#fff7ed;border-radius:12px;padding:16px 20px;">
+          <p contenteditable="true" style="font-size:18px;color:#7c2d12;margin:0;line-height:1.35;">
+            <b>Brute Force:</b> Tối ưu toàn cục nhưng bùng nổ thời gian <i>O</i>(<i>n</i>! · <i>n</i>).
+          </p>
+        </div>
+        <div style="flex:1 1 0;background:#eff6ff;border-radius:12px;padding:16px 20px;">
+          <p contenteditable="true" style="font-size:18px;color:#1e3a8a;margin:0;line-height:1.35;">
+            <b>PGREEDY:</b> Thời gian đa thức <i>O</i>(<i>n</i><sup>2</sup> log <i>n</i>), đánh đổi tính tối ưu toàn cục.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p contenteditable="true" style="font-size:18px;color:#334155;margin:16px 0 0 0;padding:12px 18px;background:#f1f5f9;border-radius:10px;">
+      <b>Điểm mấu chốt:</b> <i>n</i>! là số nghiệm cần thử, không phải số phần tử phải lưu trong RAM.
+    </p>
+  </div></div></div><script>/**
+ * Fetches an image blob using a method that attempts to bypass CORS issues
+ * by adding 'alr=yes' to the URL and following redirects.
+ * @param {string} urlString
+ * @return {!Promise<!Blob>}
+ */
+async function fetchFifeImageBlobUsingAlr(urlString) {
+  if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+    throw new Error('Input URL is already a blob or data URL.');
+  }
+  let url = new URL(urlString, window.location.href);
+  url.searchParams.set('alr', 'yes');
+  for (let i = 0; i < 5; i++) {
+    const response = await fetch(url.toString(), {credentials: 'include'});
+    if (!response.ok) {
+      throw new Error(`Fetch received not OK response: ${response.status}`);
+    }
+    if (!response.headers.get('content-type')?.startsWith('text/plain')) {
+      const blob = await response.blob();
+      if (blob.size > 0 && blob.type.startsWith('image/')) {
+        return blob;
+      }
+      throw new Error('Fetched blob is not a valid image.');
+    }
+    url = new URL(await response.text());
+  }
+  throw new Error('Exceeded maximum number of redirects.');
+}
+
+/**
+ * Updates image sources using ALR.
+ * @return {!Promise<void>}
+ */
+async function updateImageSourcesUsingAlr() {
+  // Use Promise.all to handle all updates concurrently for better performance.
+  await Promise.all(
+      Array.from(document.querySelectorAll('img'), async (img) => {
+        // Only proceed if the img tag has a valid 'src' attribute with a
+        // googleusercontent URL.
+        if (img.src && img.src.includes('googleusercontent')) {
+          try {
+            const blob = await fetchFifeImageBlobUsingAlr(img.src);
+            // Create a new URL from the Blob and set it as the image's source.
+            img.src = URL.createObjectURL(blob);
+          } catch (error) {
+            // Do nothing.
+          }
+        }
+      }));
+}
+
+/**
+ * Updates background images using ALR.
+ * @return {!Promise<void>}
+ */
+async function updateBackgroundImagesUsingAlr() {
+  // Find all elements with a googleusercontent background image.
+  const elementsToProcess =
+      document.querySelectorAll('[style*="googleusercontent"]');
+  const urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+
+  await Promise.all(Array.from(elementsToProcess, async (element) => {
+    const backgroundImage = element.style.backgroundImage;
+    const match = backgroundImage.match(urlRegex);
+
+    if (match && match[2]) {
+      const originalUrl = match[2];
+      try {
+        const blob = await fetchFifeImageBlobUsingAlr(originalUrl);
+        const blobUrl = URL.createObjectURL(blob);
+
+        // Directly update the element's style property.
+        element.style.backgroundImage =
+            backgroundImage.replace(originalUrl, blobUrl);
+      } catch (error) {
+        // Do nothing.
+      }
+    }
+  }));
+}
+
+// --- SLIDESHOW LOGIC ---
+/**
+ * Initializes the slideshow UI logic.
+ */
+function initializeSlideshowUi() {
+  const slides = document.querySelectorAll('.slide-container');
+  const prevButton = document.getElementById('prev-slide');
+  const nextButton = document.getElementById('next-slide');
+  const slideCounter = document.getElementById('slide-counter');
+  let currentSlide = 0;
+
+  function updateUi() {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === currentSlide);
+    });
+    prevButton.disabled = currentSlide === 0;
+    nextButton.disabled = currentSlide === slides.length - 1;
+    slideCounter.textContent = slideCounter.dataset.format === 'compact'
+        ? `${currentSlide + 1} of ${slides.length}`
+        : `Slide ${currentSlide + 1} of ${slides.length}`;
+  }
+
+  function showNextSlide() {
+    if (currentSlide < slides.length - 1) {
+      currentSlide++;
+      updateUi();
+    }
+  }
+
+  function showPrevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateUi();
+    }
+  }
+
+  nextButton.addEventListener('click', showNextSlide);
+  prevButton.addEventListener('click', showPrevSlide);
+  document.addEventListener('keydown', (e) => {
+    // Don't intercept arrow keys when the user is editing text.
+    const el = e.target;
+    if (el.isContentEditable || el.tagName === 'INPUT' ||
+        el.tagName === 'TEXTAREA') {
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      showNextSlide();
+    } else if (e.key === 'ArrowLeft') {
+      showPrevSlide();
+    }
+  });
+
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const darkIcon = document.getElementById('theme-toggle-dark-icon');
+  const lightIcon = document.getElementById('theme-toggle-light-icon');
+  const htmlEl = document.documentElement;
+
+  function setTheme(isDark) {
+    htmlEl.classList.toggle('dark', isDark);
+    darkIcon.classList.toggle('hidden', isDark);
+    lightIcon.classList.toggle('hidden', !isDark);
+    localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+  }
+  const isDarkMode = localStorage.getItem('color-theme') === 'dark' ||
+      (!('color-theme' in localStorage) &&
+       window.matchMedia('(prefers-color-scheme: dark)').matches);
+  setTheme(isDarkMode);
+  themeToggleBtn.addEventListener(
+      'click', () => setTheme(!htmlEl.classList.contains('dark')));
+
+  function updateScale() {
+    const baseWidth = 1280;
+    const baseHeight = 720;
+    const slideshowWrapper = document.getElementById('slideshow-wrapper');
+    const slideshowHolder = document.getElementById('slideshow-holder');
+
+    // Subtract padding to get the actual content area dimensions.
+    const holderStyle = getComputedStyle(slideshowHolder);
+    const paddingX = parseFloat(holderStyle.paddingLeft) +
+        parseFloat(holderStyle.paddingRight);
+    const paddingY = parseFloat(holderStyle.paddingTop) +
+        parseFloat(holderStyle.paddingBottom);
+    const availableWidth = slideshowHolder.clientWidth - paddingX;
+    const availableHeight = slideshowHolder.clientHeight - paddingY;
+
+    // Calculate the scale ratio based on both width and height.
+    const scaleX = availableWidth / baseWidth;
+    const scaleY = availableHeight / baseHeight;
+
+    // Use the smaller of the two ratios to ensure it fits.
+    const finalScale = Math.min(scaleX, scaleY);
+
+    // CSS zoom scales both visual appearance and layout box size,
+    // unlike transform:scale() which only affects visual rendering.
+    slideshowWrapper.style.zoom = finalScale;
+  }
+
+  updateUi();
+  updateScale();
+  window.addEventListener('resize', updateScale);
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+  await Promise.all(
+      [updateImageSourcesUsingAlr(), updateBackgroundImagesUsingAlr()]);
+  initializeSlideshowUi();
+});
+</script></body></html>
