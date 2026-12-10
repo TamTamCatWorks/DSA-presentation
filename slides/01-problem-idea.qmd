@@ -1,9 +1,46 @@
-## Bài toán Shortest Common Superstring
+## Giới thiệu bài toán 
 
+Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là superstring (xâu mẹ) của $s_{1}$ khi $s_{1}$ là substring (xâu con) của $s_{2}$. 
 
+Bài toán Shortest Common Substring được phát biểu như sau: 
 
-## 
+- *Dữ liệu đầu vào*: Một tập ký tự $S={s_{1}, \dots, s_{n}}$
+- *Bài toán*: Tìm một xâu ký tự ngắn nhất là superstring của mọi xâu $s_{i} \in S$
+- *Dữ liệu đầu ra*: Xâu ký tự ngắn nhất là superstring của mọi xâu $s_{i} \in S$
 
+## Ví dụ 
 
-## Mô hình hoá bằng đồ thị
+Nếu  $S= (egiach, bfgiak, hfdegi, iakhfdd, fgiakh)$, xâu $bfgiakhfdegiach$ là lời giải với độ dài là 15.
 
+## Đồ thị chồng lấp
+
+SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên một dạng đồ thị gọi là đồ thị chồng lấp. Để mô tả đồ thị chồng lấp ta cần một số định nghĩa: 
+
+### Hàm đồ dài chồng lấp
+
+Với $s_{1} = a_{1},\dots, a_{r}$ và $s_{2}=b_{1},\dots b_{s}$, hàm độ dài chồng lấp cho $s_{1}$ và $s_{2}$ là:
+$$
+\psi(s_{1}, s_{2}) = max\{k\geq_{0}|\,a_{r-k+i} = b_{i} \forall_{1}\leq i\leq k\}
+$$
+
+### Phép gộp
+
+Nếu $\psi(s_{1},s_{2})=k$, phép gộp $s_{1} \circ s_{2}$ là:
+$$
+s_{1} \circ s_{2} = a_{1},\dots a_{r},b_{k+1},b_{s}
+$$
+
+## Đồ thị chồng lấp
+
+Từ đó ta định nghĩa đồ thị chồng lấp là một đồ thị có hướng có trọng số $(V,E)$, với 
+$$
+\begin{align}
+V &= {u_{1}, \dots, u_{n}}  \\
+E &= V \times V \\
+l(u_{i},u_{j}) &= \psi(s_{i}, s_{j}) \quad 1\leq i,j\leq n,\,i \neq j
+\end{align}
+$$
+
+## Ví dụ 
+
+![Đồ thị chồng lấp cho ví dụ trên](/assets/01-problem-idea/yanki-media-yanki-obsidian-vault-id-0d7aeca391f25c20-6eb69cf3c064068e.png)
