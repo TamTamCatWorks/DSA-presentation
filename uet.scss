@@ -49,13 +49,13 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
   box-sizing: border-box;
 }
 
-/* slide titles: centred with a rule underneath */
+/* slide titles: left-aligned with a rule underneath */
 .reveal .slides section.slide > h2 {
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 40px;
-  padding: 0 60px 8px;
-  text-align: center;
+  margin: 0 0 40px;
+  padding: 0 60px 8px 0;
+  text-align: left;
   border-bottom: 6px solid $uet-blue;
 }
 
