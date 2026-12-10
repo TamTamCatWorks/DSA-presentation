@@ -1,131 +1,80 @@
-## Độ phức tạp: đếm số thao tác {.smaller}
+## Độ phức tạp: Brute Force vs PGREEDY {.smaller}
 
 <span class="ht-step">Phần 5 · Complexity Analysis</span>
 
-Gọi **n** là số chuỗi đầu vào, **m** là số chuỗi còn lại ở một vòng Greedy, <code>C<sub>ov</sub></code> là chi phí một lần tính overlap (phụ thuộc độ dài chuỗi).
+Gọi:
+- **n**: số chuỗi đầu vào.
+- **L**: tổng số ký tự của tất cả chuỗi.
+- **E = n(n − 1)**: số cạnh có hướng trong đồ thị.
+- **C<sub>ov</sub>**: chi phí tính overlap giữa một cặp chuỗi.
 
 :::: {.columns}
 ::: {.column width="50%"}
-**A. Vét cạn đường đi Hamilton**
+**A. Brute Force – Vét cạn đường đi Hamilton**
 
-- **Dựng đồ thị:** tính overlap cho mọi cặp có hướng: **n(n − 1)** lần.
-- **Duyệt đường đi:** **n!** đường đi, mỗi đường cộng **n − 1** trọng số từ bảng.
+- **Tính overlap:** tính trọng số cho mọi cặp có hướng, tổng cộng E lần.
+- **Duyệt nghiệm:** có n! hoán vị; mỗi đường đi cần cộng n − 1 trọng số đã lưu.
 
 $$
-N_B=n(n-1)\cdot C_{ov}+n!\,(n-1)
+T_B =
+n(n-1)C_{ov}+n!(n-1)
 $$
 
 <div class="ht-box warn">
   <b>Time Complexity</b>
-  $$O(n^2\cdot C_{ov}+n!\cdot n)$$
-  <span class="hl">Phần n! áp đảo: tăng theo giai thừa.</span>
+  $$O(n^2 C_{ov}+n!\cdot n)$$
+  <span class="hl">Phần duyệt n! đường đi tăng theo giai thừa.</span>
+</div>
+
+<div class="ht-box">
+  <b>Auxiliary Space</b>
+  $$O(n^2)$$
+  <small>Bảng overlap n × n; chỉ giữ đường đi hiện tại và tốt nhất, không lưu toàn bộ n! đường đi.</small>
 </div>
 :::
-::: {.column width="50%"}
-**B. Greedy**
 
-- Khi còn **m** chuỗi, tính overlap mọi cặp có hướng: **m(m − 1)**.
-- Mỗi lần gộp, số chuỗi giảm đi 1, và phải **tính lại** overlap với chuỗi mới.
+::: {.column width="50%"}
+**B. PGREEDY – Greedy trên đồ thị LPP**
+
+- **Tính overlap:** tính trọng số cho E cạnh đúng một lần.
+- **Sắp xếp:** sắp xếp E cạnh theo trọng số giảm dần.
+- **Duyệt cạnh:** kiểm tra tối đa E cạnh; mỗi lần kiểm tra và cập nhật mất O(1).
 
 $$
-N_G=\sum_{m=2}^{n}m(m-1)\cdot C_{ov}=\frac{n^3-n}{3}\cdot C_{ov}
+T_P =
+n(n-1)C_{ov}+O(E\log E)
 $$
 
 <div class="ht-box">
   <b>Time Complexity</b>
-  $$O(n^3\cdot C_{ov})$$
-  <span class="good">Tăng theo đa thức.</span>
+  $$O(n^2 C_{ov}+n^2\log n)$$
+  <span class="good">Không duyệt n! đường đi.</span>
+</div>
+
+<div class="ht-box">
+  <b>Auxiliary Space</b>
+  $$O(n^2)$$
+  <small>Lưu danh sách E cạnh để sắp xếp, cùng các mảng theo dõi đường đi.</small>
 </div>
 :::
 ::::
 
-<div class="ht-box">Vét cạn tính overlap <b>một lần</b> rồi chỉ cộng số; Greedy phải <b>tính lại</b> overlap sau mỗi lần gộp. Khác biệt quyết định là <b>n!</b> đường đi so với <b>n³</b>.</div>
-
-::: {.notes}
-Ở phần này, em phân tích hai thuật toán đúng theo ý tưởng đồ thị ở phần 1 và 2, ký hiệu C_ov là chi phí của một lần tính overlap, phụ thuộc độ dài chuỗi.
-
-Với vét cạn, bước đầu là dựng đồ thị chồng lấp: tính overlap cho mọi cặp có hướng, tức n nhân (n trừ 1) lần. Sau đó duyệt n giai thừa đường đi Hamilton; mỗi đường đi chỉ cần cộng n trừ 1 trọng số đã có sẵn trong bảng, không phải tính lại overlap. Tổng chi phí là n nhân (n trừ 1) nhân C_ov, cộng n giai thừa nhân (n trừ 1) phép cộng, tức O(n bình phương nhân C_ov cộng n giai thừa nhân n). Khi n lớn, phần n giai thừa áp đảo hoàn toàn.
-
-Với Greedy, khi còn m chuỗi, ta tính overlap cho m nhân (m trừ 1) cặp có hướng. Sau khi gộp hai chuỗi, chuỗi mới có overlap khác với các chuỗi còn lại nên phải tính lại. Cộng qua các vòng, từ m bằng n xuống 2, ta được (n mũ 3 trừ n) chia 3 lần tính overlap, tức O(n mũ 3 nhân C_ov).
-:::
-
-## Ví dụ trực quan: n = 5 {.smaller}
-
-<span class="ht-step">Phần 5 · Cùng một đầu vào, hai lượng công việc</span>
-
-:::: {.columns}
-::: {.column width="50%"}
-<div style="text-align:center; border:2px solid #B8460F; border-radius:12px; padding:14px 8px;">
-  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#B8460F; font-weight:700;">Vét cạn Hamilton</div>
-  <div style="font-size:2.1em; line-height:1.15; color:#B8460F; font-weight:800;">20 + 480</div>
-  <div style="font-size:0.72em; color:#6B7280;">lần tính overlap + phép cộng trọng số</div>
-  <div style="font-size:0.9em; margin-top:8px;">5 × 4 = 20 &nbsp;·&nbsp; 5! × 4 = 120 × 4</div>
+<div class="ht-box">
+  <b>Điểm khác biệt:</b> Cả hai đều tính overlap một lần và lưu trọng số. Brute Force duyệt mọi hoán vị; PGREEDY sắp xếp các cạnh rồi chọn cạnh hợp lệ. Cả hai cần O(n²) bộ nhớ phụ trợ khi lưu bảng overlap hoặc danh sách cạnh.
 </div>
-:::
-::: {.column width="50%"}
-<div style="text-align:center; border:2px solid #1F5FBF; border-radius:12px; padding:14px 8px;">
-  <div style="font-size:0.72em; letter-spacing:0.08em; text-transform:uppercase; color:#1F5FBF; font-weight:700;">Greedy</div>
-  <div style="font-size:2.1em; line-height:1.15; color:#1F5FBF; font-weight:800;">40</div>
-  <div style="font-size:0.72em; color:#6B7280;">lần tính overlap</div>
-  <div style="font-size:0.9em; margin-top:8px;">20 + 12 + 6 + 2</div>
-</div>
-:::
-::::
 
-**Greedy qua 4 vòng ghép:**
-
-| Vòng | Số chuỗi còn lại | Số cặp có hướng |
-|:--:|--:|--:|
-| 1 | 5 | 5 × 4 = 20 |
-| 2 | 4 | 4 × 3 = 12 |
-| 3 | 3 | 3 × 2 = 6 |
-| 4 | 2 | 2 × 1 = 2 |
-
-<div class="ht-box"><b>Với n = 5:</b> vét cạn tính overlap <b>ít hơn</b> (20 so với 40) nhưng phải duyệt thêm 120 đường đi. Ở n nhỏ, hai cách tốn công tương đương; khác biệt nằm ở <span class="good">tốc độ tăng</span> khi n lớn.</div>
+<small>Ghi chú: Hai cận bộ nhớ trên không tính dữ liệu chuỗi đầu vào. Nếu tính cả việc lưu L ký tự đầu vào, tổng bộ nhớ là O(L + n²).</small>
 
 ::: {.notes}
-Với đúng năm chuỗi ở phần trace, vét cạn dựng bảng overlap 5 nhân 4 bằng 20 ô, tức 20 lần tính overlap. Sau đó duyệt 5 giai thừa bằng 120 đường đi, mỗi đường cộng 4 trọng số, tổng cộng 480 phép cộng số nguyên.
+Ở đây, em dùng n là số chuỗi và E bằng n nhân (n trừ 1) là số cạnh có hướng. C_ov là chi phí tính overlap cho một cặp chuỗi.
 
-Greedy không duyệt đường đi. Ở vòng đầu có 5 chuỗi nên xét 5 nhân 4 bằng 20 cặp có hướng. Sau khi ghép, còn 4 chuỗi nên xét 12 cặp; tiếp theo còn 3 chuỗi thì xét 6 cặp; cuối cùng còn 2 chuỗi thì xét 2 cặp. Tổng là 40 lần tính overlap.
+Với Brute Force, trước tiên ta tính overlap cho tất cả E cặp và lưu vào bảng. Sau đó duyệt n giai thừa hoán vị. Mỗi hoán vị là một đường đi Hamilton gồm n trừ 1 cạnh, nên cần n trừ 1 phép cộng trọng số. Tổng thời gian là O(n bình phương nhân C_ov cộng n giai thừa nhân n).
 
-Điểm cần lưu ý: ở n bằng 5, vét cạn thậm chí tính overlap ít hơn Greedy, vì nó chỉ tính một lần để dựng bảng, còn Greedy phải tính lại sau mỗi lần gộp. Vì vậy với n nhỏ hai cách tốn công tương đương. Khác biệt thực sự nằm ở tốc độ tăng khi n lớn, slide tiếp theo sẽ cho thấy.
-:::
+Với PGREEDY của Turner, ta cũng tính overlap cho E cạnh một lần. Sau đó sắp xếp E cạnh theo trọng số giảm dần, tốn O(E log E). Tiếp theo, thuật toán duyệt các cạnh đã sắp xếp. Mỗi cạnh chỉ cần kiểm tra một số điều kiện và cập nhật các mảng trong thời gian O(1), nên bước này tốn O(E).
 
-## Khả năng mở rộng: Scalability {.smaller}
+Thay E bằng n nhân (n trừ 1), ta thu được O(n bình phương nhân C_ov cộng n bình phương log n).
 
-<span class="ht-step">Phần 5 · Khi số chuỗi tăng</span>
+Về bộ nhớ, Brute Force lưu bảng overlap n nhân n. PGREEDY lưu danh sách n nhân (n trừ 1) cạnh để sắp xếp. Vì vậy, cả hai đều cần O(n bình phương) bộ nhớ phụ trợ. Nếu tính cả dữ liệu chuỗi đầu vào có L ký tự thì tổng bộ nhớ là O(L cộng n bình phương).
 
-| Số chuỗi (n) | Vét cạn: tính overlap<br>n(n − 1) | Vét cạn: cộng trọng số<br>n! × (n − 1) | Greedy: tính overlap<br>(n³ − n) / 3 |
-|--:|--:|--:|--:|
-| **5** | 20 | 480 | 40 |
-| **8** | 56 | 282.240 | 168 |
-| **10** | 90 | 32.659.200 | 330 |
-
-:::: {.columns}
-::: {.column width="50%"}
-**Time Complexity**
-
-- Vét cạn: <span class="hl">O(n²·C<sub>ov</sub> + n!·n)</span>
-- Greedy: <span class="good">O(n³·C<sub>ov</sub>)</span>
-
-<small>Khi n lớn, phần n! của vét cạn áp đảo mọi thành phần còn lại.</small>
-:::
-::: {.column width="50%"}
-**Auxiliary Space Complexity**
-
-- Vét cạn: **O(n² + S)**
-- Greedy: **O(n + S)**
-
-<small>S là tổng độ dài các chuỗi. Vét cạn lưu bảng overlap n × n, và duyệt từng đường đi một, không lưu toàn bộ n! đường đi.</small>
-:::
-::::
-
-<div class="ht-box warn"><b>Kết luận:</b> Vét cạn đảm bảo tìm lời giải tối ưu nhưng khó mở rộng; Greedy mở rộng tốt hơn nhưng không đảm bảo tối ưu toàn cục.</div>
-
-::: {.notes}
-Bảng tách riêng hai loại công việc. Phần tính overlap của vét cạn chỉ tăng theo n bình phương: 20, 56 rồi 90 lần. Nhưng số phép cộng trọng số khi duyệt đường đi tăng từ 480 lên 282.240 rồi hơn 32 triệu. Trong khi đó, Greedy chỉ tăng từ 40 lên 168 rồi 330 lần tính overlap. Nguyên nhân là vét cạn tăng theo giai thừa, còn Greedy tăng theo đa thức bậc ba.
-
-Về bộ nhớ phụ trợ, vét cạn cần bảng overlap n nhân n, nên là O(n bình phương cộng S), với S là tổng độ dài các chuỗi. Nó duyệt từng đường đi một bằng itertools.permutations, chỉ giữ đường đi hiện tại và đường đi tốt nhất, không lưu toàn bộ n giai thừa đường đi. Greedy chỉ giữ danh sách chuỗi đang hoạt động, nên là O(n cộng S).
-
-Kết luận: vét cạn phù hợp với dữ liệu nhỏ khi cần đảm bảo tối ưu. Greedy phù hợp hơn khi số chuỗi tăng, nhưng phải đánh đổi khả năng bảo đảm lời giải tối ưu toàn cục.
+Lưu ý rằng PGREEDY ở đây là thuật toán trên đồ thị trong Section 2.3 của Turner, không phải thuật toán ghép hai chuỗi và tính lại overlap sau mỗi lần ghép.
 :::
