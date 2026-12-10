@@ -1,4 +1,29 @@
 ---
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    center: false
+---
+
+## Bài toán: Shortest Common Superstring {.smaller}
+
+```{=html}
+<style>
+.hl { color:#B8460F; font-weight:700; }
+.good { color:#1F5FBF; font-weight:700; }
+.ht-str { display:inline-block; font-family:"Courier New",monospace; font-weight:700; background:#E4E9F3; border:1.5px solid #9FB0D3; border-radius:8px; padding:2px 12px; margin:2px 3px; }
+.ht-aln { font-family:"Courier New",monospace; font-weight:700; font-size:1.15em; line-height:1.25; display:inline-block; background:#F6F7F9; border-radius:10px; padding:8px 20px; margin:4px 0; vertical-align:middle; }
+.ht-aln .row { display:block; white-space:pre; }
+.ht-aln .ov { background:#FBE3D3; color:#8F3508; border-radius:3px; }
+.ht-aln .res { border-top:2px solid #1B2430; margin-top:3px; padding-top:2px; color:#1F5FBF; }
+.ht-graph { display:block; margin:0 auto; }
+.ht-step { font-size:0.62em; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#B8460F; }
+.ht-box { background:#F6F7F9; border-left:4px solid #1F5FBF; border-radius:6px; padding:8px 14px; margin-top:8px; }
+.ht-box.warn { border-left-color:#B8460F; }
+.ht-ok { color:#1E7A3C; font-weight:700; } .ht-no { color:#B42318; font-weight:700; }
+</style>
+```
 title: "Shortest Common Superstring"
 subtitle: "Mô hình hoá bằng đồ thị và các hướng giải"
 format:
@@ -185,13 +210,166 @@ Ví dụ, overlap của ABC và BCD bằng 2, vì BC vừa là hậu tố của 
 Lưu ý overlap không đối xứng: overlap của BCD và ABC bằng 0. Vì vậy bài toán trở thành việc chọn thứ tự các chuỗi sao cho tổng phần tiết kiệm lớn nhất. Cách tính overlap chi tiết nằm ở phần trace.
 :::
 
+
+## Ôn tập: Đồ thị có hướng & Overlap Graph {.smaller}
+
 ## Mô hình hoá bằng đồ thị
 
-<span class="ht-step">Phần 1 · Từ chuỗi sang đồ thị</span>
+
+<span class="ht-step">Phần 1 · Ôn tập nền tảng đồ thị</span>
 
 :::: {.columns}
-::: {.column width="58%"}
+::: {.column width="48%"}
+**Đồ thị có hướng** $G = (V, E)$:
+
+- **Đỉnh ($V$):** các đối tượng cần biểu diễn.
+- **Cạnh có hướng $(u, v) \in E$:** mũi tên đi từ đỉnh nguồn (*source* $u$) tới đỉnh đích (*sink* $v$).
+- **Trọng số $w(u, v)$:** giá trị gắn trên cạnh.
+- **Đường đi & Chu trình:** dãy các đỉnh nối tiếp theo chiều mũi tên; nếu điểm đầu trùng điểm cuối gọi là **chu trình (*cycle*)**.
+:::
+::: {.column width="52%"}
+::: {.fragment}
+**Áp dụng vào Overlap Graph:**
+
+- **Mỗi đỉnh** = một chuỗi đọc (**read**).
+- **Cạnh có hướng $u \to v$:** tồn tại khi **hậu tố của $u$** trùng với **tiền tố của $v$** (thường xét độ dài $\ge k$ ký tự).
+- **Trọng số $w(u, v)$** = độ dài phần chồng lấp `overlap(u, v)`.
+
+<div class="ht-box">Để mô hình gọn gàng, ta tạm bỏ qua mạch bổ sung ngược (<i>reverse complements</i>) của read.</div>
+:::
+:::
+::::
+
+::: {.notes}
+Trước khi giải bài toán trên đồ thị, ta ôn nhanh khái niệm đồ thị có hướng và Overlap Graph. Trong đồ thị có hướng G = (V, E), mỗi cạnh (u, v) có chiều rõ ràng từ đỉnh nguồn u sang đỉnh đích v và mang một trọng số. Khi áp dụng vào bài toán lắp ráp chuỗi, ta gọi đây là Overlap Graph: mỗi đỉnh là một read, và có cạnh có hướng từ u sang v nếu hậu tố của u khớp với tiền tố của v, với trọng số chính là độ dài phần chồng lấp. Trong phạm vi bài trình bày này, theo cách tiếp cận của Ben Langmead, ta tạm bỏ qua mạch bổ sung ngược của ADN để tập trung vào cấu trúc thuật toán.
+:::
+
+## Ví dụ: Xây dựng Overlap Graph {.smaller}
+
+<span class="ht-step">Phần 1 · Minh họa trực quan</span>
+
+Cho tập 3 read (xét ngưỡng chồng lấp tối thiểu 3 ký tự): <span class="ht-str">a: CTCTAGGCC</span> <span class="ht-str">b: GCCCTCAAT</span> <span class="ht-str">c: CAATTTTT</span>
+
 ```{=html}
+
+<svg class="ht-graph" viewBox="0 0 680 120" width="100%" style="max-height:135px; margin: 6px auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ví dụ Overlap Graph của 3 read a, b, c">
+  <defs>
+    <marker id="og-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F5FBF"/>
+    </marker>
+  </defs>
+  <line x1="200" y1="60" x2="248" y2="60" stroke="#1F5FBF" stroke-width="2.8" marker-end="url(#og-arrow)"/>
+  <line x1="435" y1="60" x2="483" y2="60" stroke="#1F5FBF" stroke-width="2.8" marker-end="url(#og-arrow)"/>
+  <circle cx="224" cy="60" r="13" fill="white" stroke="#1F5FBF" stroke-width="1.5"/>
+  <text x="224" y="60" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#1F5FBF">3</text>
+  <circle cx="459" cy="60" r="13" fill="white" stroke="#1F5FBF" stroke-width="1.5"/>
+  <text x="459" y="60" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#1F5FBF">4</text>
+  <rect x="15" y="37" width="185" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="107" y="61" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">a: CTCTAGGCC</text>
+  <rect x="250" y="37" width="185" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="342" y="61" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">b: GCCCTCAAT</text>
+  <rect x="485" y="37" width="180" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="575" y="61" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">c: CAATTTTT</text>
+</svg>
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+**Cạnh $(a, b)$ — trọng số [3]{.good}:**
+
+<span class="ht-aln"><span class="row">CTCTAG<span class="ov">GCC</span></span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ov">GCC</span>CTCAAT</span></span>
+:::
+::: {.column width="50%"}
+**Cạnh $(b, c)$ — trọng số [4]{.good}:**
+
+<span class="ht-aln"><span class="row">GCCCT<span class="ov">CAAT</span></span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ov">CAAT</span>TTTT</span></span>
+:::
+::::
+
+::: {.notes}
+Đây là một ví dụ cụ thể với 3 read a, b, c. Đuôi của a có 3 ký tự GCC khớp với đầu của b, nên ta vẽ cung có hướng từ a sang b với trọng số 3. Tương tự, đuôi của b có 4 ký tự CAAT khớp với đầu của c, tạo ra cung từ b sang c với trọng số 4. Các cặp khác không có phần chồng lấp đủ dài nên không có cạnh nối.
+:::
+
+## Chu trình (Cycles) trong Overlap Graph {.smaller}
+
+<span class="ht-step">Phần 1 · Đặc điểm cấu trúc đồ thị</span>
+
+Overlap Graph **có thể chứa chu trình** (đường đi bắt đầu và kết thúc tại cùng một đỉnh).
+
+```{=html}
+<svg class="ht-graph" viewBox="0 0 680 165" width="100%" style="max-height:175px; margin: 4px auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overlap Graph có chu trình giữa 3 đỉnh a, b, c">
+  <defs>
+    <marker id="cyc-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F5FBF"/>
+    </marker>
+    <marker id="cyc-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#B8460F"/>
+    </marker>
+  </defs>
+  <path d="M577,95 L577,26 L107,26 L107,91" fill="none" stroke="#B8460F" stroke-width="2.6" marker-end="url(#cyc-orange)"/>
+  <circle cx="342" cy="26" r="13" fill="white" stroke="#B8460F" stroke-width="1.5"/>
+  <text x="342" y="26" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#B8460F">7</text>
+  <line x1="200" y1="118" x2="248" y2="118" stroke="#1F5FBF" stroke-width="2.8" marker-end="url(#cyc-blue)"/>
+  <line x1="435" y1="118" x2="483" y2="118" stroke="#1F5FBF" stroke-width="2.8" marker-end="url(#cyc-blue)"/>
+  <circle cx="224" cy="118" r="13" fill="white" stroke="#1F5FBF" stroke-width="1.5"/>
+  <text x="224" y="118" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#1F5FBF">3</text>
+  <circle cx="459" cy="118" r="13" fill="white" stroke="#1F5FBF" stroke-width="1.5"/>
+  <text x="459" y="118" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#1F5FBF">4</text>
+  <rect x="15" y="95" width="185" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="107" y="119" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">a: CTCTAGGCC</text>
+  <rect x="250" y="95" width="185" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="342" y="119" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">b: GCCCTCACT</text>
+  <rect x="485" y="95" width="185" height="46" rx="9" fill="#E4E9F3" stroke="#9FB0D3" stroke-width="1.6"/>
+  <text x="577" y="119" text-anchor="middle" dominant-baseline="central" font-family="Courier New, monospace" font-weight="700" font-size="18" fill="#1B2430">c: CACTCTAGG</text>
+</svg>
+```
+
+:::: {.columns}
+::: {.column width="54%"}
+**Vì sao xuất hiện chu trình?**
+
+1. **Hệ gen dạng vòng:** ADN vi khuẩn, ADN ty thể (*mitochondrial DNA*) vốn khép kín thành vòng tròn.
+2. **Đoạn lặp (*repetitive DNA*):** các đoạn trình tự lặp lại khiến đuôi read sau trùng ngược lại đầu read trước.
+:::
+::: {.column width="46%"}
+<div class="ht-box warn"><b>Hệ quả thuật toán:</b> Khi tìm SCS dạng chuỗi thẳng, ta không được đi lặp vòng vô hạn mà chỉ đi qua <b>mỗi đỉnh đúng 1 lần</b>.</div>
+:::
+::::
+
+::: {.notes}
+Một đặc điểm rất quan trọng của Overlap Graph là nó không phải lúc nào cũng thẳng hàng như cây, mà hoàn toàn có thể chứa chu trình. Ở ví dụ này, đuôi 7 ký tự CTCTAGG của đỉnh c lại trùng khít với đầu của đỉnh a, tạo thành một vòng khép kín a -> b -> c -> a. Trong sinh học, chu trình xuất hiện do hai nguyên nhân chính: thứ nhất là bản thân hệ gen có cấu trúc vòng tròn như ở vi khuẩn hay ty thể; thứ hai là do các đoạn lặp trong ADN. Vì vậy, để dựng lại một superstring tuyến tính mà không bị lặp vô tận, thuật toán cần tìm đường đi qua mỗi đỉnh đúng một lần.
+:::
+
+## Quy về Đường đi Hamilton nặng nhất {.smaller}
+
+<span class="ht-step">Phần 1 · Phát biểu bài toán trên đồ thị</span>
+
+:::: {.columns}
+::: {.column width="54%"}
+- **Thứ tự ghép hợp lệ** = **đường đi Hamilton** (đi qua mọi đỉnh trong đồ thị đúng 1 lần).
+- **Độ dài superstring** = $\sum \text{độ dài chuỗi} - \sum \text{trọng số đường đi}$.
+
+::: {.fragment}
+**Ví dụ 8 chuỗi độ dài 3:**
+<span class="ht-str">BAA</span> <span class="ht-str">AAB</span> <span class="ht-str">BBA</span> <span class="ht-str">ABA</span> <span class="ht-str">ABB</span> <span class="ht-str">BBB</span> <span class="ht-str">AAA</span> <span class="ht-str">BAB</span>
+
+- Nối thẳng: [24 ký tự]{.hl}
+- Đường đi Hamilton tối ưu: `AAABBBABAA` → [10 ký tự]{.good}
+:::
+:::
+::: {.column width="46%"}
+::: {.fragment}
+**Xếp chồng theo đường đi Hamilton:**
+
+<span class="ht-aln" style="font-size:0.95em; line-height:1.15;"><span class="row">AAA</span><span class="row">&nbsp;AAB</span><span class="row">&nbsp;&nbsp;ABB</span><span class="row">&nbsp;&nbsp;&nbsp;BBB</span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;BBA</span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BAB</span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ABA</span><span class="row">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BAA</span><span class="row res">AAABBBABAA</span></span>
+:::
+:::
+::::
+
+<div class="ht-box warn">Superstring ngắn nhất ⇔ <b>Đường đi Hamilton có tổng trọng số lớn nhất</b>.</div>
+
+::: {.notes}
+Tổng kết lại mô hình đồ thị: một thứ tự ghép qua tất cả các read chính là một đường đi Hamilton — tức là đường đi thăm mọi đỉnh đúng một lần. Độ dài chuỗi kết quả bằng tổng độ dài ban đầu trừ đi tổng trọng số các cạnh trên đường đi đó. Chẳng hạn với tập 8 chuỗi độ dài 3 ở đây, nếu nối thẳng sẽ dài 24 ký tự, nhưng nếu đi theo đường đi Hamilton tối ưu từ AAA qua AAB, ABB, BBB, BBA, BAB, ABA tới BAA, mỗi bước chồng lấp 2 ký tự nên rút gọn chỉ còn 10 ký tự. Bài toán tìm superstring ngắn nhất lúc này tương đương hoàn toàn với tìm đường đi Hamilton nặng nhất.
 <svg class="ht-graph" viewBox="0 0 640 250" width="100%" style="max-height:280px" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị chồng lấp của ABC, BCD, CDE"><defs><marker id="p4-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker><marker id="p4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9AA5B4"/></marker></defs><path d="M75,108 Q320,230 565,108" fill="none" stroke="#9AA5B4" stroke-width="1.8" marker-end="url(#p4-g)"/><path d="M132,82 L260,82" fill="none" stroke="#1F3A5F" stroke-width="3" marker-end="url(#p4-b)"/><path d="M377,82 L505,82" fill="none" stroke="#1F3A5F" stroke-width="3" marker-end="url(#p4-b)"/><g><circle cx="196" cy="82" r="13" fill="white" stroke="#1F3A5F" stroke-width="1"/><text x="196" y="82" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#1F3A5F">2</text></g><g><circle cx="441" cy="82" r="13" fill="white" stroke="#1F3A5F" stroke-width="1"/><text x="441" y="82" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#1F3A5F">2</text></g><g><circle cx="320" cy="169" r="13" fill="white" stroke="#9AA5B4" stroke-width="1"/><text x="320" y="169" text-anchor="middle" dominant-baseline="central" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-weight="700" font-size="18" fill="#5B6673">1</text></g><rect x="20" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="76" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">ABC</text><rect x="265" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="321" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">BCD</text><rect x="510" y="60" width="112" height="44" rx="4" fill="#F3F5F8" stroke="#1F3A5F" stroke-width="1.5"/><text x="566" y="83" text-anchor="middle" dominant-baseline="central" font-family="Source Code Pro, Consolas, Courier New, monospace" font-weight="600" font-size="22" fill="#1F2933">CDE</text></svg>
 ```
 
@@ -245,6 +423,8 @@ Ta sẽ so sánh hai hướng giải theo cùng một tiêu chí:
 <div class="ht-box">Phần tiếp theo: <b>trace bằng tay</b> cả hai cách trên cùng một ví dụ.</div>
 
 ::: {.notes}
+
+Tìm đường đi Hamilton nặng nhất là bài toán NP-khó. Số thứ tự ghép là n giai thừa: với 5 chuỗi là 120, với 10 chuỗi là hơn 3,6 triệu, và với 20 chuỗi đã là khoảng 2,4 nhân 10 mũ 18. Vì vậy có hai hướng. Greedy chốt dần cạnh nặng nhất nên rất nhanh nhưng không đảm bảo tối ưu. Đường đi Hamilton vét cạn thử mọi thứ tự nên luôn tối ưu nhưng thời gian bùng nổ. Phần tiếp theo sẽ trace bằng tay cả hai cách trên cùng một ví dụ để thấy rõ sự đánh đổi này.
 SCS là bài toán NP-khó. Số thứ tự ghép, cũng là số đường đi Hamilton, là n giai thừa. Với 5 chuỗi là 120 thứ tự, với 10 chuỗi là hơn 3,6 triệu, và với 20 chuỗi đã lên tới khoảng 2,4 nhân 10 mũ 18.
 
 Vì vậy ta xét hai hướng giải. Thứ nhất là Greedy: mỗi bước chọn cặp có overlap lớn nhất, nên chạy rất nhanh nhưng không đảm bảo kết quả tối ưu. Thứ hai là vét cạn trên đường đi Hamilton: thử mọi thứ tự nên luôn cho kết quả tối ưu, nhưng thời gian tăng giai thừa nên chỉ dùng được khi số chuỗi nhỏ.
