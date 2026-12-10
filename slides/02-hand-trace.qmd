@@ -1,5 +1,3 @@
-# Hand trace
-
 ## Minh họa từng bước
 
 Bài toán minh họa
