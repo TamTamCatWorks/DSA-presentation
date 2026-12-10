@@ -12,15 +12,118 @@ Bài toán **Shortest Common Superstring** được phát biểu như sau:
 
 ## Ví dụ bài toán
 
-**Đầu vào:**
+```{=html}
+<style>
+.reveal table.scs-grid {
+  width: auto;
+  margin: 22px auto 0 !important;
+  border-collapse: collapse;
+  border: 2px solid #9db5de;
+  font-family: Consolas, "Source Code Pro", monospace;
+}
+.reveal table.scs-grid th,
+.reveal table.scs-grid td {
+  width: 56px;
+  min-width: 56px;
+  height: 46px;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+  border: 1.5px solid #9db5de;
+  font-size: 25px;
+  font-weight: 700;
+}
+.reveal table.scs-grid thead th {
+  height: 32px;
+  background: #edf4ff;
+  color: #4a74b5;
+  font-size: 16px;
+  font-family: "Open Sans", sans-serif;
+}
+.reveal table.scs-grid th.row-lbl {
+  width: 175px;
+  min-width: 175px;
+  padding: 0 14px;
+  text-align: right;
+  background: #f5f9ff;
+  color: #004AAD;
+  font-size: 21px;
+}
+.reveal table.scs-grid thead th.row-lbl {
+  background: #edf4ff;
+  color: #004AAD;
+  font-size: 17px;
+}
+.reveal table.scs-grid td.empty {
+  background: #ffffff;
+}
+.reveal table.scs-grid td.ch {
+  background: #eef4fc;
+  color: #004AAD;
+}
+.reveal table.scs-grid td.ov {
+  background: #cfe2ff;
+  color: #003580;
+}
+.reveal table.scs-grid tr.res-row th.row-lbl,
+.reveal table.scs-grid tr.res-row td {
+  height: 52px;
+  border-top: 3.5px solid #004AAD;
+  background: #004AAD;
+  color: #ffffff;
+  border-color: #4d82ca;
+  border-top-color: #004AAD;
+}
+.reveal table.scs-grid tr.res-row th.row-lbl {
+  font-family: "Open Sans", sans-serif;
+  font-size: 20px;
+}
+</style>
+```
 
-$$
-S = \{\texttt{egiach},\ \texttt{bfgiak},\ \texttt{hfdegi},\ \texttt{iakhfdd},\ \texttt{fgiakh}\}
-$$
+::: {style="font-size: 0.78em;"}
+**Đầu vào:** $S = \{\texttt{egiach},\ \texttt{bfgiak},\ \texttt{hfdegi},\ \texttt{iakhfdd},\ \texttt{fgiakh}\}$  
+**Lời giải:** xâu `bfgiakhfddhfdegiach`, độ dài **19** ($31 - 12$ ký tự chồng lấp).
+:::
 
-**Lời giải:** xâu `bfgiakhfdegiach`, độ dài **15**.
+```{=html}
+<table class="scs-grid">
+  <thead>
+    <tr>
+      <th class="row-lbl">Vị trí</th>
+      <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th class="row-lbl">bfgiak</th>
+      <td class="ch">b</td><td class="ov">f</td><td class="ov">g</td><td class="ov">i</td><td class="ov">a</td><td class="ov">k</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+    </tr>
+    <tr>
+      <th class="row-lbl">fgiakh</th>
+      <td class="empty"></td><td class="ov">f</td><td class="ov">g</td><td class="ov">i</td><td class="ov">a</td><td class="ov">k</td><td class="ov">h</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+    </tr>
+    <tr>
+      <th class="row-lbl">iakhfdd</th>
+      <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="ov">i</td><td class="ov">a</td><td class="ov">k</td><td class="ov">h</td><td class="ch">f</td><td class="ch">d</td><td class="ch">d</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+    </tr>
+    <tr>
+      <th class="row-lbl">hfdegi</th>
+      <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="ch">h</td><td class="ch">f</td><td class="ch">d</td><td class="ov">e</td><td class="ov">g</td><td class="ov">i</td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+    </tr>
+    <tr>
+      <th class="row-lbl">egiach</th>
+      <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="ov">e</td><td class="ov">g</td><td class="ov">i</td><td class="ch">a</td><td class="ch">c</td><td class="ch">h</td>
+    </tr>
+    <tr class="res-row">
+      <th class="row-lbl">Kết quả (19)</th>
+      <td>b</td><td>f</td><td>g</td><td>i</td><td>a</td><td>k</td><td>h</td><td>f</td><td>d</td><td>d</td><td>h</td><td>f</td><td>d</td><td>e</td><td>g</td><td>i</td><td>a</td><td>c</td><td>h</td>
+    </tr>
+  </tbody>
+</table>
+```
 
-## Đồ thị chồng lấp
+## Độ dài chồng lấp và phép gộp
 
 ::: {style="font-size: 0.75em;"}
 SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên **đồ thị chồng lấp**. Để mô tả đồ thị này ta cần một số định nghĩa.
@@ -30,7 +133,7 @@ SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamil
 Với $s_{1} = a_{1},\dots, a_{r}$ và $s_{2}=b_{1},\dots, b_{s}$:
 
 $$
-\psi(s_{1}, s_{2}) = \max\{k\geq 0 \mid a_{r-k+i} = b_{i},\ \forall\, 1\leq i\leq k\}
+\psi(s_{1}, s_{2}) = \max\{0 \leq k \leq \min(r, s) \mid a_{r-k+i} = b_{i},\ \forall\, 1\leq i\leq k\}
 $$
 
 ### Phép gộp
@@ -43,20 +146,55 @@ $$
 :::
 
 
-## Ví dụ
+## Ví dụ hàm và phép toán {.overlap-example}
 
-Với $s_{1}=ABAA$, $s_{2} = AAAB$, ta có bảng giá trị cho k: 
+::: {.columns .overlap-columns}
+::: {.column width="54%"}
+::: {.overlap-card}
+**01 · Tìm độ dài chồng lấp**
 
-| $k$ | $a_{4-k+i}$   | $b_{i}$     |
-| --- | ------------- | ----------- |
-| 1   | $\{A\}$       | $\{A\}$     |
-| 2   | $\{A, A\}$    | $\{A,A\}$   |
-| 3   | $\{B, A, A\}$ | $\{A,A,A\}$ |
-| 4   | $\{A,B,A,A\}$   | $\{A,A,A,B\}$            |
+| $s_1$ | $s_2$ |
+|:---:|:---:|
+| `GATT` | `TTAC` |
 
-Dễ dàng nhận thấy từ $k=3$,  $a_{4-k+i} \neq b_{i}$  , vậy $\{k\geq_{0}|\,a_{r-k+i} = b_{i} \forall_{1}\leq i\leq k\} = \{1, 2\}$ , và $\psi({s_{1},s_{2}})=2$
+Tìm hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$.
 
-Do đó $s_{1} \circ s_{2} = ABAAAB$
+| Độ dài | Hậu tố của GATT | Tiền tố của TTAC | Trùng? |
+|:---:|:---:|:---:|:---:|
+| 1 | `T` | `T` | **✓** |
+| 2 | `TT` | `TT` | **✓** |
+| 3 | `ATT` | `TTA` | **✗** |
+: {.overlap-table}
+
+::: {.overlap-result}
+**Phần chồng lấp dài nhất**  
+$\boxed{\psi(\texttt{GATT},\texttt{TTAC})=2}$
+:::
+:::
+:::
+
+::: {.column width="46%"}
+::: {.overlap-card}
+**02 · Gộp hai xâu**
+
+Phần `TT` đã có ở cuối $s_1$ và đầu $s_2$, nên chỉ nối thêm phần còn lại `AC`.
+
+::: {.overlap-formula}
+$s_1 \circ s_2 = \texttt{GATT} + \texttt{AC}
+= \boxed{\texttt{GATTAC}}$
+:::
+
+| Cách nối | Độ dài |
+|:--|:---:|
+| Nối thông thường | $4+4=8$ |
+| Gộp có chồng lấp | $4+4-2=6$ |
+
+::: {.overlap-conclusion}
+Chồng lấp **2 ký tự** giúp tiết kiệm **2 ký tự** khi gộp.
+:::
+:::
+:::
+::::
 
 ## Đồ thị chồng lấp
 
@@ -65,14 +203,14 @@ Do đó $s_{1} \circ s_{2} = ABAAAB$
 $$
 \begin{aligned}
 V &= \{u_{1}, \dots, u_{n}\} \\
-E &= V \times V \\
+E &= \{(u_{i}, u_{j}) \in V \times V \mid i \neq j\} \\
 l(u_{i},u_{j}) &= \psi(s_{i}, s_{j}) \quad 1\leq i,j\leq n,\ i \neq j
 \end{aligned}
 $$
 
 ## Ví dụ đồ thị chồng lấp
 
-![](/assets/01-problem-idea/yanki-media-yanki-obsidian-vault-id-0d7aeca391f25c20-6eb69cf3c064068e.png){.r-stretch fig-align="center"}
+![](/assets/01-problem-idea/2.png){.r-stretch fig-align="center"}
 
 ## Phương pháp duyệt toàn bộ 
 
@@ -123,5 +261,4 @@ Thuật toán 2: Thuật tham lam $GREEDY$
 - Dù ý tưởng của thuật toán $GREEDY$ là đơn giản, nhưng tùy theo cách cài đặt mà độ phức tạp của thuật toán có thể sẽ rất khác nhau. Trong bài trình bày này, nhóm mình sẽ trình bày thuật toán vét cạn và hai biến thể của $GREEDY$: $NAIVE\_GREEDY$ và $PGREEDY$
   - Thuật toán vét cạn là thuật toán 1 được trình bày như trên
 	- $NAIVE\_GREEDY$ là biến thể đơn giản nhất của $GREEDY$, nhưng cũng là biến thể yếu nhất.
-	- $PGREEDY$ cải thiện $NAIVE\_GREEDY$ qua Union-Find và Hash table. 
-
+	- $PGREEDY$ cải thiện $NAIVE\_GREEDY$ qua Union-Find và Hash table.

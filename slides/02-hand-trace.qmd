@@ -168,7 +168,7 @@ Tổng độ dài: 13 → 11 (tiết kiệm 2, cộng dồn 4)
 :::: {.columns}
 
 ::: {.column width="46%"}
-Danh sách: [`BBA`, `AAAB`, `ABBB`]
+Danh sách: [`AAAB`, `ABBB`, 'BBA']
 
 **Ứng viên:** 2 cạnh hoà ở trọng số 2 (theo thứ tự duyệt)
 
