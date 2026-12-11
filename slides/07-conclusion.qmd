@@ -1,15 +1,51 @@
-## Kết luận
+## Tổng kết các phát hiện chính
 
-::: {style="font-size: 0.8em;"}
-- **SCS là bài toán NP-hard** [@gallant1980], mô hình hoá được thành bài toán tìm **đường đi Hamilton có tổng trọng số lớn nhất** trên đồ thị chồng lấp.
-- **Duyệt toàn bộ** luôn cho nghiệm tối ưu nhưng tốn $\Theta(n!\cdot n)$ → chỉ dùng được khi $n \lesssim 10$.
-- **GREEDY** chạy trong thời gian đa thức nhưng **không bảo đảm tối ưu** (phản ví dụ `ABCD, CDBC, BCDA`: 9 so với 8). Nghiệm của GREEDY được chứng minh không dài quá **4 lần** nghiệm tối ưu [@blum1994]; xem thêm [@tarhio1988; @turner1989].
-- **Cấu trúc dữ liệu quyết định tốc độ:** bảng băm tiền tố + sắp xếp cạnh + Union-Find giúp `fast_greedy.py` lắp ráp **1.867 reads** thành **1 contig 15.894 bp** trong **0,04 s** [@langmead_ads].
+:::: {.grid-2x2}
+::: {.card .card--navy}
+<div class="card-head">
+  <span>01 · Mô hình đồ thị &amp; Độ khó tính toán</span>
+  <span class="badge badge--navy">NP-hard</span>
+</div>
+
+Bài toán **Shortest Common Superstring** thuộc lớp **NP-hard** [@gallant1980]. Trên tập đầu vào *substring-free*, SCS tương đương với bài toán tìm **đường đi Hamilton có tổng trọng số cực đại** trên đồ thị chồng lấp.
 :::
 
-## Tài liệu tham khảo {.smaller}
+::: {.card}
+<div class="card-head">
+  <span>02 · Thuật toán chính xác (Brute Hamilton)</span>
+  <span class="badge">Θ(n!·n)</span>
+</div>
+
+Duyệt toàn bộ hoán vị luôn bảo đảm nghiệm tối ưu và bất biến theo thứ tự đầu vào, nhưng bùng nổ giai thừa về thời gian (dù bộ nhớ chỉ đa thức $O(n^2 + n\ell)$ nhờ generator) $\implies$ chỉ khả thi khi $n \lesssim 10$.
+:::
+
+::: {.card .card--accent}
+<div class="card-head">
+  <span>03 · Thuật toán xấp xỉ tham lam (`GREEDY`)</span>
+  <span class="badge badge--accent">Cận 4× OPT</span>
+</div>
+
+Chạy trong thời gian đa thức nhưng **không bảo đảm tối ưu** (nhạy thứ tự phá hoà và gặp bẫy cục bộ như `ABCD, CDBC, BCDA`: 9 so với 8). Nghiệm của `GREEDY` được chứng minh không dài quá **4 lần** nghiệm tối ưu [@blum1994]; xem thêm [@tarhio1988; @turner1989].
+:::
+
+::: {.card style="border-top-color: #157347;"}
+<div class="card-head">
+  <span>04 · Cấu trúc dữ liệu quyết định khả năng mở rộng</span>
+  <span class="badge badge--ok">0,04 s</span>
+</div>
+
+Kết hợp **bảng băm tiền tố** (`prefix_idx`), **sắp xếp cạnh một lần** (`PGREEDY`) và **Union-Find** giúp `fast_greedy.py` lọc bỏ 99,49% cặp dư thừa, lắp ráp **1.867 reads** thành **1 contig 15.894 bp** (`N50 = 15.894`) trong **0,04 s** [@langmead_ads].
+:::
+::::
+
+## Tài liệu tham khảo
 
 ::: {#refs}
 :::
 
-## Cảm ơn thầy cô và các bạn đã lắng nghe! {.center}
+## Cảm ơn thầy cô và các bạn đã lắng nghe! {.closing-slide}
+
+**Shortest Common Superstring & Ứng dụng trong lắp ráp hệ gene**
+
+Nhóm 8 · Cấu trúc Dữ liệu & Giải thuật · Đại học Công nghệ – ĐHQGHN  
+*Rất mong nhận được câu hỏi và góp ý từ thầy cô cùng các bạn.*

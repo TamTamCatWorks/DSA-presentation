@@ -7,8 +7,15 @@ project:
 
 format:
   revealjs:
-    slide-number: true
-    theme: simple
+    theme: [default, uet.scss]
+    width: 1920
+    height: 1080
+    margin: 0
+    center: false
+    slide-level: 2
+    slide-number: c/t
     code-line-numbers: true
     incremental: false
-    mainfont: "Arial"
+    transition: fade
+    transition-speed: fast
+    embed-resources: true

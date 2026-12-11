@@ -1,66 +1,138 @@
-## NAIVE_GREEDY
+## Biến thể cơ bản: Thuật toán `NAIVE_GREEDY`
 
+:::: {.columns}
+::: {.column width="56%"}
 ::: {.algo-box}
 ::: {.algo-title}
-Thuật toán 3: Thuật toán $NAIVE\_GREEDY$
+Thuật toán 3: `NAIVE_GREEDY` (Co đỉnh trực tiếp)
 :::
-
 ::: {.algo-io}
-- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
-- *Yêu cầu:* Tìm SCS cho $S$
+- **Đầu vào:** Tập *substring-free* $S = \{s_1, \dots, s_n\}$
+- **Đầu ra:** Một xâu mẹ chung của $S$
+:::
+::: {.algo-body}
+1. Lặp lại cho đến khi $S$ chỉ còn đúng một xâu:
+   - **Bước 1:** Duyệt mọi cặp có thứ tự $(s_i, s_j)$ ($i \neq j$) trong $S$, tính lại $\psi(s_i, s_j)$ và chọn cặp có giá trị lớn nhất.
+   - **Bước 2:** Nếu $\psi(s_i, s_j) > 0$, xóa $s_i, s_j$ khỏi $S$ và chèn xâu mới $s_i \circ s_j$ vào $S$.
+   - Nếu không còn cặp nào chồng lấp, nối thẳng các xâu còn lại với nhau.
+2. Trả về xâu duy nhất còn lại trong $S$.
+:::
+:::
 :::
 
-- Lặp lại các bước sau cho đến khi $S$ chỉ còn một xâu:
-    - Bước một: Duyệt toàn bộ $n(n-1)$ cặp có thứ tự $(s_i, s_j)$, tính $\psi(s_i, s_j)$ và chọn cặp có $\psi$ lớn nhất
-    - Bước hai: Xóa $s_i, s_j$ khỏi $S$, thêm xâu mới $s_i \circ s_j$ vào $S$
-- Nếu không còn cặp nào chồng lấn, nối các xâu còn lại với nhau
+::: {.column width="44%"}
+::: {.card .card--accent}
+<div class="card-head">
+  <span>Điểm nghẽn tính toán</span>
+  <span class="badge badge--accent">Lặp dư thừa</span>
+</div>
+
+- **Số lượt xét cặp:** Qua $n - 1$ vòng, khi còn $t$ xâu phải xét $t(t - 1)$ cặp có thứ tự:
+  $$\sum_{t=2}^{n} t(t - 1) = \frac{n^3 - n}{3} = \Theta(n^3)$$
+- **Lãng phí cốt lõi:** Mỗi vòng chỉ sinh thêm **1 xâu mới**, nhưng toàn bộ các độ dài chồng lấp cũ đều bị tính lại từ đầu trên xâu ngày càng dài.
+- **Chi phí lý thuyết:** Xấp xỉ $O(n^3 \ell)$ thời gian *(với $\ell$ là độ dài xâu tối đa)* và $O(M)$ bộ nhớ *(với $M = \sum |s_i|$)*.
+- **Thực tế dữ liệu lớn:** Với $n = 1{,}867$ đoạn đọc DNA $\implies$ hơn **2,1 tỷ** lượt xét cặp — quá chậm để ứng dụng.
+:::
+:::
+::::
+
+## Ý tưởng cải tiến: Thuật toán `PGREEDY`
+
+::: {.note-bar .note-bar--accent style="margin-top: 0; margin-bottom: 18px;"}
+**Bất biến trên tập *substring-free*:** Khi gộp hai xâu $s_i \circ s_j$, xâu mới giữ nguyên **tiền tố của $s_i$** và **hậu tố của $s_j$**. Do đó **không phát sinh cạnh chồng lấp mới** — ta chỉ cần tính toàn bộ chồng lấp **một lần duy nhất**, sắp xếp giảm dần và duyệt một lượt.
 :::
 
-## NAIVE\_GREEDY: độ phức tạp
-
-* Mỗi vòng lặp duyệt $O(n^2)$ cặp xâu, mỗi cặp phải tính lại $\psi$ trong thời gian tỉ lệ với độ dài xâu $L$
-* Có $n - 1$ vòng lặp, nên tổng thời gian xấp xỉ $O(n^3 L)$
-* Sau mỗi vòng chỉ có một xâu mới xuất hiện, nhưng toàn bộ các chồng lấn bị tính lại từ đầu
-* Bộ nhớ chỉ cần $O(m)$, với $m$ là tổng độ dài các xâu
-
-## PGREEDY
-
-GREEDY lặp lại hai việc: tìm cặp tốt nhất, rồi gộp cặp đó. PGREEDY cải tiến dựa trên một quan sát:
-
-* Với tập không có xâu con, xâu mới $s_i \circ s_j$ có tiền tố là tiền tố của $s_i$ và hậu tố là hậu tố của $s_j$
-* Vì vậy mọi chồng lấn của xâu mới đã nằm sẵn trong danh sách ban đầu, không có chồng lấn mới nào xuất hiện, các cạnh chỉ bị loại dần
-* Do đó có thể tính tất cả chồng lấn **một lần**, sắp xếp, rồi duyệt qua danh sách một lượt
-* Bước một trở thành: lấy cạnh hợp lệ dài nhất tiếp theo trong danh sách đã sắp xếp
-* Bước hai trở thành: gộp "ảo", đánh dấu cạnh đã dùng và hợp nhất hai đường đi bằng Union-Find, không cần tạo xâu mới
-
-## PGREEDY
-
+:::: {.columns}
+::: {.column width="54%"}
 ::: {.algo-box}
 ::: {.algo-title}
-Thuật toán 4: Thuật toán PGREEDY [@turner1989]
+Thuật toán 4: `PGREEDY` (Path Greedy) [@turner1989]
 :::
-
 ::: {.algo-io}
-* Dữ liệu đầu vào: Đồ thị chồng lấn $G = (V, E)$, mỗi đỉnh là một xâu, mỗi cạnh $(u, v)$ có độ dài $\psi(s_u, s_v)$
-* Yêu cầu: Chọn các cạnh tạo thành những đường đi rời nhau có tổng độ dài lớn
+- **Đầu vào:** Đồ thị chồng lấp $G = (V, E, w)$ với $w(u, v) = \psi(s_u, s_v)$
+- **Đầu ra:** Tập các đường đi rời nhau có tổng trọng số lớn
+:::
+::: {.algo-body}
+1. Sắp xếp tập cạnh $E$ theo trọng số $w(u, v)$ giảm dần.
+2. Duyệt từng cạnh $(u, v) \in E$ theo thứ tự đó; **chọn** cạnh nếu thoả đồng thời **3 điều kiện**:
+   - Đỉnh $u$ chưa có đỉnh đứng sau (*bậc ra* $= 0$).
+   - Đỉnh $v$ chưa có đỉnh đứng trước (*bậc vào* $= 0$).
+   - $u$ và $v$ thuộc hai đường đi khác nhau (*không tạo chu trình*).
+3. Nối chuỗi dọc theo các đường đi đã chọn để dựng xâu mẹ (hoặc các `contigs`).
+:::
+:::
 :::
 
-* Sắp xếp $E$ theo độ dài giảm dần
-* Với mỗi cạnh $(u, v)$ theo thứ tự đó, chọn cạnh nếu thỏa cả ba điều kiện:
-    * $u$ chưa có xâu đứng sau
-    * $v$ chưa có xâu đứng trước
-    * $u$ và $v$ thuộc hai đường đi khác nhau (để không tạo chu trình)
-* Ghép các xâu dọc theo các đường đi đã chọn để được superstring
+::: {.column width="46%"}
+::: {.svg-frame style="padding: 16px 18px;"}
+```{=html}
+<svg viewBox="0 0 540 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ba điều kiện chọn cạnh hợp lệ của thuật toán PGREEDY">
+  <defs>
+    <marker id="m-pg-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#157347"/></marker>
+    <marker id="m-pg-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#B83232"/></marker>
+    <marker id="m-pg-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9z" fill="#004AAD"/></marker>
+  </defs>
+  <rect width="540" height="420" fill="#FFFFFF"/>
+  <text x="14" y="24" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#0B1F3A">MINH HOẠ 3 ĐIỀU KIỆN DUYỆT CẠNH (u → v)</text>
+  <line x1="14" y1="36" x2="526" y2="36" stroke="#CBD8EA" stroke-width="1.5"/>
+
+  <!-- Case 1: Valid -->
+  <rect x="14" y="52" width="512" height="106" rx="3" fill="#EAF6F0" stroke="#A6D7BE"/>
+  <text x="28" y="76" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#157347">✓ HỢP LỆ — Nối đuôi đường đi A vào đầu đường đi B</text>
+  <g font-family="Open Sans, sans-serif" font-size="14" font-weight="700">
+    <rect x="34" y="102" width="54" height="32" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="1.8"/><text x="61" y="123" text-anchor="middle" fill="#0B1F3A">a</text>
+    <line x1="88" y1="118" x2="136" y2="118" stroke="#004AAD" stroke-width="2" marker-end="url(#m-pg-b)"/>
+    <rect x="140" y="102" width="52" height="32" rx="3" fill="#0B1F3A"/><text x="166" y="123" text-anchor="middle" fill="#FFFFFF">u</text>
+    <line x1="192" y1="118" x2="320" y2="118" stroke="#157347" stroke-width="3.2" marker-end="url(#m-pg-g)"/>
+    <text x="256" y="104" text-anchor="middle" font-size="12.5" fill="#157347">find(u) ≠ find(v)</text>
+    <rect x="324" y="102" width="52" height="32" rx="3" fill="#0B1F3A"/><text x="350" y="123" text-anchor="middle" fill="#FFFFFF">v</text>
+    <line x1="376" y1="118" x2="424" y2="118" stroke="#004AAD" stroke-width="2" marker-end="url(#m-pg-b)"/>
+    <rect x="428" y="102" width="54" height="32" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="1.8"/><text x="455" y="123" text-anchor="middle" fill="#0B1F3A">b</text>
+  </g>
+
+  <!-- Case 2: Branching -->
+  <rect x="14" y="174" width="512" height="110" rx="3" fill="#FCEEEF" stroke="#E9B5B5"/>
+  <text x="28" y="198" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#B83232">✗ LOẠI — Vi phạm bậc ra/vào (tạo nhánh rẽ)</text>
+  <g font-family="Open Sans, sans-serif" font-size="14" font-weight="700">
+    <rect x="64" y="226" width="54" height="34" rx="3" fill="#0B1F3A"/><text x="91" y="248" text-anchor="middle" fill="#FFFFFF">u</text>
+    <line x1="118" y1="234" x2="210" y2="216" stroke="#004AAD" stroke-width="2.2" marker-end="url(#m-pg-b)"/>
+    <rect x="214" y="200" width="54" height="30" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="1.8"/><text x="241" y="220" text-anchor="middle" fill="#0B1F3A">x</text>
+    <line x1="118" y1="250" x2="210" y2="262" stroke="#B83232" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#m-pg-r)"/>
+    <rect x="214" y="246" width="54" height="30" rx="3" fill="#FFFFFF" stroke="#B83232" stroke-width="1.8"/><text x="241" y="266" text-anchor="middle" fill="#B83232">v</text>
+    <text x="394" y="236" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13.5" font-weight="600" fill="#B83232">right[u] đã trỏ tới x</text>
+    <text x="394" y="258" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13" fill="#5E738B">(hoặc left[v] đã bị chiếm)</text>
+  </g>
+
+  <!-- Case 3: Cycle -->
+  <rect x="14" y="300" width="512" height="106" rx="3" fill="#FCEEEF" stroke="#E9B5B5"/>
+  <text x="28" y="324" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#B83232">✗ LOẠI — Khép chu trình (cùng thành phần liên thông)</text>
+  <g font-family="Open Sans, sans-serif" font-size="14" font-weight="700">
+    <rect x="52" y="352" width="54" height="34" rx="3" fill="#0B1F3A"/><text x="79" y="374" text-anchor="middle" fill="#FFFFFF">v</text>
+    <line x1="106" y1="369" x2="176" y2="369" stroke="#004AAD" stroke-width="2.2" marker-end="url(#m-pg-b)"/>
+    <rect x="180" y="352" width="54" height="34" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="1.8"/><text x="207" y="374" text-anchor="middle" fill="#0B1F3A">…</text>
+    <line x1="234" y1="369" x2="304" y2="369" stroke="#004AAD" stroke-width="2.2" marker-end="url(#m-pg-b)"/>
+    <rect x="308" y="352" width="54" height="34" rx="3" fill="#0B1F3A"/><text x="335" y="374" text-anchor="middle" fill="#FFFFFF">u</text>
+    <path d="M 335 352 Q 207 322 86 350" fill="none" stroke="#B83232" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#m-pg-r)"/>
+    <text x="444" y="366" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#B83232" style="font-variant-ligatures:none;">find(u) == find(v)</text>
+    <text x="444" y="386" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13" fill="#5E738B">Union-Find chặn tức thì</text>
+  </g>
+</svg>
+```
 :::
+:::
+::::
 
-## So sánh NAIVE\_GREEDY và PGREEDY
+## Đối chiếu cơ chế: `NAIVE_GREEDY` và `PGREEDY`
 
-::: {style="font-size: 0.8em;"}
-| | NAIVE\_GREEDY | PGREEDY |
-|:---|:---|:---|
-| Bước một: tìm cặp tốt nhất | Duyệt mọi cặp ở mỗi vòng | Tính chồng lấn một lần, sắp xếp, lấy theo thứ tự |
-| Bước hai: gộp cặp | Tạo xâu mới, xóa hai xâu cũ | Đánh dấu cạnh và hợp nhất bằng Union-Find |
-| Tránh chu trình | Không cần, vì xâu cũ đã bị xóa | `find(a) != find(b)` |
-| Thời gian | xấp xỉ $O(n^3 L)$ | $O(n^2 \log n)$ trong trường hợp xấu nhất (chưa tính bước tính chồng lấp) |
-| Bộ nhớ | $O(m)$ | $O(m + E)$ |
+| Tiêu chí | `NAIVE_GREEDY` (Co đỉnh trực tiếp) | `PGREEDY` (Sắp xếp cạnh + Union-Find) |
+|:--|:--|:--|
+| **Tìm cặp tốt nhất** | Duyệt lại toàn bộ các cặp ở mỗi vòng lặp | Tính chồng lấp **một lần**, sắp xếp giảm dần, duyệt một lượt |
+| **Thao tác gộp cặp** | Cấp phát xâu mới $s_i \circ s_j$, xóa hai xâu cũ | Gộp "ảo": cập nhật con trỏ cạnh và hợp nhất trên **Union-Find** |
+| **Tránh chu trình** | Không cần kiểm tra vì hai đỉnh cũ đã bị xóa | Kiểm tra `find_root(u) != find_root(v)` |
+| **Thời gian (bước chọn cạnh)** | $O(n^3 \ell)$ *(cập nhật chồng lấp liên tục)* | $O(E \log E)$ *(chưa tính bước dựng tập cạnh $E$)* |
+| **Bộ nhớ phụ** | $O(M)$ *(với $M = \sum |s_i|$)* | $O(M + E)$ *(đánh đổi lưu danh sách cạnh)* |
+: {.cx-table}
+
+::: {.note-bar .note-bar--accent}
+**Chuyển dịch tư duy CTDL:** Cùng chiến lược tham lam *"ưu tiên chồng lấp lớn nhất"*, nhưng chuyển từ **cắt ghép xâu lặp lại** sang **quản lý liên kết đồ thị** — đây là nền tảng cho hiện thực `fast_greedy.py` trình bày ngay sau đây.
 :::

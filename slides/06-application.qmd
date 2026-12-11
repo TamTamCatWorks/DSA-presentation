@@ -1,12 +1,114 @@
-## DNA & Quá trình tổng hợp protein
+## Cơ sở sinh học: Từ DNA đến Protein
 
-DNA mang thông tin di truyền dưới dạng chuỗi 4 loại nucleotide (A, T, G, C). Thông tin này được phiên mã sang RNA rồi dịch mã thành protein.
+:::: {.columns}
+::: {.column width="46%"}
+::: {.card .card--navy style="height: auto; margin-bottom: 18px;"}
+<div class="card-head">
+  <span>Thông tin di truyền dưới dạng chuỗi ký tự</span>
+  <span class="badge badge--navy">Σ = {A, T, G, C}</span>
+</div>
 
-![](/assets/06-application/protein-synthesis.jpg){fig-align="center" height="620"}
+DNA lưu trữ thông tin di truyền như một chuỗi dài trên bảng chữ cái gồm **4 loại nucleotide** (`A`, `T`, `G`, `C`).
+:::
 
-## Nhiễm sắc thể và hệ gene
+::: {.card style="height: auto;"}
+<div class="card-head">
+  <span>Luồng truyền thông tin (Central Dogma)</span>
+  <span class="badge badge--accent">3 giai đoạn</span>
+</div>
 
-Nhiễm sắc thể là cấu trúc sinh học chứa DNA. Độ dài của trình tự DNA trong một nhiễm sắc thể có thể dài từ hàng nghìn đến hàng triệu nucleotide. 
+1. **Lưu trữ (DNA):** Trình tự nucleotide trong nhân tế bào quyết định cấu trúc sinh học.
+2. **Phiên mã (Transcription):** Trình tự DNA được sao chép sang phân tử trung gian **mRNA**.
+3. **Dịch mã (Translation):** Ribosome đọc trình tự mRNA để tổng hợp chuỗi **Protein** thực hiện chức năng sống.
+:::
+:::
+
+::: {.column width="54%"}
+::: {.svg-frame style="padding: 18px; text-align: center;"}
+![Quá trình phiên mã (DNA → mRNA) và dịch mã (mRNA → Protein) trong tế bào](/assets/06-application/protein-synthesis.jpg){fig-align="center" height="630"}
+:::
+:::
+::::
+
+## Quy mô hệ gene & Thách thức giải trình tự
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.card .card--navy style="height: auto; margin-bottom: 18px;"}
+<div class="card-head">
+  <span>Nhiễm sắc thể và Hệ gene (Genome)</span>
+  <span class="badge">Quy mô cực lớn</span>
+</div>
+
+- **Nhiễm sắc thể** là cấu trúc sinh học mang phân tử DNA.
+- Độ dài trình tự DNA trong một hệ gene dao động từ **hàng chục nghìn** (virus) đến **hàng triệu – hàng tỷ** nucleotide (vi khuẩn, sinh vật bậc cao).
+:::
+
+::: {.note-bar .note-bar--accent style="margin-top: 0;"}
+**Giới hạn công nghệ giải trình tự:** Máy giải trình tự hiện đại không thể đọc liền mạch toàn bộ một phân tử DNA dài trong cùng một lần $\implies$ buộc phải **nhân bản và cắt nhỏ** thành nhiều đoạn đọc ngắn (**reads**).
+:::
+:::
+
+::: {.column width="52%"}
+::: {.svg-frame style="padding: 18px 20px;"}
+```{=html}
+<svg viewBox="0 0 600 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh thang đo độ dài từ đoạn đọc 100 bp đến hệ gene virus, vi khuẩn và người">
+  <rect width="600" height="410" fill="#FFFFFF"/>
+  <text x="16" y="26" font-family="Open Sans, sans-serif" font-size="15.5" font-weight="700" fill="#0B1F3A">SO SÁNH ĐỘ DÀI TRÌNH TỰ (THANG LOG₁₀ · ĐƠN VỊ: bp)</text>
+  <line x1="16" y1="38" x2="584" y2="38" stroke="#CBD8EA" stroke-width="1.5"/>
+
+  <!-- Grid scale: 10^2 (x=180) to 10^10 (x=540) -> 45px per decade -->
+  <g stroke="#E2EAF4" stroke-width="1">
+    <line x1="180" y1="54" x2="180" y2="338"/>
+    <line x1="270" y1="54" x2="270" y2="338"/>
+    <line x1="360" y1="54" x2="360" y2="338"/>
+    <line x1="450" y1="54" x2="450" y2="338"/>
+    <line x1="540" y1="54" x2="540" y2="338"/>
+  </g>
+
+  <!-- Bar 1: Short Read (100 bp = 10^2) -->
+  <text x="16" y="96" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#B54B0E">Đoạn đọc (Read)</text>
+  <text x="16" y="114" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Đầu vào FASTQ</text>
+  <rect x="180" y="76" width="16" height="36" rx="2" fill="#D95F18"/>
+  <text x="206" y="99" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#B54B0E">100 bp</text>
+
+  <!-- Bar 2: Virus Genome (15,894 bp ≈ 10^4.2 -> 180 + 2.2*45 = 279) -->
+  <text x="16" y="168" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#004AAD">Hệ gene Virus</text>
+  <text x="16" y="186" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Thực nghiệm bài này</text>
+  <rect x="180" y="148" width="100" height="36" rx="2" fill="#004AAD"/>
+  <text x="290" y="171" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#004AAD">15.894 bp (~159×)</text>
+
+  <!-- Bar 3: Bacteria (~5×10^6 bp -> 180 + 4.7*45 = 391) -->
+  <text x="16" y="240" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#142F54">Vi khuẩn (E. coli)</text>
+  <text x="16" y="258" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Hàng triệu bp</text>
+  <rect x="180" y="220" width="211" height="36" rx="2" fill="#142F54"/>
+  <text x="401" y="243" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#142F54">~4,6 × 10⁶ bp</text>
+
+  <!-- Bar 4: Human (~3×10^9 bp -> 180 + 7.48*45 = 516) -->
+  <text x="16" y="312" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="700" fill="#0B1F3A">Hệ gene Người</text>
+  <text x="16" y="330" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Hàng tỷ bp</text>
+  <rect x="180" y="292" width="336" height="36" rx="2" fill="#0B1F3A"/>
+  <text x="524" y="315" font-family="Open Sans, sans-serif" font-size="13.5" font-weight="700" fill="#0B1F3A">~3×10⁹</text>
+
+  <!-- Axis ticks -->
+  <line x1="180" y1="338" x2="560" y2="338" stroke="#0B1F3A" stroke-width="1.8"/>
+  <g font-family="Open Sans, sans-serif" font-size="13" fill="#5E738B" text-anchor="middle">
+    <text x="180" y="358">10²</text>
+    <text x="270" y="358">10⁴</text>
+    <text x="360" y="358">10⁶</text>
+    <text x="450" y="358">10⁸</text>
+    <text x="540" y="358">10¹⁰</text>
+  </g>
+
+  <rect x="16" y="372" width="568" height="30" rx="3" fill="#F4F7FC" stroke="#CBD8EA"/>
+  <text x="300" y="392" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="13.5" font-weight="600" fill="#142F54">
+    Khoảng cách hàng trăm đến hàng triệu lần ⇒ Bắt buộc phải lắp ráp từ các đoạn ngắn
+  </text>
+</svg>
+```
+:::
+:::
+::::
 
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
@@ -15,7 +117,7 @@ Nhiễm sắc thể là cấu trúc sinh học chứa DNA. Độ dài của trì
 <img data-id="cell" src="assets/06-application/cell.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
 <img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:48.81%; top:38.81%; width:16.67%; height:16.67%; opacity:1;">
 <img data-id="dna" src="assets/06-application/dna.svg" style="left:57.92%; top:46.81%; width:2.09%; height:2.09%; opacity:0;">
-<div data-id="label" class="label">Tế bào</div>
+<div data-id="label" class="label">01 · Tế bào</div>
 </div>
 ```
 
@@ -26,7 +128,7 @@ Nhiễm sắc thể là cấu trúc sinh học chứa DNA. Độ dài của trì
 <img data-id="cell" src="assets/06-application/cell.svg" style="left:-292.86%; top:-232.86%; width:600%; height:600%; opacity:1;">
 <img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
 <img data-id="dna" src="assets/06-application/dna.svg" style="left:54.7%; top:48.04%; width:12.5%; height:12.5%; opacity:0;">
-<div data-id="label" class="label">Các nhiễm sắc thể</div>
+<div data-id="label" class="label">02 · Nhân tế bào &amp; các nhiễm sắc thể</div>
 </div>
 ```
 
@@ -37,13 +139,48 @@ Nhiễm sắc thể là cấu trúc sinh học chứa DNA. Độ dài của trì
 <img data-id="cell" src="assets/06-application/cell.svg" style="left:-2780.48%; top:-2247.14%; width:4800%; height:4800%; opacity:0;">
 <img data-id="nucleus" src="assets/06-application/nucleus.svg" style="left:-437.62%; top:-384.29%; width:800%; height:800%; opacity:0;">
 <img data-id="dna" src="assets/06-application/dna.svg" style="left:0%; top:0%; width:100%; height:100%; opacity:1;">
-<div data-id="label" class="label">DNA</div>
+<div data-id="label" class="label">03 · Trình tự phân tử DNA</div>
 </div>
 ```
 
-## Giải trình tự gene
+## Giải trình tự phân mảnh (Shotgun Sequencing)
 
-Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nhằm xác định thứ tự của các trình tự DNA. Khi giải trình tự gene, ta phải chia nhỏ đoạn DNA. Lý do là với công nghệ hiện nay, việc đọc được toàn bộ hệ gene trong cùng một lúc là không thể.
+::: {.lead}
+**Giải trình tự gene** là tập hợp các phương pháp xác định thứ tự nucleotide trong DNA. Do giới hạn độ dài đọc, quy trình thực tế diễn ra theo 3 bước trước khi lắp ráp:
+:::
+
+:::: {.grid-3}
+::: {.card .card--navy}
+<div class="card-head">
+  <span>01 · Nhân bản nhiều bản sao</span>
+  <span class="badge badge--navy">Coverage</span>
+</div>
+
+Tạo nhiều bản sao giống hệt nhau của cùng phân tử DNA mục tiêu, giúp các vết cắt ở những bản sao khác nhau **chồng lấp lên nhau** để không mất thông tin biên.
+:::
+
+::: {.card}
+<div class="card-head">
+  <span>02 · Phân mảnh ngẫu nhiên</span>
+  <span class="badge">Fragmentation</span>
+</div>
+
+Mỗi bản sao DNA bị cắt ngẫu nhiên tại nhiều vị trí (*locus*) khác nhau thành các mảnh ngắn có kích thước đồng đều (vd. `100 bp`).
+:::
+
+::: {.card .card--accent}
+<div class="card-head">
+  <span>03 · Đọc các đoạn rời rạc</span>
+  <span class="badge badge--accent">Reads (FASTQ)</span>
+</div>
+
+Máy giải trình tự trả về tập các **đoạn đọc ngắn (reads)** đã **mất hoàn toàn thông tin vị trí và thứ tự ban đầu** trên hệ gene gốc.
+:::
+::::
+
+::: {.note-bar}
+Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, phân mảnh và trộn lẫn các đoạn đọc trước khi đưa vào thuật toán lắp ráp.
+:::
 
 ## {auto-animate="true" auto-animate-duration="1.5"}
 
@@ -63,7 +200,7 @@ Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nh�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:37.81%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:57.62%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:77.43%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Nhiều trình tự DNA</div>
+<div data-id="label" class="label">04 · Nhiều bản sao trình tự DNA</div>
 </div>
 ```
 
@@ -83,7 +220,7 @@ Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nh�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:36.19%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:59.24%; top:67.14%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:82.29%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Mỗi trình tự có thể phân tán sang nhiều chỗ</div>
+<div data-id="label" class="label">05 · Cắt ngẫu nhiên tại nhiều vị trí chồng lấp</div>
 </div>
 ```
 
@@ -103,15 +240,100 @@ Giải trình tự gene là bất kỳ công nghệ hay phương pháp nào nh�
 <img data-id="read-2-1" src="assets/06-application/read-2-1.svg" style="left:8.67%; top:30.00%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-2" src="assets/06-application/read-2-2.svg" style="left:42.76%; top:67.43%; width:19.81%; height:8.86%; opacity:1;">
 <img data-id="read-2-3" src="assets/06-application/read-2-3.svg" style="left:78.57%; top:67.14%; width:10.67%; height:8.86%; opacity:1;">
-<div data-id="label" class="label">Các đoạn đọc (reads) ngắn, không biết thứ tự ban đầu</div>
+<div data-id="label" class="label">06 · Các đoạn đọc (reads) ngắn, mất thứ tự ban đầu</div>
 </div>
 ```
 
-## Lắp ráp trình tự gene
+## Lắp ráp hệ gene dưới góc nhìn bài toán SCS
 
-Bởi đầu ra của các máy giải trình tự là các đoạn DNA rời rạc được phân khúc từ mọi vị trí (locus) trên hệ gene, để khôi phục lại được hệ gene hoàn chỉnh cần phải **lắp ráp** (assembly) chúng: tìm thứ tự sao cho các đoạn chồng lấp lên nhau. Nếu coi mỗi đoạn đọc là một xâu, bài toán lắp ráp chính là bài toán **SCS**.
+::: {.svg-frame style="padding: 18px 20px; margin-bottom: 22px;"}
+```{=html}
+<svg viewBox="0 0 1160 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy trình lắp ráp hệ gene từ tập reads FASTQ bằng Fast Greedy">
+  <defs><marker id="m-pipe" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#004AAD"/></marker></defs>
+  <rect width="1160" height="150" fill="#FFFFFF"/>
 
-## Lắp ráp hệ gene của một virus
+  <!-- Step 1 -->
+  <rect x="10" y="20" width="196" height="110" rx="3" fill="#F4F7FC" stroke="#94B0D8" stroke-width="1.5"/>
+  <rect x="10" y="20" width="196" height="5" fill="#0B1F3A"/>
+  <text x="26" y="50" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#D95F18">BƯỚC 01</text>
+  <text x="26" y="76" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">Đọc dữ liệu FASTQ</text>
+  <text x="26" y="102" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">1.881 reads thô</text>
+  <text x="26" y="120" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">→ 1.867 reads (100 bp)</text>
+  <line x1="206" y1="75" x2="238" y2="75" stroke="#004AAD" stroke-width="2.5" marker-end="url(#m-pipe)"/>
+
+  <!-- Step 2 -->
+  <rect x="242" y="20" width="196" height="110" rx="3" fill="#F4F7FC" stroke="#94B0D8" stroke-width="1.5"/>
+  <rect x="242" y="20" width="196" height="5" fill="#004AAD"/>
+  <text x="258" y="50" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#D95F18">BƯỚC 02</text>
+  <text x="258" y="76" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">Lập chỉ mục tiền tố</text>
+  <text x="258" y="102" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">prefix_idx (m = 20)</text>
+  <text x="258" y="120" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">→ lọc ra 17.710 cạnh</text>
+  <line x1="438" y1="75" x2="470" y2="75" stroke="#004AAD" stroke-width="2.5" marker-end="url(#m-pipe)"/>
+
+  <!-- Step 3 -->
+  <rect x="474" y="20" width="196" height="110" rx="3" fill="#F4F7FC" stroke="#94B0D8" stroke-width="1.5"/>
+  <rect x="474" y="20" width="196" height="5" fill="#004AAD"/>
+  <text x="490" y="50" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#D95F18">BƯỚC 03</text>
+  <text x="490" y="76" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">Sắp xếp &amp; PGREEDY</text>
+  <text x="490" y="102" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">Ưu tiên chồng lấp lớn</text>
+  <text x="490" y="120" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">DSU + left/right</text>
+  <line x1="670" y1="75" x2="702" y2="75" stroke="#004AAD" stroke-width="2.5" marker-end="url(#m-pipe)"/>
+
+  <!-- Step 4 -->
+  <rect x="706" y="20" width="196" height="110" rx="3" fill="#FDF2EA" stroke="#F2C9AD" stroke-width="1.5"/>
+  <rect x="706" y="20" width="196" height="5" fill="#D95F18"/>
+  <text x="722" y="50" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#B54B0E">BƯỚC 04</text>
+  <text x="722" y="76" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">Gộp 1.866 liên kết</text>
+  <text x="722" y="102" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">Nối các đỉnh từ heads</text>
+  <text x="722" y="120" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">theo con trỏ right</text>
+  <line x1="902" y1="75" x2="934" y2="75" stroke="#004AAD" stroke-width="2.5" marker-end="url(#m-pipe)"/>
+
+  <!-- Step 5 -->
+  <rect x="938" y="20" width="214" height="110" rx="3" fill="#0B1F3A"/>
+  <rect x="938" y="20" width="214" height="5" fill="#157347"/>
+  <text x="952" y="50" font-family="Open Sans, sans-serif" font-size="13" font-weight="700" fill="#9EC5F8">KẾT QUẢ</text>
+  <text x="952" y="76" font-family="Open Sans, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">1 Contig hoàn chỉnh</text>
+  <text x="952" y="102" font-family="Open Sans, sans-serif" font-size="12.2" font-weight="700" fill="#F2C9AD">15.894 bp · N50 = 15.894</text>
+  <text x="952" y="120" font-family="Open Sans, sans-serif" font-size="13" fill="#C7D9F0">Thời gian chạy: 0,04 s</text>
+</svg>
+```
+:::
+
+:::: {.grid-2}
+::: {.card}
+<div class="card-head">
+  <span>Ánh xạ trực tiếp sang bài toán SCS</span>
+  <span class="badge">Mô hình hoá</span>
+</div>
+
+- Coi mỗi đoạn đọc (*read*) là một xâu trên $\Sigma = \{\text{A, T, G, C}\}$, bài toán **lắp ráp hệ gene (*genome assembly*)** tương ứng với tìm xâu mẹ chung tối thiểu chứa toàn bộ các đoạn đọc.
+- Chỉ số **`N50`** đánh giá độ liên tục: độ dài contig tại điểm cộng dồn đạt $\ge 50\%$ tổng chiều dài lắp ráp (càng cao càng ít đứt gãy).
+:::
+
+::: {.card .card--accent}
+<div class="card-head">
+  <span>Góc nhìn thực tiễn tin sinh học</span>
+  <span class="badge badge--accent">Mở rộng</span>
+</div>
+
+- SCS là mô hình lý tưởng giả định reads **không có lỗi đọc** và ít vùng lặp.
+- Với hệ gene phức tạp có nhiễu và vùng lặp dài (nơi SCS thuần có thể nén mất số bản sao lặp), tin sinh học hiện đại mở rộng thành kiến trúc **Overlap–Layout–Consensus (OLC)** và **đồ thị de Bruijn**.
+:::
+::::
+
+## Thực nghiệm: Lắp ráp hệ gene của một virus {.graph-slide}
+
+```{=html}
+<div class="mini-kpi">
+  <span>Bộ dữ liệu: <strong>ads1_week4_reads.fq</strong></span>
+  <span class="sep">|</span>
+  <span>Reads duy nhất: <strong>1.867</strong> (×100 bp)</span>
+  <span class="sep">|</span>
+  <span>Ngưỡng <code>m = 20</code> → <strong>17.710</strong> cạnh</span>
+  <span class="sep">|</span>
+  <span>Kết quả: <strong style="color:#157347;">1 contig · 15.894 bp</strong> (<code>N50 = 15.894</code> · 0,04 s)</span>
+</div>
+```
 
 ```{=html}
 {{< include /assets/06-application/graph.html >}}

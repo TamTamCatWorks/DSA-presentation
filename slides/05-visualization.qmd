@@ -1,17 +1,43 @@
+## Trực quan hoá: Brute-force Hamilton {.viz-slide}
 
-## Brute-force Hamilton
+```{=html}
+<div class="viz-legend">
+  <span><strong>Đầu vào:</strong> <code>['AAB', 'AAA', 'BBB', 'BBA', 'ABB']</code></span>
+  <span><span class="dot" style="background:#D95F18;"></span>Đường đi tốt nhất (<code>best_path</code>)</span>
+  <span><span class="dot" style="background:#1A62C4;"></span>Hoán vị / cạnh đang xét</span>
+  <span>Phím tắt: <code>Space</code> Chạy/Dừng · <code>← / →</code> Từng bước · <code>M</code> Chuyển hoán vị</span>
+</div>
+```
 
 ```{=html}
 {{< include /assets/04-visualization/brute.html >}}
 ```
 
-## Greedy
+## Trực quan hoá: Greedy co đỉnh (`ssp.py`) {.viz-slide}
+
+```{=html}
+<div class="viz-legend">
+  <span><strong>Đầu vào:</strong> <code>['AAA', 'AAB', 'ABB', 'BBB', 'BBA']</code></span>
+  <span><span class="dot" style="background:#D95F18;"></span>Cặp chồng lấp lớn nhất đang giữ</span>
+  <span><span class="dot" style="background:#157347;"></span>Cặp đang so khớp / gộp đỉnh</span>
+  <span>Phím tắt: <code>Space</code> Chạy/Dừng · <code>← / →</code> Từng bước</span>
+</div>
+```
 
 ```{=html}
 {{< include /assets/04-visualization/greedy.html >}}
 ```
 
-## Fast greedy
+## Trực quan hoá: Fast Greedy (`PGREEDY`) {.viz-slide}
+
+```{=html}
+<div class="viz-legend">
+  <span><strong>Đầu vào:</strong> <code>['AAA', 'AAB', 'ABB', 'BBB', 'BBA']</code> (<code>m = 1</code>)</span>
+  <span><span class="dot" style="background:#D95F18;"></span>Cạnh đã nối (<code>right</code>)</span>
+  <span><span class="dot" style="background:#1A62C4;"></span>Cạnh / đường đi đang xét</span>
+  <span><span class="dot" style="background:#B83232;"></span>Cạnh bị loại (rẽ nhánh / chu trình)</span>
+</div>
+```
 
 ```{=html}
 {{< include /assets/04-visualization/fast_greedy.html >}}

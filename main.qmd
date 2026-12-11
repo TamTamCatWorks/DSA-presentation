@@ -1,80 +1,111 @@
 ---
 title: "Shortest Common Superstring"
-subtitle: "and Its Applications"
-author: "Team 8"
-format: 
-  revealjs: 
+subtitle: "Mô hình bài toán, các thuật toán giải và ứng dụng trong lắp ráp hệ gene"
+author: "Nhóm 8"
+format:
+  revealjs:
     theme: [default, uet.scss]
     width: 1920
     height: 1080
     margin: 0
     center: false
     slide-level: 2
+    slide-number: c/t
+    code-line-numbers: true
+    incremental: false
+    transition: fade
+    transition-speed: fast
     embed-resources: true
-    include-in-header:
-      - text: |
-          <style>
-            .algo-box {
-              font-size: 0.85em;
-              border-top: 2.5px solid #222;
-              border-bottom: 2.5px solid #222;
-              background: #f8f9fa;
-              padding: 0.6em 0.9em;
-              margin: 0.5em 0;
-              line-height: 1.45;
-            }
-            .algo-box .algo-title {
-              border-bottom: 1.5px solid #222;
-              padding-bottom: 0.3em;
-              margin-bottom: 0.45em;
-              font-weight: bold;
-            }
-            .algo-box .algo-io {
-              border-bottom: 1px solid #bbb;
-              padding-bottom: 0.4em;
-              margin-bottom: 0.45em;
-            }
-            .algo-box ol {
-              margin: 0;
-              padding-left: 1.4em;
-            }
-            .algo-box ol ol {
-              list-style-type: none;
-              padding-left: 1.2em;
-              border-left: 1.5px solid #999;
-            }
-          </style>
   docx: default
 bibliography: references.bib
-
 ---
 
-# Ý tưởng bài toán
+## Nội dung trình bày
+
+::: {.lead}
+Lộ trình tiếp cận bài toán **Shortest Common Superstring (SCS)** từ cơ sở lý thuyết, cài đặt thuật toán đến ứng dụng thực nghiệm trong tin sinh học.
+:::
+
+```{=html}
+<div class="agenda-grid">
+  <div class="agenda-item">
+    <div class="agenda-no">01</div>
+    <div>
+      <div class="agenda-title">Đặt vấn đề &amp; Mô hình hoá</div>
+      <div class="agenda-desc">Định nghĩa SCS, hàm chồng lấp &psi;, điều kiện substring-free và đồ thị chồng lấp.</div>
+    </div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-no">02</div>
+    <div>
+      <div class="agenda-title">Minh hoạ từng bước (Hand-Trace)</div>
+      <div class="agenda-desc">Theo dõi trực quan Đường đi Hamilton, Greedy co đỉnh và các trường hợp lệch tối ưu.</div>
+    </div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-no">03</div>
+    <div>
+      <div class="agenda-title">Thuật toán &amp; Cài đặt Python</div>
+      <div class="agenda-desc">Từ NAIVE_GREEDY đến PGREEDY; đối chiếu Brute Hamilton, ssp.py và Fast Greedy.</div>
+    </div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-no">04</div>
+    <div>
+      <div class="agenda-title">Phân tích độ phức tạp</div>
+      <div class="agenda-desc">Đánh giá chặt chẽ thời gian (xấu nhất, trung bình), bộ nhớ phụ và biểu đồ tăng trưởng.</div>
+    </div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-no">05</div>
+    <div>
+      <div class="agenda-title">Trực quan hoá quá trình thực thi</div>
+      <div class="agenda-desc">Chạy từng dòng mã và quan sát biến đổi đồ thị trực tiếp cho cả ba thuật toán.</div>
+    </div>
+  </div>
+  <div class="agenda-item">
+    <div class="agenda-no">06</div>
+    <div>
+      <div class="agenda-title">Ứng dụng: Lắp ráp hệ gene</div>
+      <div class="agenda-desc">Cơ sở sinh học, giải trình tự DNA và thực nghiệm lắp ráp 1.867 đoạn đọc virus.</div>
+    </div>
+  </div>
+  <div class="agenda-item" style="grid-column: span 2; border-left-color: #D95F18; background: #FDF2EA;">
+    <div class="agenda-no">07</div>
+    <div>
+      <div class="agenda-title">Kết luận &amp; Tài liệu tham khảo</div>
+      <div class="agenda-desc">Tổng kết đánh đổi giữa tính tối ưu, cấu trúc dữ liệu và khả năng mở rộng thực tế.</div>
+    </div>
+  </div>
+</div>
+```
+
+# 01 · Đặt vấn đề & Mô hình hoá
 
 {{< include slides/01-problem-idea.qmd >}}
 
-# Hand-Trace
+# 02 · Minh hoạ từng bước (Hand-Trace)
 
 {{< include slides/02-hand-trace.qmd >}}
 
-# Các thuật toán SCS 
+# 03 · Thuật toán & Cài đặt Python
 
 {{< include slides/03_1-additional_def.qmd >}}
 
 {{< include slides/03-python-impl.qmd >}}
 
-# Độ phức tạp
+# 04 · Phân tích độ phức tạp
 
 {{< include slides/04-complexity.qmd >}}
 
-# Visualization
+# 05 · Trực quan hoá quá trình thực thi
 
 {{< include slides/05-visualization.qmd >}}
 
-# Ứng dụng 
+# 06 · Ứng dụng: Lắp ráp hệ gene
 
 {{< include slides/06-application.qmd >}}
 
-# Kết luận
+# 07 · Kết luận
 
 {{< include slides/07-conclusion.qmd >}}

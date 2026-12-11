@@ -1,89 +1,94 @@
-## Giới thiệu bài toán
+## Phát biểu bài toán SCS
 
-::: {style="font-size: 0.8em;"}
-Gọi $s_{1}$ và $s_{2}$ là hai xâu trên một bảng chữ cái hữu hạn $\Sigma$. Ta gọi $s_{2}$ là **superstring** (xâu mẹ) của $s_{1}$ khi $s_{1}$ là **substring** (xâu con) của $s_{2}$.
+:::: {.columns}
+::: {.column width="56%"}
+::: {.math-box}
+[Định nghĩa cơ bản]{.math-label}
 
-Bài toán **Shortest Common Superstring** được phát biểu như sau:
-
-- *Dữ liệu đầu vào*: Một tập xâu ký tự $S=\{s_{1}, \dots, s_{n}\}$
-- *Bài toán*: Tìm một xâu ký tự ngắn nhất là superstring của mọi xâu $s_{i} \in S$
-- *Dữ liệu đầu ra*: Xâu ký tự ngắn nhất là superstring của mọi xâu $s_{i} \in S$
+Cho hai xâu ký tự $s_1, s_2$ trên bảng chữ cái hữu hạn $\Sigma$.  
+Xâu $s_2$ được gọi là **xâu mẹ (superstring)** của $s_1$ nếu $s_1$ là **xâu con liên tiếp (substring)** của $s_2$.
 :::
 
-## Ví dụ bài toán
+::: {.card .card--navy style="height: auto;"}
+<div class="card-head">
+  <span>Bài toán Shortest Common Superstring (SCS)</span>
+  <span class="badge badge--navy">Tối ưu tổ hợp</span>
+</div>
 
+- **Đầu vào:** Tập gồm $n$ xâu ký tự $S = \{s_1, s_2, \dots, s_n\}$ trên bảng chữ cái $\Sigma$.
+- **Mục tiêu:** Tìm xâu $s^*$ có độ dài **ngắn nhất** sao cho mọi $s_i \in S$ đều là xâu con của $s^*$.
+- **Đầu ra:** Một xâu mẹ chung ngắn nhất $s^*$ của $S$.
+:::
+:::
+
+::: {.column width="44%"}
+::: {.svg-frame style="padding: 20px 22px;"}
 ```{=html}
-<style>
-.reveal table.scs-grid {
-  width: auto;
-  margin: 22px auto 0 !important;
-  border-collapse: collapse;
-  border: 2px solid #9db5de;
-  font-family: Consolas, "Source Code Pro", monospace;
-}
-.reveal table.scs-grid th,
-.reveal table.scs-grid td {
-  width: 56px;
-  min-width: 56px;
-  height: 46px;
-  padding: 0;
-  text-align: center;
-  vertical-align: middle;
-  border: 1.5px solid #9db5de;
-  font-size: 25px;
-  font-weight: 700;
-}
-.reveal table.scs-grid thead th {
-  height: 32px;
-  background: #edf4ff;
-  color: #4a74b5;
-  font-size: 16px;
-  font-family: "Open Sans", sans-serif;
-}
-.reveal table.scs-grid th.row-lbl {
-  width: 175px;
-  min-width: 175px;
-  padding: 0 14px;
-  text-align: right;
-  background: #f5f9ff;
-  color: #004AAD;
-  font-size: 21px;
-}
-.reveal table.scs-grid thead th.row-lbl {
-  background: #edf4ff;
-  color: #004AAD;
-  font-size: 17px;
-}
-.reveal table.scs-grid td.empty {
-  background: #ffffff;
-}
-.reveal table.scs-grid td.ch {
-  background: #eef4fc;
-  color: #004AAD;
-}
-.reveal table.scs-grid td.ov {
-  background: #cfe2ff;
-  color: #003580;
-}
-.reveal table.scs-grid tr.res-row th.row-lbl,
-.reveal table.scs-grid tr.res-row td {
-  height: 52px;
-  border-top: 3.5px solid #004AAD;
-  background: #004AAD;
-  color: #ffffff;
-  border-color: #4d82ca;
-  border-top-color: #004AAD;
-}
-.reveal table.scs-grid tr.res-row th.row-lbl {
-  font-family: "Open Sans", sans-serif;
-  font-size: 20px;
-}
-</style>
-```
+<svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa chồng lấp tạo xâu mẹ ngắn nhất">
+  <rect x="0" y="0" width="540" height="390" fill="#FFFFFF"/>
+  <text x="16" y="28" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">TƯ TƯỞNG CỐT LÕI: TẬN DỤNG PHẦN CHỒNG LẤP</text>
+  <line x1="16" y1="40" x2="524" y2="40" stroke="#CBD8EA" stroke-width="1.5"/>
 
-::: {style="font-size: 0.78em;"}
-**Đầu vào:** $S = \{\texttt{egiach},\ \texttt{bfgiak},\ \texttt{hfdegi},\ \texttt{iakhfdd},\ \texttt{fgiakh}\}$  
-**Lời giải:** xâu `bfgiakhfddhfdegiach`, độ dài **19** ($31 - 12$ ký tự chồng lấp).
+  <!-- s1 -->
+  <text x="16" y="88" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#5E738B">s₁</text>
+  <rect x="64" y="64" width="144" height="38" rx="3" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <rect x="208" y="64" width="76" height="38" rx="2" fill="#FDF2EA" stroke="#D95F18" stroke-width="1.8"/>
+  <text x="136" y="89" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#0B1F3A">A T G C</text>
+  <text x="246" y="89" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#B54B0E">T A</text>
+
+  <!-- s2 -->
+  <text x="16" y="148" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#5E738B">s₂</text>
+  <rect x="208" y="124" width="76" height="38" rx="2" fill="#FDF2EA" stroke="#D95F18" stroke-width="1.8"/>
+  <rect x="284" y="124" width="76" height="38" rx="2" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <rect x="360" y="124" width="76" height="38" rx="2" fill="#FDF2EA" stroke="#D95F18" stroke-width="1.8"/>
+  <text x="246" y="149" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#B54B0E">T A</text>
+  <text x="322" y="149" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#0B1F3A">C G</text>
+  <text x="398" y="149" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#B54B0E">G T</text>
+
+  <!-- s3 -->
+  <text x="16" y="208" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#5E738B">s₃</text>
+  <rect x="360" y="184" width="76" height="38" rx="2" fill="#FDF2EA" stroke="#D95F18" stroke-width="1.8"/>
+  <rect x="436" y="184" width="82" height="38" rx="3" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <text x="398" y="209" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#B54B0E">G T</text>
+  <text x="477" y="209" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="700" fill="#0B1F3A">C A</text>
+
+  <!-- dashed alignment guides -->
+  <line x1="208" y1="102" x2="208" y2="254" stroke="#D95F18" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="284" y1="102" x2="284" y2="254" stroke="#D95F18" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="360" y1="162" x2="360" y2="254" stroke="#D95F18" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="436" y1="162" x2="436" y2="254" stroke="#D95F18" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- superstring result -->
+  <line x1="16" y1="248" x2="524" y2="248" stroke="#0B1F3A" stroke-width="2"/>
+  <text x="16" y="294" font-family="Open Sans, sans-serif" font-size="17" font-weight="700" fill="#0B1F3A">s*</text>
+  <rect x="64" y="266" width="454" height="44" rx="3" fill="#0B1F3A"/>
+  <rect x="208" y="266" width="76" height="44" fill="#D95F18"/>
+  <rect x="360" y="266" width="76" height="44" fill="#D95F18"/>
+  <text x="136" y="295" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">A T G C</text>
+  <text x="246" y="295" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">T A</text>
+  <text x="322" y="295" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">C G</text>
+  <text x="398" y="295" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">G T</text>
+  <text x="477" y="295" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">C A</text>
+
+  <!-- legend -->
+  <rect x="16" y="334" width="508" height="42" rx="3" fill="#F4F7FC" stroke="#CBD8EA" stroke-width="1"/>
+  <text x="270" y="360" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="15.5" font-weight="600" fill="#142F54">
+    Tối thiểu hoá độ dài |s*|  ⟺  Tối đa hoá tổng ký tự chồng lấp
+  </text>
+</svg>
+```
+:::
+:::
+::::
+
+::: {.note-bar .note-bar--accent}
+**Điểm mấu chốt:** Ghép nối trực tiếp tốn tổng độ dài $M = \sum_{i=1}^{n}|s_i|$; mỗi ký tự chồng lấp hợp lệ giữa hai xâu kề nhau giúp tiết kiệm đúng **1 ký tự** trong xâu mẹ kết quả.
+:::
+
+## Ví dụ trực quan bài toán SCS
+
+::: {.lead style="margin-bottom: 10px;"}
+**Đầu vào:** $S = \{\text{egiach},\ \text{bfgiak},\ \text{hfdegi},\ \text{iakhfdd},\ \text{fgiakh}\}$ · **SCS tối ưu:** `bfgiakhfddhfdegiach`
 :::
 
 ```{=html}
@@ -116,114 +121,291 @@ Bài toán **Shortest Common Superstring** được phát biểu như sau:
       <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="ov">e</td><td class="ov">g</td><td class="ov">i</td><td class="ch">a</td><td class="ch">c</td><td class="ch">h</td>
     </tr>
     <tr class="res-row">
-      <th class="row-lbl">Kết quả (19)</th>
+      <th class="row-lbl">SCS tối ưu (19)</th>
       <td>b</td><td>f</td><td>g</td><td>i</td><td>a</td><td>k</td><td>h</td><td>f</td><td>d</td><td>d</td><td>h</td><td>f</td><td>d</td><td>e</td><td>g</td><td>i</td><td>a</td><td>c</td><td>h</td>
     </tr>
   </tbody>
 </table>
+
+<div class="kpi-strip">
+  <div class="kpi-card">
+    <span class="kpi-num">5</span>
+    <span class="kpi-lbl">Số xâu đầu vào (n)</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-num">31</span>
+    <span class="kpi-lbl">Tổng độ dài ban đầu (M)</span>
+  </div>
+  <div class="kpi-card kpi-card--accent">
+    <span class="kpi-num">12</span>
+    <span class="kpi-lbl">Tổng chồng lấp (5 + 4 + 0 + 3)</span>
+  </div>
+  <div class="kpi-card" style="border-left-color: #0B1F3A;">
+    <span class="kpi-num">19</span>
+    <span class="kpi-lbl">Độ dài SCS tối ưu (31 − 12)</span>
+  </div>
+</div>
 ```
 
 ## Độ dài chồng lấp và phép gộp
 
-::: {style="font-size: 0.75em;"}
-SCS có thể được mô hình hóa thành bài toán tìm đường đi Hamilton trên **đồ thị chồng lấp**. Để mô tả đồ thị này ta cần một số định nghĩa.
+:::: {.grid-2 style="margin-bottom: 18px;"}
+::: {.math-box style="margin-bottom: 0;"}
+[Hàm độ dài chồng lấp $\psi(s_1, s_2)$]{.math-label}
 
-### Hàm độ dài chồng lấp
-
-Với $s_{1} = a_{1},\dots, a_{r}$ và $s_{2}=b_{1},\dots, b_{s}$:
-
-$$
-\psi(s_{1}, s_{2}) = \max\{0 \leq k \leq \min(r, s) \mid a_{r-k+i} = b_{i},\ \forall\, 1\leq i\leq k\}
-$$
-
-### Phép gộp
-
-Nếu $\psi(s_{1},s_{2})=k$:
+Với $s_1 = a_1\dots a_r$ và $s_2 = b_1\dots b_s$, độ dài hậu tố dài nhất của $s_1$ trùng với tiền tố của $s_2$ là:
 
 $$
-s_{1} \circ s_{2} = a_{1},\dots, a_{r},\ b_{k+1},\dots, b_{s}
+\psi(s_1, s_2) = \max\bigl\{0 \le k \le \min(r, s) \;\big|\; a_{r-k+i} = b_i,\ \forall\, 1 \le i \le k\bigr\}
 $$
 :::
 
+::: {.math-box style="margin-bottom: 0; border-left-color: #004AAD;"}
+[Phép gộp $s_1 \circ s_2$]{.math-label}
 
-## Ví dụ
+Nếu $\psi(s_1, s_2) = k$, xâu thu được sau khi gộp $s_1$ và $s_2$ là:
 
-Với $s_{1}=ABAA$, $s_{2} = AAAB$, ta có bảng giá trị cho k: 
+$$
+s_1 \circ s_2 = a_1\dots a_r\,b_{k+1}\dots b_s, \qquad |s_1 \circ s_2| = |s_1| + |s_2| - k
+$$
+:::
+::::
 
-| $k$ | $a_{4-k+i}$   | $b_{i}$     |
-| --- | ------------- | ----------- |
-| 1   | $\{A\}$       | $\{A\}$     |
-| 2   | $\{A, A\}$    | $\{A,A\}$   |
-| 3   | $\{B, A, A\}$ | $\{A,A,A\}$ |
-| 4   | $\{A,B,A,A\}$   | $\{A,A,A,B\}$            |
+:::: {.columns}
+::: {.column width="54%"}
+**Ví dụ đối chiếu:** Cho $s_1 = \text{ABAA}$ ($r = 4$) và $s_2 = \text{AAAB}$ ($s = 4$).
 
-Dễ dàng nhận thấy từ $k=3$ trở đi, $a_{4-k+i} \neq b_{i}$, vậy $\{k \geq 0 \mid a_{r-k+i} = b_{i},\ \forall\, 1\leq i\leq k\} = \{0, 1, 2\}$ và $\psi(s_{1},s_{2})=2$
+| $k$ | Hậu tố $s_1[r{-}k{+}1..r]$ | Tiền tố $s_2[1..k]$ | Kết quả |
+|:--:|:--:|:--:|:--:|
+| `1` | `A` | `A` | [Khớp ✓]{.t-ok} |
+| `2` | **`AA`** | **`AA`** | [**Khớp tối đa ✓**]{.t-accent} |
+| `3` | `BAA` | `AAA` | [Không khớp ✗]{.t-bad} |
+| `4` | `ABAA` | `AAAB` | [Không khớp ✗]{.t-bad} |
+:::
 
-Do đó $s_{1} \circ s_{2} = ABAAAB$
+::: {.column width="46%"}
+::: {.svg-frame style="padding: 18px 20px;"}
+```{=html}
+<svg viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phép gộp ABAA và AAAB với chồng lấp độ dài 2">
+  <rect width="500" height="250" fill="#FFFFFF"/>
+  <text x="14" y="24" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#0B1F3A">MINH HOẠ PHÉP GỘP (k = 2)</text>
 
-## Đồ thị chồng lấp
+  <!-- s1 = ABAA -->
+  <text x="14" y="76" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#5E738B">s₁</text>
+  <rect x="64" y="48" width="54" height="42" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <rect x="118" y="48" width="54" height="42" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <rect x="172" y="48" width="54" height="42" fill="#FDF2EA" stroke="#D95F18" stroke-width="2"/>
+  <rect x="226" y="48" width="54" height="42" fill="#FDF2EA" stroke="#D95F18" stroke-width="2"/>
+  <text x="91" y="76" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#0B1F3A">A</text>
+  <text x="145" y="76" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#0B1F3A">B</text>
+  <text x="199" y="76" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#B54B0E">A</text>
+  <text x="253" y="76" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#B54B0E">A</text>
 
-Đồ thị chồng lấp là đồ thị có hướng, có trọng số $(V,E)$, với:
+  <!-- s2 = AAAB -->
+  <text x="14" y="132" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#5E738B">s₂</text>
+  <rect x="172" y="104" width="54" height="42" fill="#FDF2EA" stroke="#D95F18" stroke-width="2"/>
+  <rect x="226" y="104" width="54" height="42" fill="#FDF2EA" stroke="#D95F18" stroke-width="2"/>
+  <rect x="280" y="104" width="54" height="42" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <rect x="334" y="104" width="54" height="42" fill="#E8F0FA" stroke="#004AAD" stroke-width="1.5"/>
+  <text x="199" y="132" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#B54B0E">A</text>
+  <text x="253" y="132" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#B54B0E">A</text>
+  <text x="307" y="132" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#0B1F3A">A</text>
+  <text x="361" y="132" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#0B1F3A">B</text>
+
+  <!-- result -->
+  <line x1="14" y1="162" x2="486" y2="162" stroke="#0B1F3A" stroke-width="1.5"/>
+  <text x="14" y="204" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#0B1F3A">s₁∘s₂</text>
+  <rect x="64" y="176" width="324" height="44" rx="2" fill="#0B1F3A"/>
+  <rect x="172" y="176" width="108" height="44" fill="#D95F18"/>
+  <text x="91" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="145" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">B</text>
+  <text x="199" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="253" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="307" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">A</text>
+  <text x="361" y="205" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">B</text>
+
+  <text x="442" y="204" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="17" font-weight="700" fill="#D95F18">ψ = 2</text>
+  <text x="250" y="242" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Lưu ý: chồng lấp không đối xứng — nói chung ψ(s₁, s₂) ≠ ψ(s₂, s₁)</text>
+</svg>
+```
+:::
+:::
+::::
+
+## Mô hình hoá thành Đồ thị chồng lấp
+
+:::: {.columns}
+::: {.column width="45%"}
+::: {.card .card--soft style="height: auto; margin-bottom: 16px;"}
+**Điều kiện chuẩn hoá (*substring-free*):**  
+Loại bỏ các xâu trùng và mọi xâu $s_i$ nằm trọn trong $s_j$ ($i \neq j$). Khi đó mọi lời giải tối ưu đều ứng với một thứ tự duyệt các đỉnh.
+:::
+
+::: {.math-box style="margin-bottom: 16px;"}
+[Đồ thị chồng lấp $G = (V, E, w)$]{.math-label}
+
+Đồ thị có hướng, đầy đủ và có trọng số cạnh:
 
 $$
 \begin{aligned}
-V &= \{u_{1}, \dots, u_{n}\} \\
-E &= \{(u_{i}, u_{j}) \in V \times V \mid i \neq j\} \\
-l(u_{i},u_{j}) &= \psi(s_{i}, s_{j}) \quad 1\leq i,j\leq n,\ i \neq j
+V &= \{u_1, \dots, u_n\} \\
+E &= \{(u_i, u_j) \in V \times V \mid i \neq j\} \\
+w(u_i, u_j) &= \psi(s_i, s_j)
 \end{aligned}
 $$
+:::
 
-## Ví dụ đồ thị chồng lấp
+::: {.note-bar .note-bar--accent style="margin-top: 0;"}
+**Tương đương bài toán:** Với hoán vị $P = (p_1, \dots, p_n)$:
+$$\phi(P) = \sum_{i=1}^{n}|s_i| - \sum_{i=1}^{n-1}\psi(s_{p_i}, s_{p_{i+1}})$$
+Tìm SCS $\iff$ Tìm **đường đi Hamilton có tổng trọng số lớn nhất**.
+:::
+:::
 
-![](/assets/01-problem-idea/2.png){.r-stretch fig-align="center"}
+::: {.column width="55%"}
+::: {.svg-frame style="padding: 16px;"}
+```{=html}
+<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị chồng lấp của tập 5 xâu ví dụ với đường đi tối ưu được tô nổi bật">
+  <defs>
+    <marker id="m-s1-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#7D96B8"/>
+    </marker>
+    <marker id="m-s1-ora" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M0 1L9 5L0 9z" fill="#D95F18"/>
+    </marker>
+  </defs>
 
-## Phương pháp duyệt toàn bộ 
+  <rect width="760" height="560" fill="#FFFFFF"/>
+  <text x="20" y="28" font-family="Open Sans, sans-serif" font-size="16" font-weight="700" fill="#0B1F3A">ĐỒ THỊ CHỒNG LẤP (CẠNH TRỌNG SỐ &gt; 0) &amp; ĐƯỜNG ĐI TỐI ƯU</text>
+  <line x1="20" y1="40" x2="740" y2="40" stroke="#CBD8EA" stroke-width="1.5"/>
 
-SCS là bài toán NP-hard [@gallant1980]. Các phương pháp khác nhau đã được đề xuất để giải bài toán trên. Trong đó có thể kể đến thuật toán duyệt toàn bộ sau đây: 
+  <!-- Non-optimal positive edges -->
+  <!-- bfgiak(380,104) -> iakhfdd(185,442) w=3 -->
+  <path d="M 352 134 L 222 406" fill="none" stroke="#8FA7C7" stroke-width="2" marker-end="url(#m-s1-gray)"/>
+  <rect x="271" y="248" width="28" height="24" rx="3" fill="#F4F7FC" stroke="#94B0D8"/>
+  <text x="285" y="265" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#33465C">3</text>
+
+  <!-- fgiakh(120,255) -> hfdegi(565,442) w=1 -->
+  <path d="M 192 284 L 496 420" fill="none" stroke="#8FA7C7" stroke-width="1.8" marker-end="url(#m-s1-gray)"/>
+  <rect x="330" y="338" width="28" height="24" rx="3" fill="#F4F7FC" stroke="#94B0D8"/>
+  <text x="344" y="355" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#33465C">1</text>
+
+  <!-- hfdegi(565,442) -> iakhfdd(185,442) w=1 (upper arc) -->
+  <path d="M 490 426 Q 375 390 264 426" fill="none" stroke="#8FA7C7" stroke-width="1.8" marker-end="url(#m-s1-gray)"/>
+  <rect x="361" y="394" width="28" height="24" rx="3" fill="#F4F7FC" stroke="#94B0D8"/>
+  <text x="375" y="411" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#33465C">1</text>
+
+  <!-- egiach(640,255) -> hfdegi(565,442) w=1 (inner left curve) -->
+  <path d="M 612 286 Q 565 348 564 406" fill="none" stroke="#8FA7C7" stroke-width="1.8" marker-end="url(#m-s1-gray)"/>
+  <rect x="556" y="332" width="28" height="24" rx="3" fill="#F4F7FC" stroke="#94B0D8"/>
+  <text x="570" y="349" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#33465C">1</text>
+
+  <!-- OPTIMAL HAMILTONIAN PATH (Orange) -->
+  <!-- 1: bfgiak(380,104) -> fgiakh(120,255) w=5 -->
+  <path d="M 304 116 Q 190 144 134 218" fill="none" stroke="#D95F18" stroke-width="3.5" marker-end="url(#m-s1-ora)"/>
+  <rect x="190" y="138" width="32" height="26" rx="3" fill="#D95F18"/>
+  <text x="206" y="156" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">5</text>
+
+  <!-- 2: fgiakh(120,255) -> iakhfdd(185,442) w=4 -->
+  <path d="M 110 286 Q 108 370 154 416" fill="none" stroke="#D95F18" stroke-width="3.5" marker-end="url(#m-s1-ora)"/>
+  <rect x="96" y="342" width="32" height="26" rx="3" fill="#D95F18"/>
+  <text x="112" y="360" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">4</text>
+
+  <!-- 3: iakhfdd(185,442) -> hfdegi(565,442) w=0 (dashed optimal bridge) -->
+  <path d="M 264 462 Q 375 496 488 462" fill="none" stroke="#D95F18" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#m-s1-ora)"/>
+  <rect x="357" y="468" width="36" height="24" rx="3" fill="#FDF2EA" stroke="#D95F18" stroke-width="1.5"/>
+  <text x="375" y="485" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14" font-weight="700" fill="#B54B0E">0</text>
+
+  <!-- 4: hfdegi(565,442) -> egiach(640,255) w=3 (outer right curve) -->
+  <path d="M 604 412 Q 652 356 650 292" fill="none" stroke="#D95F18" stroke-width="3.5" marker-end="url(#m-s1-ora)"/>
+  <rect x="636" y="342" width="32" height="26" rx="3" fill="#D95F18"/>
+  <text x="652" y="360" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">3</text>
+
+  <!-- NODES -->
+  <!-- bfgiak (idx 1) -->
+  <g transform="translate(305,74)">
+    <rect width="150" height="60" rx="3" fill="#0B1F3A"/>
+    <text x="75" y="21" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#9EC5F8">[idx:1] · Bắt đầu</text>
+    <text x="75" y="45" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">bfgiak</text>
+  </g>
+  <!-- fgiakh (idx 4) -->
+  <g transform="translate(45,224)">
+    <rect width="150" height="60" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="2.5"/>
+    <text x="75" y="21" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#5E738B">[idx:4]</text>
+    <text x="75" y="45" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="20" font-weight="700" fill="#0B1F3A">fgiakh</text>
+  </g>
+  <!-- iakhfdd (idx 3) -->
+  <g transform="translate(110,412)">
+    <rect width="152" height="60" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="2.5"/>
+    <text x="76" y="21" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#5E738B">[idx:3]</text>
+    <text x="76" y="45" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="20" font-weight="700" fill="#0B1F3A">iakhfdd</text>
+  </g>
+  <!-- hfdegi (idx 2) -->
+  <g transform="translate(490,412)">
+    <rect width="150" height="60" rx="3" fill="#FFFFFF" stroke="#004AAD" stroke-width="2.5"/>
+    <text x="75" y="21" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#5E738B">[idx:2]</text>
+    <text x="75" y="45" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="20" font-weight="700" fill="#0B1F3A">hfdegi</text>
+  </g>
+  <!-- egiach (idx 0) -->
+  <g transform="translate(565,224)">
+    <rect width="150" height="60" rx="3" fill="#FFFFFF" stroke="#D95F18" stroke-width="2.5"/>
+    <text x="75" y="21" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" fill="#B54B0E">[idx:0] · Kết thúc</text>
+    <text x="75" y="45" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="20" font-weight="700" fill="#0B1F3A">egiach</text>
+  </g>
+
+  <!-- Legend bar -->
+  <rect x="20" y="514" width="720" height="36" rx="3" fill="#F4F7FC" stroke="#CBD8EA"/>
+  <line x1="36" y1="532" x2="66" y2="532" stroke="#D95F18" stroke-width="3.5"/>
+  <text x="76" y="537" font-family="Open Sans, sans-serif" font-size="14" font-weight="600" fill="#0B1F3A">Đường đi tối ưu: 5 + 4 + 0 + 3 = 12 (độ dài 19)</text>
+  <line x1="470" y1="532" x2="500" y2="532" stroke="#8FA7C7" stroke-width="2"/>
+  <text x="510" y="537" font-family="Open Sans, sans-serif" font-size="14" fill="#5E738B">Cạnh chồng lấp khác (&gt; 0)</text>
+</svg>
+```
+:::
+:::
+::::
+
+## Hai hướng tiếp cận: Chính xác và Tham lam
+
+::: {.lead}
+Bài toán SCS thuộc lớp **NP-hard** [@gallant1980] — vì vậy cần cân bằng giữa **độ chính xác tuyệt đối** và **khả năng mở rộng** cho tập dữ liệu lớn.
+:::
+
+:::: {.grid-2}
+::: {.algo-box}
+::: {.algo-title}
+Thuật toán 1: Duyệt toàn bộ (Brute-force Hamilton)
+:::
+::: {.algo-io}
+- **Đầu vào:** Tập *substring-free* $S = \{s_1, \dots, s_n\}$
+- **Đầu ra:** Xâu mẹ chung ngắn nhất $s^*$
+:::
+::: {.algo-body}
+1. Khởi tạo đường đi tối ưu $P^*$ với $\phi(P^*) = +\infty$.
+2. Với mỗi hoán vị $P = (p_1, \dots, p_n)$ trong $n!$ hoán vị của $\{1, \dots, n\}$:
+   - Tính $\phi(P) = \sum_{i=1}^{n}|s_i| - \sum_{i=1}^{n-1}\psi(s_{p_i}, s_{p_{i+1}})$.
+   - Nếu $\phi(P) < \phi(P^*)$ thì cập nhật $P^* \leftarrow P$.
+3. Trả về xâu $s_{p^*_1} \circ s_{p^*_2} \circ \dots \circ s_{p^*_n}$.
+:::
+:::
 
 ::: {.algo-box}
 ::: {.algo-title}
-Thuật toán 1: Duyệt toàn bộ tìm SCS
+Thuật toán 2: Chiến lược tham lam (`GREEDY`)
 :::
-
 ::: {.algo-io}
-- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
-- *Yêu cầu:* Tìm SCS cho $S$
+- **Đầu vào:** Tập *substring-free* $S = \{s_1, \dots, s_n\}$
+- **Đầu ra:** Một xâu mẹ chung (gần đúng, **không** bảo đảm ngắn nhất)
 :::
-
-- Gọi $P^*$ là đường đi tốt nhất tại thời điểm hiện tại, ban đầu $\phi(P^*) = +\infty$
-- Duyệt toàn bộ $n!$ hoán vị $P = (p_{1}, \dots, p_{n})$ của $\{1, \dots, n\}$, với mỗi hoán vị:
-	- Tính $\phi(P) = |s_{p_{1}} \circ s_{p_{2}} \circ \dots \circ s_{p_{n}}|$
-	- Nếu $\phi(P) < \phi(P^*)$, cập nhật đường đi tốt nhất $P^* \leftarrow P$
-- Xâu $s_{p^*_{1}} \circ \dots \circ s_{p^*_{n}}$ ứng với $P^*$ là SCS
-:::
-
-## Thuật toán gần đúng 
-
-::: {style="font-size: 0.8em;"}
-- Thuật toán duyệt toàn bộ để giải SCS có độ phức tạp lớn và chỉ có thể sử dụng để xây dựng xâu mẹ từ tối đa vài chục xâu con. Vì vậy, cần phải áp dụng những phương pháp gần đúng để tìm superstring cho các tập dữ liệu có kích thước lớn.
-- Một trong các thuật toán gần đúng được nghiên cứu rộng rãi là thuật toán sử dụng phương pháp tham lam $GREEDY$: 
-
-::: {.algo-box}
-::: {.algo-title}
-Thuật toán 2: Thuật toán tham lam $GREEDY$
-:::
-
-::: {.algo-io}
-- *Dữ liệu đầu vào:* Tập gồm $n$ xâu ký tự $S = \{s_1, \dots, s_n\}$
-- *Yêu cầu:* Tìm SCS cho $S$
-:::
-
-- Lặp lại các bước sau cho đến khi $S$ chỉ còn một xâu duy nhất:
-	- Bước một: Tìm một cặp xâu $s_{1},s_{2} \in S$ sao cho $\psi(s_{1},s_{2})$ là lớn nhất.
-	- Bước hai: Thay thế $s_{1},s_{2}$ bằng $s_{1} \circ s_{2}$ trong $S$
--  Xâu duy nhất còn lại là một superstring của $S$ (gần đúng, **không** bảo đảm ngắn nhất)
+::: {.algo-body}
+1. Lặp lại cho đến khi $S$ chỉ còn một xâu duy nhất:
+   - **Bước 1:** Tìm cặp $(s_1, s_2) \in S$ ($s_1 \neq s_2$) có $\psi(s_1, s_2)$ lớn nhất.
+   - **Bước 2:** Thay thế $s_1, s_2$ trong $S$ bằng xâu gộp $s_1 \circ s_2$.
+2. Trả về xâu duy nhất còn lại trong $S$.
 :::
 :::
+::::
 
-## Các thuật toán $GREEDY$
-
-- Dù ý tưởng của thuật toán $GREEDY$ là đơn giản, nhưng tùy theo cách cài đặt mà độ phức tạp của thuật toán có thể sẽ rất khác nhau. Trong bài trình bày này, nhóm mình sẽ trình bày thuật toán vét cạn và hai biến thể của $GREEDY$: $NAIVE\_GREEDY$ và $PGREEDY$
-  - Thuật toán vét cạn là thuật toán 1 được trình bày như trên
-	- $NAIVE\_GREEDY$ là biến thể đơn giản nhất của $GREEDY$, nhưng cũng là biến thể yếu nhất.
-	- $PGREEDY$ cải thiện $NAIVE\_GREEDY$ qua Union-Find và Hash table.
+::: {.note-bar}
+**Lộ trình các phần tiếp theo:** Minh hoạ từng bước hai chiến lược trên cùng bài toán mẫu, sau đó phân tích ba hiện thực Python: **Brute Hamilton** (chính xác), **`NAIVE_GREEDY`** (`ssp.py`) và **`PGREEDY` / Fast Greedy** (`fast_greedy.py`, dùng Bảng băm + Union-Find).
+:::
