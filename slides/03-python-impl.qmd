@@ -20,6 +20,7 @@ Ba chương trình trong thư mục `code/` hiện thực cùng mô hình **đ�
 </div>
 
 - **CTDL:** Mảng chuỗi tĩnh + ma trận kề `overlap_matrix[n][n]` + iterator `permutations`.
+- **Độ phức tạp:** Thời gian [$O(n^2\ell^2 + n!\cdot n)$]{.cx-w}; bộ nhớ phụ [$O(n^2 + n\ell)$]{.cx-s}.
 - **Vai trò:** Tìm nghiệm tối ưu toàn cục làm chuẩn đối chiếu cho $n$ nhỏ.
 :::
 
@@ -38,6 +39,7 @@ Ba chương trình trong thư mục `code/` hiện thực cùng mô hình **đ�
 </div>
 
 - **CTDL:** Biến đổi tại chỗ trên mảng `arr`, co đỉnh trực tiếp $O(1)$ bằng tráo phần tử cuối.
+- **Độ phức tạp:** Thời gian [$\Theta(n^3\ell^2)$]{.cx-w}; bộ nhớ phụ [$O(n\ell)$]{.cx-s}.
 - **Vai trò:** Hiện thực `NAIVE_GREEDY` trực quan, dùng trong widget minh hoạ ở Phần 5.
 :::
 
@@ -57,9 +59,14 @@ Ba chương trình trong thư mục `code/` hiện thực cùng mô hình **đ�
 </div>
 
 - **CTDL:** Bảng băm tiền tố `prefix_idx` + mảng cạnh `edges` + liên kết `left`/`right` + Union-Find `parent`.
+- **Độ phức tạp:** TB [$O(n\ell^2 + E\log E)$]{.cx-a}; bộ nhớ phụ [$O(n\ell + E)$]{.cx-s}.
 - **Vai trò:** Lắp ráp hàng nghìn đoạn đọc DNA thực tế (FASTQ).
 :::
 ::::
+
+::: {.foot-note}
+Ký hiệu nhanh: $n$ số xâu · $\ell$ độ dài xâu dài nhất · $\sigma = |\Sigma|$ · $m$ ngưỡng `min_overlap` · $E$ số cạnh · $k$ số contig *(chứng minh chi tiết ở Phần 4)*.
+:::
 
 ::: {.notes}
 Nhóm trình bày ba chương trình Python tương ứng với ba tiếp cận: hamilton_bruteforce_superstring.py cho nghiệm tối ưu toàn cục, ssp.py minh hoạ trực quan NAIVE_GREEDY co đỉnh tại chỗ, và fast_greedy.py cài đặt PGREEDY tăng tốc bằng bảng băm tiền tố và Union-Find để xử lý dữ liệu DNA thực tế.
@@ -84,6 +91,10 @@ def remove_substrings(strings: List[str]) -> List[str]:
 ```
 :::
 
+::: {.cx-line}
+`remove_substrings`: [Xấu nhất $O(n^2\ell^2)$]{.cx-w} · [TB $O(n^2\ell)$]{.cx-a} · [Bộ nhớ $O(n)$]{.cx-s} *(khử trùng `dict.fromkeys`: [$O(n\ell)$]{.cx-a})*
+:::
+
 ::: {.code-panel}
 ```{.python startFrom="24"}
 def calculate_overlap(left_str: str, right_str: str) -> int:
@@ -96,6 +107,10 @@ def calculate_overlap(left_str: str, right_str: str) -> int:
             return len(left_str) - start_idx
         start_idx += 1
 ```
+:::
+
+::: {.cx-line}
+`calculate_overlap` *(1 cặp)*: [Xấu nhất $O(\ell^2)$]{.cx-w} · [TB $O(\ell^2/\sigma)$]{.cx-a} · [Bộ nhớ $O(\ell)$]{.cx-s}
 :::
 :::
 
@@ -162,14 +177,18 @@ def brute_hamilton(strings: List[str]) -> str:
     return result_superstring
 ```
 :::
+
+::: {.cx-line}
+Tổng `brute_hamilton()`: [Xấu nhất $O(n^2\ell^2 + n!\cdot n)$]{.cx-w} · [TB $O(n^2\ell^2/\sigma + n!\cdot n)$]{.cx-a} · [Bộ nhớ $O(n^2 + n\ell)$]{.cx-s}
+:::
 :::
 
 ::: {.column width="44%"}
 **Tách thành 3 pha độc lập để giảm hằng số thực thi:**
 
-1. **Pha 1 — Tiền tính `overlap_matrix`:** Số hóa đồ thị thành ma trận kề $n \times n$, chỉ gọi `calculate_overlap` đúng $n(n - 1)$ lần (`20` lần với $n = 5$).
-2. **Pha 2 — Duyệt `permutations(range(n))`:** Cộng trọng số bằng tra bảng $O(1)$; khởi tạo `max_overlap_weight = -1` để an toàn ngay cả khi mọi cạnh bằng `0`.
-3. **Pha 3 — Ghép chuỗi đúng 1 lần:** Nối phần đuôi không trùng dọc theo `best_path`.
+1. **Pha 1 — Tiền tính `overlap_matrix`** ([Xấu nhất $O(n^2\ell^2)$]{.cx-w}, [TB $O(n^2\ell^2/\sigma)$]{.cx-a}, [RAM $O(n^2)$]{.cx-s}): Số hóa đồ thị thành ma trận kề $n \times n$, gọi `calculate_overlap` đúng $n(n - 1)$ lần (`20` lần với $n = 5$).
+2. **Pha 2 — Duyệt `permutations(range(n))`** ([$\Theta(n!\cdot n)$]{.cx-w}, [RAM $O(n)$]{.cx-s}): Tra bảng $O(1)$ qua iterator sinh lười; khởi tạo `max_overlap_weight = -1` để an toàn khi mọi cạnh bằng `0`.
+3. **Pha 3 — Ghép chuỗi đúng 1 lần** ([$O(n\ell)$]{.cx-a}): Nối phần đuôi không trùng dọc theo `best_path`.
 
 ```{=html}
 <table class="mat-table" style="font-size: 18px; margin-top: 12px;">
@@ -224,7 +243,11 @@ def greedy(arr: list[str]) -> str:
 ```
 :::
 
-::: {.foot-note}
+::: {.cx-line}
+Tổng `greedy()`: [Mọi TH $\Theta(n^3\ell^2)$]{.cx-w} *($n - 1$ vòng, $\approx n^3/6$ cặp)* · [Bộ nhớ $O(n\ell)$]{.cx-s} *(tại chỗ)*
+:::
+
+::: {.foot-note style="margin-top: 6px;"}
 Nguồn tham khảo: `ssp.py` (Eddy Jansson, MIT License) — dùng trực tiếp cho widget minh hoạ **Greedy** ở Phần 5.
 :::
 :::
@@ -247,6 +270,10 @@ Nguồn tham khảo: `ssp.py` (Eddy Jansson, MIT License) — dùng trực tiế
         if str1[:i] == str2[len2 - i:]:
             max_j = i
 ```
+:::
+
+::: {.cx-line style="margin-bottom: 10px;"}
+`find_max_overlap` *(1 cặp)*: [Mọi TH $\Theta(\ell^2)$]{.cx-w} *(cắt 4 lát/bước, không dừng sớm)* · [RAM $O(\ell)$]{.cx-s}
 :::
 
 **2. Co đỉnh $O(1)$ không dịch mảng (Dòng 110–112):**  
@@ -291,7 +318,11 @@ def find_overlaps(
 ```
 :::
 
-::: {.note-bar .note-bar--accent style="margin-top: 12px;"}
+::: {.cx-line}
+Tổng `find_overlaps()`: [Xấu nhất $O(n^2\ell^2)$]{.cx-w} · [TB $O(n\ell^2 + E\ell)$]{.cx-a} · [Bộ nhớ $O(nm + E)$]{.cx-s}
+:::
+
+::: {.note-bar .note-bar--accent style="margin-top: 10px;"}
 **Thực nghiệm `ads1_week4_reads.fq`** ($n = 1{,}867$, $m = 20$):  
 Từ **$3{,}483{,}822$** cặp có hướng, bảng băm lọc xuống đúng **$17{,}710$** cạnh hợp lệ (**loại bỏ 99,49%** không gian tìm kiếm).
 :::
@@ -339,10 +370,10 @@ Từ **$3{,}483{,}822$** cặp có hướng, bảng băm lọc xuống đúng **
 ```
 :::
 
-::: {.card style="height: auto; padding: 16px 20px; font-size: 21px;"}
-1. **Dòng 23–25:** Băm tiền tố dài $m$ của mọi xâu vào `defaultdict(list)`.
-2. **Dòng 28–31:** Trượt `start_pos` trích `suffix` và khoá `prefix_kmer`.
-3. **Dòng 33–36:** Chỉ kiểm chứng `startswith(suffix)` trên các ứng viên `j` trùng khoá $m$ ký tự đầu.
+::: {.card style="height: auto; padding: 14px 20px; font-size: 20.5px;"}
+1. **Dòng 23–25** ([$O(nm)$]{.cx-a}): Băm tiền tố dài $m$ của mọi xâu vào `defaultdict(list)`.
+2. **Dòng 28–31** ([$O(n\ell^2)$]{.cx-a}): Trượt `start_pos` trích `suffix` và khoá `prefix_kmer`.
+3. **Dòng 33–36** ([Xấu nhất $O(n^2\ell^2)$]{.cx-w}, [TB $O(E\ell)$]{.cx-a}): Chỉ kiểm chứng `startswith(suffix)` trên các ứng viên `j` trùng khoá $m$ ký tự đầu.
 :::
 :::
 ::::
@@ -389,6 +420,10 @@ Hàm find_overlaps dựng tập cạnh chồng lấp mà không cần so mọi c
         events.append({"a": a, "b": b, "ov": overlap_len, ...})
 ```
 :::
+
+::: {.cx-line}
+Sắp xếp: [$O(E\log E)$]{.cx-a} · Vòng DSU: [xấu nhất $O(E\log n)$]{.cx-w}, [TB $\approx O(E)$]{.cx-a} · [Bộ nhớ $O(E + n)$]{.cx-s}
+:::
 :::
 
 ::: {.column width="45%"}
@@ -398,14 +433,14 @@ Hàm find_overlaps dựng tập cạnh chồng lấp mà không cần so mọi c
   <span class="badge badge--accent">PGREEDY</span>
 </div>
 
-**Sắp xếp tất định 1 lần (Dòng 55):**  
+**Sắp xếp tất định 1 lần (Dòng 55 · [$O(E\log E)$]{.cx-a}):**  
 Khóa `(-e[0], e[1], e[2])` ưu tiên `overlap_len` lớn nhất; khi hoà thì ưu tiên chỉ số `(a, b)` tăng dần.
 
 **Kiểm tra 3 ràng buộc cho cạnh `a → b`:**
 
-1. `right[a] is None` — đỉnh `a` chưa có đỉnh sau (*bậc ra $\le 1$*).
-2. `left[b] is None` — đỉnh `b` chưa có đỉnh trước (*bậc vào $\le 1$*).
-3. `find_root(a) != find_root(b)` — khác thành phần liên thông (*không khép chu trình*), dùng nén đường **path halving** (`parent[x] = parent[parent[x]]`) lặp bằng `while`.
+1. `right[a] is None` ([$O(1)$]{.cx-a}) — đỉnh `a` chưa có đỉnh sau (*bậc ra $\le 1$*).
+2. `left[b] is None` ([$O(1)$]{.cx-a}) — đỉnh `b` chưa có đỉnh trước (*bậc vào $\le 1$*).
+3. `find_root(a) != find_root(b)` ([khấu hao $O(\log n)$]{.cx-w}) — khác thành phần liên thông (*không khép chu trình*), dùng nén đường **path halving** (`parent[x] = parent[parent[x]]`) bằng `while` *(không tốn stack)*.
 
 ::: {.note-bar style="margin-top: 14px; font-size: 20px;"}
 **Không cấp phát chuỗi trung gian:** Khi cạnh hợp lệ, chỉ cập nhật `right[a]`, `left[b]`, `parent[root_b] = root_a` và ghi nhật ký `events` phục vụ trực quan hoá.
@@ -439,6 +474,10 @@ Sau khi sắp xếp danh sách cạnh giảm dần một lần duy nhất, greed
 ```
 :::
 
+::: {.cx-line}
+Dựng `contigs`: [$O(n\ell)$]{.cx-a} · [Bộ nhớ $O(n\ell)$]{.cx-s} *(mỗi đoạn đọc nối đúng 1 lần)*
+:::
+
 ::: {.code-panel}
 ```{.python startFrom="113"}
 def calculate_n50(lengths: List[int]) -> int:
@@ -450,6 +489,11 @@ def calculate_n50(lengths: List[int]) -> int:
             return length
     return 0
 ```
+:::
+
+::: {.cx-line}
+`calculate_n50()`: [$O(k\log k)$]{.cx-a} · [Bộ nhớ $O(k)$]{.cx-s}<br>
+Tổng `fast_greedy.py`: [TB $O(n\ell^2 + E\log E)$]{.cx-a} · [Xấu nhất $O(n^2\ell(\ell + \log n))$]{.cx-w} · [RAM $O(n\ell + E)$]{.cx-s}
 :::
 :::
 
@@ -486,10 +530,11 @@ def calculate_n50(lengths: List[int]) -> int:
 |:--|:--|:--|:--|
 | **Biểu diễn đồ thị** | Ma trận kề `overlap_matrix[n][n]` | Mảng `arr` biến đổi tại chỗ | Bảng băm `prefix_idx` + mảng cạnh `edges` |
 | **Quản lý đường đi** | Sinh hoán vị `permutations` | Co đỉnh trực tiếp, tráo phần tử cuối | Con trỏ `left`/`right` + Union-Find `parent` |
+| **Độ phức tạp** *(TG / RAM)* | [$O(n^2\ell^2 + n!\cdot n)$]{.cx-w} / [$O(n^2 + n\ell)$]{.cx-s} | [$\Theta(n^3\ell^2)$]{.cx-w} / [$O(n\ell)$]{.cx-s} | [TB $O(n\ell^2 + E\log E)$]{.cx-a} / [$O(n\ell + E)$]{.cx-s} |
 | **Test 1:** `AAA AAB ABB BBB BBA` | [7 · `AAABBBA` ✓]{.t-ok} | [9 · `AAABBABBB` ✗]{.t-bad} | [7 · `AAABBBA` (1 contig) ✓]{.t-ok} |
 | **Test 2:** `AAA AAB ABB BBA BBB` | [7 · `AAABBBA` ✓]{.t-ok} | [7 · `AAABBBA` ✓]{.t-ok} | [9 · `AAABBA` + `BBB` (2 contigs) ✗]{.t-bad} |
 | **Test 3:** `ABCD CDBC BCDA` | [8 · `ABCDBCDA` ✓]{.t-ok} | [9 · `ABCDACDBC` ✗]{.t-bad} | [9 · `ABCDA` + `CDBC` (2 contigs) ✗]{.t-bad} |
-| **FASTQ thật** (`1.867` reads, `100 bp`, `m = 20`) | [Bất khả thi ($1867!$) ✗]{.t-bad} | [Quá chậm ($\approx 10^{13}$ phép) ✗]{.t-bad} | [**1 contig · `15.894 bp`** (`N50 = 15.894`) · **0,04 s** ✓]{.t-ok} |
+| **FASTQ thật** (`1.867` reads, `100 bp`, `m = 20`) | [Bất khả thi ($1867!$) ✗]{.t-bad} | [Quá chậm ($\approx 10^{13}$ phép) ✗]{.t-bad} | [**1 contig · `15.894 bp`** (`N50 = 15.894`) · **0,04&nbsp;s** ✓]{.t-ok} |
 : {.cx-table}
 
 ::: {.note-bar}

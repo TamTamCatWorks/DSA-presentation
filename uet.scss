@@ -1,5 +1,5 @@
 /*-- scss:defaults --*/
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Source+Code+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 // ============================================================
 // DESIGN TOKENS: Minimalist · Clean · Modern · Academic
@@ -36,6 +36,7 @@ $font-main:    "Open Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
 $font-display: $font-main;
 $font-body:    $font-main;
 $font-mono:    $font-main;
+$font-code:    "Consolas", "Source Code Pro", "JetBrainsMono Nerd Font", "DejaVu Sans Mono", monospace;
 
 $body-bg: #FFFFFF;
 $body-color: $ink-900;
@@ -840,42 +841,126 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
 }
 
 // ============================================================
-// CODE PANELS (SYNTAX-HIGHLIGHTED PYTHON)
+// CODE PANELS — POWERSHELL ISE LIGHT THEME (CODE BLOCKS ONLY)
 // ============================================================
 .reveal .code-panel div.sourceCode {
   margin: 0 0 12px 0;
-  border: 1px solid $border-strong;
-  border-left: 3.5px solid $uet-blue;
-  border-radius: 3px;
-  background: $blue-50;
-  box-shadow: none;
+  border: 1px solid #D0D7DE;
+  border-radius: 5px;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
-.reveal .code-panel div.sourceCode pre {
-  font-family: $font-mono;
+.reveal .code-panel div.sourceCode pre,
+.reveal .code-panel div.sourceCode pre.numberSource {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  border: none !important;
+  padding: 12px 16px 12px 0 !important;
+  background: linear-gradient(
+    90deg,
+    #F5F7FA 0,
+    #F5F7FA 2.8em,
+    #E5E9F0 2.8em,
+    #E5E9F0 calc(2.8em + 1px),
+    #FFFFFF calc(2.8em + 1px)
+  ) !important;
+  box-shadow: none !important;
+  font-family: $font-code !important;
   font-variant-ligatures: none;
-  font-size: 18.5px;
-  line-height: 1.38;
-  padding: 12px 14px;
-  background: transparent;
-  box-shadow: none;
+  font-size: 17.5px;
+  line-height: 1.44;
+  color: #3B4252;
   max-height: none;
 }
 
-.reveal .code-panel div.sourceCode pre code {
-  max-height: 790px !important;
-  overflow-y: visible;
+.reveal .code-panel div.sourceCode pre code,
+.reveal .code-panel div.sourceCode pre.numberSource code {
+  display: block;
+  padding: 0 !important;
+  background: transparent !important;
+  font-family: $font-code !important;
   font-variant-ligatures: none;
+  max-height: 790px !important;
+  overflow: visible !important;
+  color: #3B4252;
 }
 
-.reveal .code-panel--sm div.sourceCode pre {
-  font-size: 16.2px;
-  line-height: 1.28;
-  padding: 10px 12px;
+.reveal .code-panel div.sourceCode pre.numberSource code > span {
+  position: static !important;
+  left: 0 !important;
 }
 
-.reveal .code-panel pre.numberSource code > span > a:first-child::before {
-  color: #8294AA;
+.reveal .code-panel div.sourceCode pre.numberSource code > span > a:first-child {
+  display: inline-block;
+  width: 2.8em;
+  box-sizing: border-box;
+  margin-right: 0.9em;
+  padding: 0 0.65em 0 0;
+  text-align: right;
+  color: #8A94A6;
+  user-select: none;
+  pointer-events: none;
+}
+
+.reveal .code-panel div.sourceCode pre.numberSource code > span > a:first-child::before {
+  position: static !important;
+  left: 0 !important;
+  width: auto !important;
+  padding: 0 !important;
+  color: #8A94A6 !important;
+}
+
+.reveal .code-panel--sm div.sourceCode pre,
+.reveal .code-panel--sm div.sourceCode pre.numberSource {
+  font-size: 15.5px;
+  line-height: 1.33;
+  padding: 10px 14px 10px 0 !important;
+}
+
+// PowerShell ISE syntax palette (applied to Quarto Python blocks & Section 5 code panels)
+.reveal .code-panel code.sourceCode,
+.reveal .slides section .vz .vz-code {
+  span.kw, span.cf, span.va, span.im, span.k {
+    color: #00008B !important;
+    font-weight: 500 !important;
+  }
+  span.bu, span.fu, span.ps-fn {
+    color: #0000FF !important;
+    font-weight: 400 !important;
+  }
+  span.ps-var {
+    color: #E64500 !important;
+    font-weight: 400 !important;
+  }
+  span.ps-ty, span.dt {
+    color: #008080 !important;
+    font-weight: 400 !important;
+  }
+  span.st, span.ch, span.ss, span.vs, span.s {
+    color: #8B0000 !important;
+    font-weight: 400 !important;
+  }
+  span.dv, span.fl, span.bn, span.m {
+    color: #800080 !important;
+    font-weight: 400 !important;
+  }
+  span.co, span.do, span.cv, span.an, span.c {
+    color: #006400 !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+  }
+  span.op, span.ps-op {
+    color: #696969 !important;
+    font-weight: 400 !important;
+  }
+  span.ps-punc {
+    color: #3B4252 !important;
+    font-weight: 400 !important;
+  }
 }
 
 // ============================================================
@@ -885,7 +970,7 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
 .reveal .cx-a,
 .reveal .cx-s {
   display: inline;
-  margin: 0 4px 0 0;
+  margin: 0;
   padding: 0;
   border: none;
   background: transparent;
@@ -906,6 +991,16 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
 
 .reveal .cx-s {
   color: $green-700;
+}
+
+.reveal .cx-line {
+  margin: -4px 0 12px 2px;
+  font-size: 18px;
+  line-height: 1.38;
+  color: $ink-500;
+
+  p { margin: 0; }
+  code { font-weight: 600; color: $navy-800; }
 }
 
 .reveal .t-ok, .reveal .t-ok strong, .reveal .t-ok code { color: $green-700; font-weight: 700; background: transparent; border: none; }
@@ -1041,25 +1136,39 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
 }
 
 .reveal .slides section .vz .vz-code {
-  background: $blue-50 !important;
-  border: 1px solid $border-strong !important;
-  border-left: 3.5px solid $uet-blue !important;
-  border-radius: 3px !important;
-  font-family: $font-mono !important;
+  background: linear-gradient(
+    90deg,
+    #F5F7FA 0,
+    #F5F7FA 48px,
+    #E5E9F0 48px,
+    #E5E9F0 49px,
+    #FFFFFF 49px
+  ) !important;
+  border: 1px solid #D0D7DE !important;
+  border-radius: 5px !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  font-family: $font-code !important;
   font-variant-ligatures: none !important;
+  color: #3B4252 !important;
 }
 
 .reveal .slides section .vz .vz-vars {
-  border-top: 1.5px solid $border !important;
-  font-family: $font-mono !important;
+  border-top: 1px solid #D0D7DE !important;
+  font-family: $font-code !important;
+  color: #3B4252 !important;
+
+  b {
+    color: #E64500 !important;
+    font-weight: 500 !important;
+  }
 }
 
 .reveal .slides section .vz .vz-ln.cur {
-  background: #FCE6D2 !important;
+  background: #FFF3CC !important;
 }
 
 .reveal .slides section .vz .vz-ar {
-  color: $orange-600 !important;
+  color: #D95F18 !important;
 }
 
 .reveal .slides section .vz button,
@@ -1108,13 +1217,16 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
     height: 730px !important;
     box-sizing: border-box !important;
     padding: 10px 0 !important;
-    font-size: 17px !important;
-    line-height: 1.52 !important;
+    font-size: 14.4px !important;
+    line-height: 1.58 !important;
   }
 
   .vz .vz-no {
-    width: 42px !important;
+    width: 48px !important;
+    box-sizing: border-box !important;
+    padding-right: 10px !important;
     margin-right: 6px !important;
+    color: #8A94A6 !important;
   }
 
   .vz .vz-ar {
@@ -1136,8 +1248,8 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
     height: 420px !important;
     aspect-ratio: auto !important;
     background: #FFFFFF !important;
-    border: 1px solid $border !important;
-    border-radius: 3px !important;
+    border: 1px solid #D0D7DE !important;
+    border-radius: 5px !important;
     box-sizing: border-box !important;
   }
 
@@ -1146,10 +1258,10 @@ $solid: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg
     height: auto !important;
     margin-top: 14px !important;
     padding: 10px 14px !important;
-    background: $blue-50 !important;
-    border: 1px solid $border !important;
-    border-radius: 3px !important;
-    font-size: 16px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #D0D7DE !important;
+    border-radius: 5px !important;
+    font-size: 15.5px !important;
     line-height: 1.48 !important;
     box-sizing: border-box !important;
     overflow: auto !important;

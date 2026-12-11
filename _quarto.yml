@@ -19,3 +19,145 @@ format:
     transition: fade
     transition-speed: fast
     embed-resources: true
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            const TYPES = new Set(["List", "Tuple", "Dict", "Set", "Optional", "Any", "Union", "Iterable", "Sequence"]);
+            const BUILTIN_TYPES = new Set(["str", "int", "float", "bool"]);
+            const BUILTIN_FUNCS = new Set(["enumerate", "any", "all", "len", "range", "min", "max", "sum", "sorted", "reversed", "zip", "map", "filter", "print", "abs", "round", "set", "tuple"]);
+
+            function nextChar(node, offset, fullText) {
+              const rest = fullText.slice(offset).replace(/^\s+/, "");
+              if (rest.length) return rest[0];
+              let sib = node.nextSibling;
+              while (sib) {
+                const t = (sib.textContent || "").replace(/^\s+/, "");
+                if (t.length) return t[0];
+                sib = sib.nextSibling;
+              }
+              return "";
+            }
+
+            function prevWord(node, offset, fullText) {
+              const before = fullText.slice(0, offset).trimEnd();
+              const m = before.match(/([A-Za-z_][A-Za-z0-9_]*)$/);
+              if (m) return m[1];
+              let sib = node.previousSibling;
+              while (sib) {
+                const t = (sib.textContent || "").trimEnd();
+                if (t.length) {
+                  const m2 = t.match(/([A-Za-z_][A-Za-z0-9_]*)$/);
+                  return m2 ? m2[1] : "";
+                }
+                sib = sib.previousSibling;
+              }
+              return "";
+            }
+
+            function tokenizeTextNode(node, includeOps) {
+              const text = node.nodeValue;
+              if (!text || !text.trim()) return;
+              const rx = includeOps
+                ? /([A-Za-z_][A-Za-z0-9_]*|!=|==|<=|>=|\+=|-=|->|[=<>+\-*/]|[()[\]{},:.]+)/g
+                : /([A-Za-z_][A-Za-z0-9_]*|[()[\]{},:.]+)/g;
+              const frag = document.createDocumentFragment();
+              let last = 0, m;
+              while ((m = rx.exec(text)) !== null) {
+                if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+                const tok = m[0];
+                const sp = document.createElement("span");
+                if (/^[()[\]{},:.]+$/.test(tok)) {
+                  sp.className = "ps-punc";
+                } else if (includeOps && /^(?:!=|==|<=|>=|\+=|-=|->|[=<>+\-*/])$/.test(tok)) {
+                  sp.className = "ps-op";
+                } else {
+                  const nc = nextChar(node, m.index + tok.length, text);
+                  const pw = prevWord(node, m.index, text);
+                  if (TYPES.has(tok) || (BUILTIN_TYPES.has(tok) && nc !== "(") || ((tok === "list" || tok === "dict") && nc !== "(")) {
+                    sp.className = "ps-ty";
+                  } else if (nc === "(" || pw === "def" || BUILTIN_FUNCS.has(tok)) {
+                    sp.className = "ps-fn";
+                  } else {
+                    sp.className = "ps-var";
+                  }
+                }
+                sp.textContent = tok;
+                frag.appendChild(sp);
+                last = m.index + tok.length;
+              }
+              if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+              node.parentNode.replaceChild(frag, node);
+            }
+
+            function enhanceCodeBlocks() {
+              // 1. Quarto / Pandoc Python code blocks
+              document.querySelectorAll("code.sourceCode.python > span").forEach((line) => {
+                if (line.dataset.psHl) return;
+                line.dataset.psHl = "1";
+                const children = Array.from(line.childNodes);
+                children.forEach((child) => {
+                  if (child.nodeType === Node.TEXT_NODE) {
+                    tokenizeTextNode(child, false);
+                  } else if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains("bu")) {
+                    const t = child.textContent.trim();
+                    const nc = nextChar(child, 0, "");
+                    if (BUILTIN_TYPES.has(t) || ((t === "list" || t === "dict") && nc !== "(")) {
+                      child.classList.add("ps-ty");
+                    }
+                  }
+                });
+              });
+
+              // 2. Section 5 interactive visualization code panels
+              document.querySelectorAll(".vz .vz-code").forEach((box) => {
+                let inDoc = false;
+                box.querySelectorAll(".vz-ln").forEach((line) => {
+                  if (line.dataset.psHl) return;
+                  line.dataset.psHl = "1";
+                  const codeNodes = Array.from(line.childNodes).filter(
+                    (c) => !(c.nodeType === Node.ELEMENT_NODE && (c.classList.contains("vz-no") || c.classList.contains("vz-ar")))
+                  );
+                  const rawText = codeNodes.map((c) => c.textContent || "").join("");
+                  const triMatches = rawText.match(/"""|'''/g);
+                  const isDocLine = inDoc || Boolean(triMatches);
+                  if (triMatches && triMatches.length % 2 === 1) {
+                    inDoc = !inDoc;
+                  }
+                  if (isDocLine) {
+                    const wrap = document.createElement("span");
+                    wrap.className = "c";
+                    wrap.textContent = rawText;
+                    codeNodes.forEach((c) => c.remove());
+                    line.appendChild(wrap);
+                    return;
+                  }
+                  function walk(el) {
+                    Array.from(el.childNodes).forEach((child) => {
+                      if (child.nodeType === Node.TEXT_NODE) {
+                        tokenizeTextNode(child, true);
+                      } else if (child.nodeType === Node.ELEMENT_NODE) {
+                        if (
+                          child.classList.contains("vz-no") ||
+                          child.classList.contains("vz-ar") ||
+                          child.classList.contains("k") ||
+                          child.classList.contains("s") ||
+                          child.classList.contains("c") ||
+                          child.classList.contains("m")
+                        ) return;
+                        walk(child);
+                      }
+                    });
+                  }
+                  walk(line);
+                });
+              });
+            }
+
+            if (document.readyState === "loading") {
+              document.addEventListener("DOMContentLoaded", enhanceCodeBlocks);
+            } else {
+              enhanceCodeBlocks();
+            }
+          })();
+          </script>
