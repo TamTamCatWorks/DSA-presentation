@@ -529,7 +529,7 @@ Vì sao `fast_greedy.py` không xoá và ghép chuỗi trực tiếp trên danh 
 
 Giữ nguyên mảng `reads`, nâng cấp bằng **3 cấu trúc dữ liệu**:
 
-1. **Bảng băm tiền tố `prefix_idx`:** Lọc thẳng các cặp có chồng lấp $\ge \text{min\_overlap}$, không xét các cặp bằng `0`.
+1. **Bảng băm tiền tố `prefix_idx`:** Lọc thẳng các cặp có chồng lấp $\ge \text{min_overlap}$, không xét các cặp bằng `0`.
 2. **Mảng cạnh sắp xếp `edges`:** Tính trọng số **1 lần duy nhất**, sắp xếp giảm dần theo `overlap_len`.
 3. **Con trỏ `left`/`right` + Union-Find `parent`:** Kiểm tra nhánh rẽ trong $O(1)$ và chu trình trong khấu hao $O(\log n)$, chỉ nối chuỗi thật ở bước cuối!
 :::
