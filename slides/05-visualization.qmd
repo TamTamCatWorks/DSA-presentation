@@ -13,6 +13,12 @@
 {{< include /assets/04-visualization/brute.html >}}
 ```
 
+::: {.content-visible when-format="docx"}
+**Đầu vào:** `['AAB', 'AAA', 'BBB', 'BBA', 'ABB']` · Đường đi tốt nhất (`best_path`) tô cam cho kết quả `AAABBBA` (tổng trọng số `8`, độ dài `7`).
+
+![Minh hoạ trạng thái hoàn tất của thuật toán Brute-force Hamilton](/assets/docx-figs/s05-viz-brute.png){width="100%"}
+:::
+
 ## Trực quan hoá: Greedy co đỉnh (`ssp.py`) {.viz-slide}
 
 ```{=html}
@@ -28,6 +34,12 @@
 {{< include /assets/04-visualization/greedy.html >}}
 ```
 
+::: {.content-visible when-format="docx"}
+**Đầu vào:** `['AAA', 'AAB', 'ABB', 'BBB', 'BBA']` · Theo dõi từng bước co đỉnh tại chỗ trong `ssp.py : greedy()`.
+
+![Minh hoạ trạng thái hoàn tất của thuật toán Greedy co đỉnh (ssp.py)](/assets/docx-figs/s05-viz-greedy.png){width="100%"}
+:::
+
 ## Trực quan hoá: Fast Greedy (`PGREEDY`) {.viz-slide}
 
 ```{=html}
@@ -42,3 +54,9 @@
 ```{=html}
 {{< include /assets/04-visualization/fast_greedy.html >}}
 ```
+
+::: {.content-visible when-format="docx"}
+**Đầu vào:** `['AAA', 'AAB', 'ABB', 'BBB', 'BBA']` (`m = 1`) · Theo dõi quá trình chọn cạnh theo thứ tự giảm dần kết hợp `left`/`right` và Union-Find.
+
+![Minh hoạ trạng thái hoàn tất của thuật toán Fast Greedy (PGREEDY)](/assets/docx-figs/s05-viz-fast.png){width="100%"}
+:::

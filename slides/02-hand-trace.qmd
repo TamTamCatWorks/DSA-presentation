@@ -108,6 +108,10 @@
   <text x="308" y="414" font-family="Open Sans, sans-serif" font-size="13.5" fill="#5E738B">Cạnh trọng số 1 (6 cạnh)</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Đồ thị chồng lấp ban đầu của 5 xâu AAA, AAB, ABB, BBB, BBA](/assets/docx-figs/s02-initial-graph.png){width="82%"}
+:::
 :::
 :::
 ::::
@@ -142,6 +146,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
 </svg>
 ```
 
+::: {.content-visible when-format="docx"}
+![Đường đi Hamilton chưa tối ưu: BBA → AAA → AAB → ABB → BBB (tổng trọng số 7)](/assets/docx-figs/s02-hamilton-subopt.png){width="92%"}
+:::
+
 - **Tổng trọng số chồng lấp:** $1 + 2 + 2 + 2 = 7$
 - **Xâu ghép thu được:** `BBAAABBB`
 - **Độ dài:** $15 - 7 =$ **8 ký tự**
@@ -169,6 +177,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
   </g>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Đường đi Hamilton tối ưu: AAA → AAB → ABB → BBB → BBA (tổng trọng số 8)](/assets/docx-figs/s02-hamilton-opt.png){width="92%"}
+:::
 
 - **Tổng trọng số chồng lấp:** $2 + 2 + 2 + 2 = 8$
 - **Xâu ghép thu được:** [`AAABBBA`]{.t-ok}
@@ -238,6 +250,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
 </svg>
 ```
 
+::: {.content-visible when-format="docx"}
+![Greedy Bước 1/4: Gộp AAA → AAB thành AAAB (ov = 2)](/assets/docx-figs/s02-greedy-step1.png){width="92%"}
+:::
+
 - **Tập đỉnh mới:** `[AAAB, ABB, BBB, BBA]`
 - **Tiết kiệm:** `2` ký tự *(tổng độ dài $15 \to 13$)*
 :::
@@ -287,6 +303,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
   </g>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Greedy Bước 2/4: Gộp ABB → BBB thành ABBB (ov = 2)](/assets/docx-figs/s02-greedy-step2.png){width="92%"}
+:::
 
 - **Tập đỉnh mới:** `[AAAB, ABBB, BBA]`
 - **Tiết kiệm:** `2` ký tự *(cộng dồn `4`, tổng độ dài $13 \to 11$)*
@@ -341,6 +361,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
 </svg>
 ```
 
+::: {.content-visible when-format="docx"}
+![Greedy Bước 3/4: Gộp ABBB → BBA thành ABBBA (ov = 2)](/assets/docx-figs/s02-greedy-step3.png){width="92%"}
+:::
+
 - **Tập đỉnh mới:** `[AAAB, ABBBA]`
 - **Tiết kiệm:** `2` ký tự *(cộng dồn `6`, tổng độ dài $11 \to 9$)*
 :::
@@ -373,6 +397,10 @@ Mỗi thứ tự ghép ứng với một đường đi qua cả **5 đỉnh** đ
   <text x="491" y="206" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="14.5" font-weight="600" fill="#157347">Độ dài = 7 (bằng nghiệm tối ưu Hamilton)</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Greedy Bước 4/4: Gộp AAAB → ABBBA thu được AAABBBA (độ dài 7)](/assets/docx-figs/s02-greedy-step4.png){width="92%"}
+:::
 
 - **Kết quả:** [`AAABBBA`]{.t-ok} (độ dài **7**, tổng tiết kiệm **8**)
 - **Số bước thực hiện:** đúng $n - 1 = 4$ bước co đỉnh
@@ -436,6 +464,10 @@ Tập đầu vào: `[ABCD, CDBC, BCDA]`
   </g>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Bẫy tham lam cục bộ trên [ABCD, CDBC, BCDA]: Greedy đạt 9 vs Hamilton tối ưu 8](/assets/docx-figs/s02-greedy-trap.png){width="90%"}
+:::
 
 - **Greedy:** chọn cạnh nặng nhất `ABCD → BCDA` (`3`), chặn mất hai cạnh `2` $\implies$ [`CDBCABCDA`]{.t-bad} (**9**)
 - **Hamilton tối ưu:** `ABCD → CDBC → BCDA` (`2 + 2 = 4`) $\implies$ [`ABCDBCDA`]{.t-ok} (**8**)

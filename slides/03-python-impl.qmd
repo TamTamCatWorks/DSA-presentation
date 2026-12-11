@@ -198,7 +198,7 @@ Tổng `brute_hamilton()`: [Xấu nhất $O(n^2\ell^2 + n!\cdot n)$]{.cx-w} · [
   <tbody>
     <tr><th>0:AAA</th><td class="w0">0</td><td class="w2">2</td><td class="w1">1</td><td class="w0">0</td><td class="w0">0</td></tr>
     <tr><th>1:AAB</th><td class="w0">0</td><td class="w0">0</td><td class="w2">2</td><td class="w1">1</td><td class="w1">1</td></tr>
-    <tr><th>2:ABB</th><td class="w0">0</td><td class="w0">0</td><td class="w0">0</td><td class="w2">2</td><td class="w1">2</td></tr>
+    <tr><th>2:ABB</th><td class="w0">0</td><td class="w0">0</td><td class="w0">0</td><td class="w2">2</td><td class="w2">2</td></tr>
     <tr><th>3:BBB</th><td class="w0">0</td><td class="w0">0</td><td class="w0">0</td><td class="w0">0</td><td class="w2">2</td></tr>
     <tr><th>4:BBA</th><td class="w1">1</td><td class="w1">1</td><td class="w1">1</td><td class="w0">0</td><td class="w0">0</td></tr>
   </tbody>
@@ -368,6 +368,10 @@ Từ **$3{,}483{,}822$** cặp có hướng, bảng băm lọc xuống đúng **
   <text x="372" y="255" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12.5" font-weight="700" fill="#157347">startswith ✓</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Cơ chế lọc cạnh bằng bảng băm tiền tố prefix_idx trong find_overlaps()](/assets/docx-figs/s03-prefix-hash.png){width="85%"}
+:::
 :::
 
 ::: {.card style="height: auto; padding: 14px 20px; font-size: 20.5px;"}

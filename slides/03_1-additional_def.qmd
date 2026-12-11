@@ -118,6 +118,10 @@ Thuật toán 4: `PGREEDY` (Path Greedy) [@turner1989]
   </g>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Ba ràng buộc chọn cạnh của PGREEDY: bậc ra ≤ 1, bậc vào ≤ 1, không khép chu trình](/assets/docx-figs/s03-pgreedy-constraints.png){width="85%"}
+:::
 :::
 :::
 ::::

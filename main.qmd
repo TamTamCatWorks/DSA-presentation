@@ -80,6 +80,16 @@ Lộ trình tiếp cận bài toán **Shortest Common Superstring (SCS)** từ c
 </div>
 ```
 
+::: {.content-visible when-format="docx"}
+1. **Đặt vấn đề & Mô hình hoá:** Định nghĩa SCS, hàm chồng lấp $\psi$, điều kiện *substring-free* và đồ thị chồng lấp.
+2. **Minh hoạ từng bước (Hand-Trace):** Theo dõi trực quan Đường đi Hamilton, Greedy co đỉnh và các trường hợp lệch tối ưu.
+3. **Thuật toán & Cài đặt Python:** Từ `NAIVE_GREEDY` đến `PGREEDY`; đối chiếu Brute Hamilton, `ssp.py` và Fast Greedy.
+4. **Phân tích độ phức tạp:** Đánh giá chặt chẽ thời gian (xấu nhất, trung bình), bộ nhớ phụ và biểu đồ tăng trưởng.
+5. **Trực quan hoá quá trình thực thi:** Chạy từng dòng mã và quan sát biến đổi đồ thị trực tiếp cho cả ba thuật toán.
+6. **Ứng dụng: Lắp ráp hệ gene:** Cơ sở sinh học, giải trình tự DNA và thực nghiệm lắp ráp 1.867 đoạn đọc virus.
+7. **Kết luận & Tài liệu tham khảo:** Tổng kết đánh đổi giữa tính tối ưu, cấu trúc dữ liệu và khả năng mở rộng thực tế.
+:::
+
 # 01 · Đặt vấn đề & Mô hình hoá
 
 {{< include slides/01-problem-idea.qmd >}}

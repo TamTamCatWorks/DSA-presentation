@@ -77,6 +77,10 @@ Xâu $s_2$ được gọi là **xâu mẹ (superstring)** của $s_1$ nếu $s_1
   </text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Minh hoạ ý tưởng gộp chồng lấp 3 xâu DNA thành xâu mẹ chung ngắn nhất](/assets/docx-figs/s01-scs-example.png){width="85%"}
+:::
 :::
 :::
 ::::
@@ -91,6 +95,7 @@ Xâu $s_2$ được gọi là **xâu mẹ (superstring)** của $s_1$ nếu $s_1
 **Đầu vào:** $S = \{\text{egiach},\ \text{bfgiak},\ \text{hfdegi},\ \text{iakhfdd},\ \text{fgiakh}\}$ · **SCS tối ưu:** `bfgiakhfddhfdegiach`
 :::
 
+::: {.content-visible when-format="html"}
 ```{=html}
 <table class="scs-grid">
   <thead>
@@ -146,6 +151,11 @@ Xâu $s_2$ được gọi là **xâu mẹ (superstring)** của $s_1$ nếu $s_1
   </div>
 </div>
 ```
+:::
+
+::: {.content-visible when-format="docx"}
+![Bảng gióng thẳng ký tự SCS tối ưu bfgiakhfddhfdegiach (độ dài 19 = 31 − 12)](/assets/docx-figs/s01-scs-grid.png){width="100%"}
+:::
 
 ## Độ dài chồng lấp và phép gộp
 
@@ -228,6 +238,10 @@ $$
   <text x="250" y="242" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12.5" fill="#5E738B">Lưu ý: chồng lấp không đối xứng — nói chung ψ(s₁, s₂) ≠ ψ(s₂, s₁)</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Minh hoạ độ dài chồng lấp ψ(ABAA, AAAB) = 2 và phép gộp ABAA ∘ AAAB = ABAAAB](/assets/docx-figs/s01-overlap-merge.png){width="82%"}
+:::
 :::
 :::
 ::::
@@ -361,6 +375,10 @@ Tìm SCS $\iff$ Tìm **đường đi Hamilton có tổng trọng số lớn nh�
   <text x="510" y="537" font-family="Open Sans, sans-serif" font-size="14" fill="#5E738B">Cạnh chồng lấp khác (&gt; 0)</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Đồ thị chồng lấp của tập 5 xâu ví dụ và đường đi Hamilton tối ưu tổng trọng số 12](/assets/docx-figs/s01-overlap-graph.png){width="90%"}
+:::
 :::
 :::
 ::::

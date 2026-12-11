@@ -211,6 +211,10 @@ Lưu ý tinh tế về DSU trong fast_greedy.py: hàm find_root dùng nén đư�
   <text x="614" y="154" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">~570.000×</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Biểu đồ thang log–log so sánh tốc độ tăng trưởng số phép toán của ba thuật toán](/assets/docx-figs/s04-growth-chart.png){width="92%"}
+:::
 :::
 :::
 

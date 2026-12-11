@@ -106,6 +106,10 @@ DNA lưu trữ thông tin di truyền như một chuỗi dài trên bảng chữ
   </text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![So sánh độ dài trình tự (thang log₁₀) từ đoạn đọc 100 bp đến hệ gene virus, vi khuẩn và người](/assets/docx-figs/s06-genome-scale.png){width="88%"}
+:::
 :::
 :::
 ::::
@@ -121,6 +125,10 @@ DNA lưu trữ thông tin di truyền như một chuỗi dài trên bảng chữ
 </div>
 ```
 
+::: {.content-visible when-format="docx"}
+![01 · Tế bào](/assets/docx-figs/s06-anim-01.png){width="85%"}
+:::
+
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
@@ -132,6 +140,10 @@ DNA lưu trữ thông tin di truyền như một chuỗi dài trên bảng chữ
 </div>
 ```
 
+::: {.content-visible when-format="docx"}
+![02 · Nhân tế bào và các nhiễm sắc thể](/assets/docx-figs/s06-anim-02.png){width="85%"}
+:::
+
 ## {auto-animate="true" auto-animate-duration="1.8"}
 
 ```{=html}
@@ -142,6 +154,10 @@ DNA lưu trữ thông tin di truyền như một chuỗi dài trên bảng chữ
 <div data-id="label" class="label">03 · Trình tự phân tử DNA</div>
 </div>
 ```
+
+::: {.content-visible when-format="docx"}
+![03 · Trình tự phân tử DNA](/assets/docx-figs/s06-anim-03.png){width="85%"}
+:::
 
 ## Giải trình tự phân mảnh (Shotgun Sequencing)
 
@@ -204,6 +220,10 @@ Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, ph
 </div>
 ```
 
+::: {.content-visible when-format="docx"}
+![04 · Nhiều bản sao trình tự DNA](/assets/docx-figs/s06-anim-04.png){width="85%"}
+:::
+
 ## {auto-animate="true" auto-animate-duration="1.5"}
 
 ```{=html}
@@ -224,6 +244,10 @@ Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, ph
 </div>
 ```
 
+::: {.content-visible when-format="docx"}
+![05 · Cắt ngẫu nhiên tại nhiều vị trí chồng lấp](/assets/docx-figs/s06-anim-05.png){width="85%"}
+:::
+
 ## {auto-animate="true" auto-animate-duration="1.5"}
 
 ```{=html}
@@ -243,6 +267,10 @@ Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, ph
 <div data-id="label" class="label">06 · Các đoạn đọc (reads) ngắn, mất thứ tự ban đầu</div>
 </div>
 ```
+
+::: {.content-visible when-format="docx"}
+![06 · Các đoạn đọc (reads) ngắn, mất thứ tự ban đầu](/assets/docx-figs/s06-anim-06.png){width="85%"}
+:::
 
 ## Lắp ráp hệ gene dưới góc nhìn bài toán SCS
 
@@ -297,6 +325,10 @@ Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, ph
   <text x="952" y="120" font-family="Open Sans, sans-serif" font-size="13" fill="#C7D9F0">Thời gian chạy: 0,04 s</text>
 </svg>
 ```
+
+::: {.content-visible when-format="docx"}
+![Quy trình 5 bước lắp ráp hệ gene virus từ tập reads FASTQ bằng Fast Greedy](/assets/docx-figs/s06-scs-pipeline.png){width="100%"}
+:::
 :::
 
 :::: {.grid-2}
@@ -338,3 +370,9 @@ Chuỗi minh hoạ sau đây mô phỏng trực quan quá trình nhân bản, ph
 ```{=html}
 {{< include /assets/06-application/graph.html >}}
 ```
+
+::: {.content-visible when-format="docx"}
+**Bộ dữ liệu:** `ads1_week4_reads.fq` · **Reads duy nhất:** `1.867` (×100 bp) · **Ngưỡng `m = 20`:** `17.710` cạnh · **Kết quả:** **1 contig hoàn chỉnh · 15.894 bp** (`N50 = 15.894`, `0,04 s`).
+
+![Kết quả lắp ráp hệ gene virus thành 1 contig liên tục dài 15.894 bp bằng Fast Greedy](/assets/docx-figs/s06-viral-graph.png){width="100%"}
+:::
