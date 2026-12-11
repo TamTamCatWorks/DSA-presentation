@@ -55,6 +55,7 @@ Thuật toán 4: Thuật toán PGREEDY [@turner1989]
 
 ## So sánh NAIVE\_GREEDY và PGREEDY
 
+::: {style="font-size: 0.8em;"}
 | | NAIVE\_GREEDY | PGREEDY |
 |:---|:---|:---|
 | Bước một: tìm cặp tốt nhất | Duyệt mọi cặp ở mỗi vòng | Tính chồng lấn một lần, sắp xếp, lấy theo thứ tự |
@@ -62,3 +63,4 @@ Thuật toán 4: Thuật toán PGREEDY [@turner1989]
 | Tránh chu trình | Không cần, vì xâu cũ đã bị xóa | `find(a) != find(b)` |
 | Thời gian | xấp xỉ $O(n^3 L)$ | $O(n^2 \log n)$ trong trường hợp xấu nhất (chưa tính bước tính chồng lấp) |
 | Bộ nhớ | $O(m)$ | $O(m + E)$ |
+:::
