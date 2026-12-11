@@ -57,8 +57,227 @@
   color: #004AAD;
   font-size: 24px;
 }
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table td:nth-child(3) {
+  color: #16834b;
+}
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table td:nth-child(4) {
+  color: #334155;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table tr:nth-child(6) td,
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table tr:nth-child(7) td {
+  background: transparent;
+  border-top: 1.5px solid #9db5de;
+  font-size: 24px;
+}
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table tr:nth-child(3) td,
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table tr:nth-child(8) td {
+  background: #cfe2ff;
+  border-top: 3px solid #004AAD;
+  font-size: 26px;
+}
+.reveal .slides section.cx-sum.cx-space table.cx-sum-table tr:nth-child(4) td {
+  border-top: 4px solid #004AAD;
+}
+.reveal .slides section.cx-ex {
+  font-size: 26px;
+  line-height: 1.3;
+}
+.reveal .slides section.cx-ex table.cx-ex-table {
+  width: 100%;
+  margin: 0 0 10px 0;
+  border-collapse: collapse;
+  border: 2px solid #9db5de;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.reveal .slides section.cx-ex table.cx-ex-table th,
+.reveal .slides section.cx-ex table.cx-ex-table td {
+  padding: 9px 14px;
+  border: 1.5px solid #9db5de;
+  vertical-align: middle;
+}
+.reveal .slides section.cx-ex table.cx-ex-table th {
+  background: #edf4ff;
+  color: #004AAD;
+  text-align: center;
+}
+.reveal .slides section.cx-ex table.cx-ex-table td:nth-child(2),
+.reveal .slides section.cx-ex table.cx-ex-table td:nth-child(3) {
+  text-align: center;
+}
+.reveal .slides section.cx-ex table.cx-ex-table td:nth-child(4) {
+  color: #334155;
+}
+.reveal .slides section.cx-ex table.cx-ex-table tr:last-child td {
+  background: #cfe2ff;
+  border-top: 3px solid #004AAD;
+  color: #004AAD;
+}
+.reveal .slides section.cx-ex .impl-card {
+  font-size: 28px;
+}
+.reveal .slides section.cx-ex .impl-callout {
+  font-size: 25px;
+}
+.reveal .slides section.cx-ex .impl-foot {
+  font-size: 19px;
+}
+.reveal .slides section.cx-ex .impl-card li {
+  margin-bottom: 10px;
+}
 </style>
 ```
+
+## Quy ước phân tích độ phức tạp {.cx-ex}
+
+:::: {.columns .impl-columns}
+::: {.column width="48%"}
+::: {.impl-card}
+<div class="impl-card-title">
+  <span>Ký hiệu & trường hợp</span>
+  <span class="impl-tag">Thời gian</span>
+</div>
+
+- $n$ = số xâu (reads), $\ell$ = độ dài xâu dài nhất, $\sigma = |\Sigma|$ = số ký tự của bảng chữ cái (DNA: $\sigma = 4$).
+- $m$ = `min_overlap`, $E$ = số cạnh tìm được, $k$ = số contig.
+- [Xấu nhất]{.cx-w} input tệ nhất có thể (vd. toàn `AAAA…`).
+- [TB]{.cx-a} xâu **ngẫu nhiên**, mỗi ký tự chọn đều trong $\Sigma$ → một vị trí trùng một ký tự cho trước với xác suất $1/\sigma$. Với DNA thật: genome **không lặp**.
+:::
+:::
+
+::: {.column width="52%"}
+::: {.impl-card}
+<div class="impl-card-title">
+  <span>Bộ nhớ trong Python</span>
+  <span class="impl-tag">Không gian</span>
+</div>
+
+- [Bộ nhớ]{.cx-s} = **bộ nhớ phụ**, không tính input $n$ xâu ($O(n\ell)$).
+- **List lưu tham chiếu**, không sao chép xâu: list $n$ xâu chỉ tốn $O(n)$.
+- **Cắt lát `s[a:]` luôn tạo xâu mới** dài $|s| - a$ → vừa tốn **thời gian** vừa tốn **bộ nhớ tạm** $O(\ell)$.
+- **Generator** (`any(...)`, `sum(... for ...)`, `permutations`) sinh từng phần tử một, không lưu cả dãy.
+:::
+:::
+::::
+
+::: {.notes}
+Trước khi phân tích từng hàm, nhóm thống nhất ký hiệu. n là số xâu, l là độ dài xâu dài nhất, sigma là số ký tự của bảng chữ cái, với DNA là 4. Trường hợp trung bình giả sử xâu ngẫu nhiên, mỗi ký tự chọn đều, nên một vị trí bất kỳ trùng với một ký tự cho trước với xác suất 1 trên sigma.
+Về bộ nhớ, nhóm chỉ tính bộ nhớ phụ, không tính phần lưu input. Có ba điều về Python cần nhớ: list chỉ lưu tham chiếu nên list n xâu tốn O(n); cắt lát xâu luôn tạo xâu mới nên vừa tốn thời gian vừa tốn bộ nhớ tạm; còn generator thì sinh từng phần tử một, không lưu cả dãy.
+:::
+
+## Brute Hamilton: hai hàm phụ {.cx-ex}
+
+| Hàm | Thời gian | Bộ nhớ | Vì sao |
+|:-----------|:-----------:|:------:|:--------------------------------------------|
+| `remove_substrings` | [Xấu nhất $O(n^2\ell^2)$\*]{.cx-w} [TB $O(n^2\ell)$]{.cx-a} | [$O(n)$]{.cx-s} | **Thời gian:** $n(n-1)$ phép `in`; xấu nhất khi không có xâu con nào nên `any` không dừng sớm. **Bộ nhớ:** `filtered_strings` $\le n$ tham chiếu; `any(...)` là generator, $O(1)$. |
+| `calculate_overlap` (1 cặp) | [Xấu nhất $O(\ell^2)$]{.cx-w} [TB $O(\ell^2/\sigma)$]{.cx-a} | [$O(\ell)$]{.cx-s} | **Thời gian** = (số lần `find()` dừng) × $O(\ell)$ cắt lát. Xấu nhất `left = AAAA…`: dừng ở **mọi** vị trí, ~$\ell$ lần. TB: mỗi vị trí trùng ký tự đầu của `right_str` với xác suất $1/\sigma$ → ~$\ell/\sigma$ lần. **Bộ nhớ:** mỗi lúc chỉ tồn tại 1 lát `left_str[start_idx:]`. |
+: {.cx-ex-table}
+
+::: {.impl-callout}
+**Vì sao chia cho $\sigma$?** DNA ($\sigma = 4$), `left_str` dài 100 → trung bình chỉ ~25 vị trí trùng ký tự đầu, không phải 100. $\sigma$ là hằng số nên $O(\ell^2/\sigma)$ vẫn cùng bậc $O(\ell^2)$; $/\sigma$ cho thấy trung bình nhanh hơn ~$\sigma$ lần.
+:::
+
+::: {.impl-foot}
+\* Theo so khớp ngây thơ; CPython ≥ 3.10 dùng Two-Way cho mẫu dài nên `in` thường tuyến tính — $O(\ell^2)$ là cận an toàn.
+:::
+
+::: {.notes}
+remove_substrings làm n(n-1) phép kiểm tra xâu con. Trường hợp xấu nhất là khi không có xâu nào là xâu con của xâu khác, hàm any phải xét hết, không dừng sớm. Bộ nhớ chỉ là danh sách kết quả gồm tối đa n tham chiếu, còn any là generator nên O(1).
+calculate_overlap: thời gian bằng số lần find dừng lại nhân với chi phí cắt lát O(l). Trường hợp xấu nhất xâu trái toàn chữ A, vị trí nào cũng khớp ký tự đầu, nên O(l²). Trung bình, mỗi vị trí trùng với xác suất 1 trên sigma, nên chỉ khoảng l chia sigma lần dừng, tổng O(l²/sigma). Bộ nhớ chỉ là một lát cắt tạm O(l), vì lát cũ được giải phóng trước khi tạo lát mới.
+Lưu ý sigma là hằng số, nên xét tiệm cận thì vẫn là O(l²); chia cho sigma chỉ để thấy trường hợp trung bình nhanh hơn khoảng sigma lần.
+:::
+
+## Brute Hamilton: `brute_hamilton()` {.cx-ex}
+
+| Bước | Thời gian | Bộ nhớ | Vì sao |
+|:-----------|:-----------:|:------:|:--------------------------------------------|
+| Khử trùng + `remove_substrings` | [$O(n\ell)$ + $O(n^2\ell^2)$]{.cx-w} | [$O(n)$]{.cx-s} | `dict.fromkeys` băm $n$ xâu; dict và list chỉ giữ $n$ tham chiếu. |
+| Pha 1 `overlap_matrix` | [Xấu nhất $O(n^2\ell^2)$]{.cx-w} [TB $O(n^2\ell^2/\sigma)$]{.cx-a} | [$O(n^2)$]{.cx-s} | $n(n-1)$ lần `calculate_overlap`; ma trận $n \times n$ số nguyên. |
+| Pha 2 `permutations` | [Mọi TH $\Theta(n!\cdot n)$]{.cx-w} | [$O(n)$]{.cx-s} | **Thời gian:** đủ $n!$ hoán vị, không cắt tỉa; mỗi hoán vị sinh tuple $O(n)$ + $n-1$ phép cộng tra bảng. **Bộ nhớ:** iterator **sinh lười** — mỗi lúc 1 tuple; `best_path` 1 tuple; `sum(...)` là generator. |
+| Pha 3 ghép chuỗi | [$O(n\ell)$]{.cx-a} | [$O(n\ell)$]{.cx-s} | Nối $n-1$ phần đuôi, mỗi phần $\le \ell$; kết quả dài $\le n\ell$. |
+| **Cả chương trình** | **$O(n^2\ell^2 + n!\cdot n)$** | **$O(n^2 + n\ell)$** | Thời gian: $n!\cdot n$ áp đảo khi $n \gtrsim 10$. Bộ nhớ: ma trận hoặc xâu kết quả. |
+: {.cx-ex-table}
+
+::: {.impl-callout}
+**Thời gian có $n!$ nhưng bộ nhớ thì không.** Nếu viết `list(permutations(...))`, bộ nhớ thành $O(n!\cdot n)$ và tràn RAM từ $n \approx 12$. Đo thực tế ($\ell = 8$): $n = 7, 8, 9 \to 0{,}003;\ 0{,}026;\ 0{,}23$ s — tăng $n$ thêm 1 thì chậm ~9 lần.
+:::
+
+::: {.notes}
+Trong brute_hamilton, khử trùng và lọc xâu con đã phân tích ở slide trước, bộ nhớ O(n).
+Pha 1 gọi calculate_overlap n(n-1) lần, lưu kết quả vào ma trận n nhân n, nên bộ nhớ O(n²).
+Pha 2 là điểm quan trọng nhất. Về thời gian, vòng for duyệt đủ n giai thừa hoán vị, không có cắt tỉa, nên trong mọi trường hợp là Theta(n! nhân n). Nhưng về bộ nhớ, permutations là iterator sinh lười, mỗi lúc chỉ sinh ra một hoán vị, best_path cũng chỉ giữ một hoán vị, nên bộ nhớ chỉ O(n). Nếu ai đó viết list(permutations(...)) thì bộ nhớ sẽ thành n giai thừa và tràn RAM ngay khi n khoảng 12.
+Pha 3 ghép chuỗi một lần theo best_path, kết quả dài không quá nl.
+Tổng lại: thời gian O(n²l² + n!·n), bộ nhớ O(n² + nl).
+:::
+
+## Greedy co đỉnh: `greedy()` trong `ssp.py` {.cx-ex}
+
+| Bước | Thời gian | Bộ nhớ | Vì sao |
+|:-----------|:-----------:|:------:|:--------------------------------------------|
+| `find_max_overlap` (1 cặp) | [Mọi TH $\Theta(\ell^2)$]{.cx-w} | [$O(\ell)$]{.cx-s} | **Thời gian:** vòng `i` chạy tới `min(len1, len2)`, mỗi `i` cắt **4 lát** dài $i$ → $\sum 4i = \Theta(\ell^2)$, không dừng sớm. **Bộ nhớ:** lát tạm giải phóng ngay; xâu ghép $\le$ `len1 + len2`. |
+| 1 vòng `while` (chọn cặp) | [$\Theta(num^2\ell^2)$]{.cx-w} | [$O(\ell)$]{.cx-s} | $\binom{num}{2}$ cặp `i < j`, mỗi cặp thử **cả hai chiều**; chỉ giữ `merge` tốt nhất. |
+| Co đỉnh | [$O(1)$]{.cx-a} | [$O(1)$]{.cx-s} | Gán tham chiếu `arr[idx_i] = merge`, `arr[idx_j] = arr[num]`, giảm `num` — **tại chỗ**, không dịch mảng. |
+| **Cả hàm** | **$\Theta(n^3\ell^2)$** | **$O(n\ell)$** | $n-1$ vòng, tổng $\sum_{num=2}^{n}\binom{num}{2} \approx n^3/6$ lần gọi. Mỗi lần ghép, tổng độ dài trong `arr` **giảm** đúng phần chồng lấp → luôn $\le n\ell$. |
+: {.cx-ex-table}
+
+::: {.impl-callout}
+Cao hơn mô hình $O(n^3 L)$ ở slide NAIVE_GREEDY vì code **cắt lát xâu mới** ở mỗi bước so khớp. Bộ nhớ nhỏ vì làm **tại chỗ** — đổi lại hàm **sửa trực tiếp input** `arr`.
+:::
+
+::: {.notes}
+Với greedy co đỉnh trong ssp.py: hàm find_max_overlap duyệt i từ 1 tới độ dài xâu ngắn hơn, mỗi bước cắt bốn lát dài i để so cả hai chiều, nên luôn Theta(l²), không có dừng sớm. Bộ nhớ chỉ là các lát tạm và xâu ghép, O(l).
+Mỗi vòng while xét num(num-1)/2 cặp. Có n-1 vòng, tổng khoảng n³/6 lần gọi, nên cả hàm Theta(n³l²). Ở đây l là độ dài hiện tại của xâu và tăng dần sau mỗi lần ghép, nhưng tổng độ dài tất cả xâu không vượt quá nl nên cận vẫn đúng.
+Bước co đỉnh chỉ gán tham chiếu và giảm num, làm tại chỗ nên O(1). Vì làm tại chỗ, tổng bộ nhớ chỉ O(nl), nhưng đổi lại hàm sửa trực tiếp mảng đầu vào.
+:::
+
+## Fast greedy: `read_fastq` & `find_overlaps()` {.cx-ex}
+
+| Bước | Thời gian | Bộ nhớ | Vì sao |
+|:-----------|:-----------:|:------:|:--------------------------------------------|
+| `read_fastq` + khử trùng | [$O(n\ell)$]{.cx-a} | [$O(n\ell)$]{.cx-s} | Đọc file **từng dòng**, giữ dòng thứ 2 của mỗi 4 dòng — chính là input của các bước sau. |
+| Bước 1: lập `prefix_idx` | [$O(nm)$]{.cx-a} | [$O(nm)$]{.cx-s} | Băm $n$ tiền tố dài $m$; tối đa $n$ khoá dài $m$ + $n$ chỉ số. |
+| Bước 2: quét hậu tố | [$O(n\ell^2)$]{.cx-a} | [$O(\ell)$]{.cx-s} | $n(\ell - m)$ lát `read_a[start_pos:]`, mỗi lát $O(\ell)$; mỗi lúc chỉ 1 lát. |
+| Bước 3: kiểm tra + lưu cạnh | [Xấu nhất $O(n^2\ell^2)$]{.cx-w} [TB $O(E\ell)$]{.cx-a} | [$O(E)$]{.cx-s} | `startswith` $O(\ell)$. TB: bảng băm gần như chỉ trả về cạnh thật. Xấu nhất: vùng lặp → mỗi lần tra ra **cả $n$** ứng viên. Mỗi cạnh 1 tuple 3 số. |
+| **Cả hàm** | **Xấu nhất $O(n^2\ell^2)$, TB $O(n\ell^2 + E\ell)$** | **$O(nm + E)$** | |
+: {.cx-ex-table}
+
+::: {.impl-callout}
+**$E$ quyết định bộ nhớ.** Dữ liệu thật: $E = 17{,}710 \approx 9{,}5\,n$. Xấu nhất (reads toàn `AAAA…`): mỗi cặp có tới $\ell - m$ độ dài chồng lấp và code lưu **mọi** độ dài, không chỉ độ dài lớn nhất → $E = O(n^2\ell)$ — chỗ tốn bộ nhớ nhất cả chương trình.
+:::
+
+::: {.notes}
+Với fast_greedy, read_fastq đọc file từng dòng, không nạp cả file, kết quả chính là input.
+find_overlaps có ba bước. Bước 1 lập bảng băm tiền tố: O(nm) cả thời gian lẫn bộ nhớ. Bước 2 quét hậu tố: có n(l-m) vị trí, mỗi vị trí cắt một lát O(l), nên thời gian O(nl²), nhưng bộ nhớ chỉ O(l) vì mỗi lúc chỉ có một lát.
+Bước 3 kiểm tra ứng viên bằng startswith, mỗi lần O(l). Trung bình trên genome không lặp, bảng băm gần như chỉ trả về cạnh thật, nên O(El). Xấu nhất khi dữ liệu có vùng lặp, mỗi lần tra trả về cả n ứng viên, nên O(n²l²).
+Bộ nhớ của hàm phụ thuộc vào E. Trên dữ liệu thật E chỉ khoảng 9,5 lần số reads. Nhưng nếu reads toàn chữ A, mỗi cặp có thể chồng lấp ở mọi độ dài và code lưu tất cả, nên E lên tới O(n²l) — đây là chỗ tốn bộ nhớ nhất của cả chương trình.
+:::
+
+## Fast greedy: `greedy_events()` & `calculate_n50()` {.cx-ex}
+
+| Bước | Thời gian | Bộ nhớ | Vì sao |
+|:-----------|:-----------:|:------:|:--------------------------------------------|
+| Sắp xếp `edges` | [$O(E\log E)$]{.cx-a} | [$O(E)$]{.cx-s} | Timsort; mảng tạm khi trộn tối đa $E/2$. |
+| `right`, `left`, `parent`, `contig_lengths` | [$O(n)$]{.cx-a} | [$O(n)$]{.cx-s} | Mỗi đỉnh một ô. |
+| Vòng chọn cạnh + `find_root` | [Xấu nhất $O(E\log n)$]{.cx-w} [TB $\approx O(E)$]{.cx-a} | [$O(n)$]{.cx-s} | Kiểm tra `right`/`left` $O(1)$. DSU chỉ nén đường (*path halving*), **không** hợp theo hạng → khấu hao $O(\log n)$. `find_root` viết bằng `while` nên **không tốn stack**. `events` $\le n-1$ phần tử. |
+| Dựng `contigs` | [$O(n\ell)$]{.cx-a} | [$O(n\ell)$]{.cx-s} | Mỗi read được nối đúng 1 lần; tổng độ dài contig $\le n\ell$. |
+| `calculate_n50` | [$O(k\log k)$]{.cx-a} | [$O(k)$]{.cx-s} | Sắp xếp tại chỗ nhưng Timsort vẫn cần mảng tạm $\le k/2$. |
+| **Cả chương trình** | **Xấu nhất $O(n^2\ell(\ell + \log n))$, TB $O(n\ell^2 + E\log E)$** | **$O(n\ell + E)$** | Xấu nhất thay $E = O(n^2\ell)$. |
+: {.cx-ex-table}
+
+::: {.impl-callout}
+**Đánh đổi bộ nhớ lấy thời gian:** lưu sẵn $E$ cạnh và sắp xếp **một lần** (tốn thêm $O(E)$), thay vì tính lại chồng lấp mỗi vòng như greedy co đỉnh ($\Theta(n^3\ell^2)$). Đo thực tế: 1.867 reads → **0,04 s**.
+:::
+
+::: {.notes}
+Trong greedy_events, sắp xếp E cạnh bằng Timsort tốn O(E log E) thời gian và O(E) bộ nhớ tạm.
+Các mảng right, left, parent và từ điển contig_lengths mỗi đỉnh một ô, O(n).
+Vòng chọn cạnh: kiểm tra right và left là O(1). find_root dùng nén đường kiểu path halving nhưng không hợp theo hạng, nên mỗi lần khấu hao O(log n); trên dữ liệu thật cây rất nông nên gần như O(E). find_root viết bằng vòng while chứ không đệ quy, nên không tốn bộ nhớ stack. Log events có tối đa n-1 phần tử vì mỗi lần nối giảm một thành phần.
+Dựng contigs: mỗi read được nối đúng một lần, tổng độ dài contig không quá nl. calculate_n50 sắp xếp k độ dài contig.
+Tổng lại, fast greedy tốn thêm O(E) bộ nhớ cho danh sách cạnh, đổi lại chỉ tính chồng lấp một lần. Đây là sự đánh đổi bộ nhớ lấy thời gian so với greedy co đỉnh.
+:::
 
 ## Tổng hợp độ phức tạp thời gian {.cx-sum}
 
@@ -95,4 +314,32 @@ Với file vét cạn: tiền xử lý và tính ma trận chồng lấp tốn n
 Với fast_greedy: trường hợp trung bình, trên dữ liệu genome không lặp, find_overlaps tốn O(nl² + El), sắp xếp tốn O(E log E), các bước còn lại gần tuyến tính, nên tổng là O(nl² + E log E). Trường hợp xấu nhất xảy ra khi dữ liệu có nhiều vùng lặp: bảng băm trả về n ứng viên cho mỗi lần tra và số cạnh E có thể lên tới O(n²l), nên tổng là O(n²l(l + log n)). Dù vậy đây vẫn là đa thức.
 
 Kết luận: brute force cho nghiệm tối ưu nhưng thời gian giai thừa; fast greedy chạy nhanh, đa thức, nhưng không bảo đảm tối ưu.
+:::
+
+## Tổng hợp độ phức tạp không gian {.cx-sum .cx-space}
+
+::: {.cx-sum-legend}
+Tính **bộ nhớ phụ**, không kể input $n$ xâu ($O(n\ell)$). Ký hiệu như slide trước.
+:::
+
+| Chương trình | Hàm / bước | Bộ nhớ | Vì sao |
+|:------------|:---------------------------|:----------:|:------------------------------------|
+| `hamilton_bruteforce` | `remove_substrings` + `calculate_overlap` | $O(n + \ell)$ | Danh sách tham chiếu đã lọc; 1 lát cắt tạm dài $\le \ell$ |
+| `hamilton_bruteforce` | Pha 1 + Pha 2 + Pha 3 | $O(n^2 + n\ell)$ | Ma trận $n\times n$; `permutations` sinh **lười** nên chỉ giữ 1 hoán vị $O(n)$; xâu kết quả $\le n\ell$ |
+| **Tổng** | **`hamilton_bruteforce_superstring.py`** | $O(n^2 + n\ell)$ | **Không** phải $O(n!)$ dù duyệt $n!$ hoán vị |
+| `fast_greedy` | `find_overlaps` | $O(nm + E)$ | Bảng băm $n$ khoá dài $m$ + danh sách cạnh |
+| `fast_greedy` | Sắp xếp `edges` (Timsort) | $O(E)$ | Mảng tạm khi trộn |
+| `fast_greedy` | `right`, `left`, `parent`, `events`, `contigs`, N50 | $O(n\ell)$ | Mảng $O(n)$; tổng độ dài contig $\le n\ell$ |
+| **Tổng** | **`fast_greedy.py`** | $O(n\ell + E)$ | Xấu nhất $E = O(n^2\ell)$; dữ liệu thật $E = 17{,}710 \approx 9{,}5\,n$ |
+: {.cx-sum-table}
+
+::: {.cx-sum-foot}
+**Kết luận:** Brute force tốn thời gian giai thừa nhưng bộ nhớ chỉ **đa thức** nhờ duyệt hoán vị kiểu generator. Fast greedy đánh đổi thêm $O(E)$ bộ nhớ cho danh sách cạnh để chỉ phải tính chồng lấp **một lần**.
+:::
+
+::: {.notes}
+Bên cạnh thời gian, ta xét bộ nhớ phụ, tức là không tính phần lưu n xâu đầu vào.
+Với file vét cạn, thứ chiếm nhiều nhất là ma trận chồng lấp n nhân n. Điểm đáng chú ý là dù duyệt n giai thừa hoán vị, itertools.permutations là generator, mỗi lúc chỉ sinh một hoán vị, nên bộ nhớ không có số hạng giai thừa: tổng chỉ O(n² + nl).
+Với fast_greedy, phần lớn nhất là danh sách cạnh E và mảng tạm khi sắp xếp. Các mảng right, left, parent và log events đều O(n); tổng độ dài các contig không vượt quá nl. Tổng O(nl + E). Trường hợp xấu nhất khi dữ liệu nhiều vùng lặp, E có thể lên O(n²l); còn trên dữ liệu thật, E chỉ khoảng 9,5 lần số reads.
+Như vậy fast greedy chấp nhận tốn thêm bộ nhớ cho danh sách cạnh để đổi lấy việc chỉ tính chồng lấp một lần, thay vì tính lại ở mỗi vòng như greedy co đỉnh.
 :::
