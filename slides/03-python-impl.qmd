@@ -423,6 +423,84 @@ Pha 2 duyệt toàn bộ n giai thừa hoán vị chỉ số đỉnh và chỉ t
 Pha 3 chỉ ghép chuỗi đúng một lần duy nhất theo best_path tìm được.
 :::
 
+## Greedy co đỉnh: `greedy()` trong `ssp.py` {.impl-slide}
+
+:::: {.columns .impl-columns}
+::: {.column width="54%"}
+::: {.impl-code}
+```{.python startFrom="97"}
+def greedy(arr: list[str]) -> str:
+    num = len(arr)
+    while num > 1:
+        longest_overlap, idx_i, idx_j = 0, 0, 0
+        merge = None
+        for i in range(num):
+            for j in range(i+1, num):
+                overlap, tmp_merge = find_max_overlap(arr[i], arr[j])
+                if overlap > longest_overlap:
+                    longest_overlap = overlap
+                    idx_i, idx_j = i, j
+                    merge = tmp_merge
+        num -= 1
+        if merge:
+            arr[idx_i] = merge
+            arr[idx_j] = arr[num]
+        else:
+            arr[0] += arr[num]
+    return arr[0]
+```
+:::
+
+::: {.impl-cx}
+[Mọi TH $\Theta(n^3\ell^2)$]{.cx-w} $n-1$ vòng, vòng còn $num$ xâu gọi $\binom{num}{2}$ lần `find_max_overlap` → tổng $\sum_{num=2}^{n}\binom{num}{2} \approx n^3/6$ lần, mỗi lần $\Theta(\ell^2)$. Thao tác co đỉnh chỉ $O(n\ell)$ mỗi vòng.
+:::
+
+::: {.impl-foot}
+**Ký hiệu:** $n$ = số xâu, $\ell$ = độ dài xâu. Cao hơn mô hình $O(n^3\ell)$ ở slide NAIVE_GREEDY vì code này **cắt lát xâu mới** ở mỗi bước so khớp. Nguồn: `ssp.py` (Eddy Jansson, MIT) — cũng là code của widget Greedy ở phần Visualization.
+:::
+:::
+
+::: {.column width="46%"}
+::: {.impl-card}
+<div class="impl-card-title">
+  <span>03 · Greedy co đỉnh</span>
+  <span class="impl-tag">Code tham khảo</span>
+</div>
+
+**1. Chọn cặp chồng lấp lớn nhất (Dòng 102–108):** xét mọi cặp `i < j`; `find_max_overlap` thử **cả hai chiều** `arr[i]→arr[j]` và `arr[j]→arr[i]`, trả về độ dài và xâu đã ghép.
+
+::: {.impl-code}
+```{.python startFrom="58"}
+    max_i, max_j = 0, 0
+    for i in range(1, min(len1, len2) + 1):
+        if str1[len1-i:] == str2[:i]:
+            max_i = i
+        if str1[:i] == str2[len2-i:]:
+            max_j = i
+```
+:::
+
+[Mọi TH $\Theta(\ell^2)$]{.cx-w} không dừng sớm, mỗi $i$ cắt 4 lát dài $i$.
+
+**2. Co đỉnh $O(1)$ (Dòng 110–112):** ghi `merge` vào `arr[idx_i]`, đưa phần tử cuối `arr[num]` vào chỗ trống `idx_j` rồi giảm `num` — **không cần dịch mảng**.
+
+**3. Hết chồng lấp (Dòng 114):** nối thẳng `arr[0] += arr[num]`.
+
+::: {.impl-callout}
+Nhạy với thứ tự: Test 1 → **9** (`AAABBABBB`), Test 2 → **7** (`AAABBBA`).
+:::
+:::
+:::
+::::
+
+::: {.notes}
+Trước khi sang bản tăng tốc, nhóm trình bày code greedy co đỉnh dùng trong phần Visualization, lấy từ file ssp.py của tác giả Eddy Jansson.
+Mỗi vòng while, hai vòng for xét mọi cặp i nhỏ hơn j. Hàm find_max_overlap thử cả hai chiều: hậu tố xâu thứ nhất với tiền tố xâu thứ hai và ngược lại, rồi trả về độ chồng lấp lớn nhất cùng xâu đã ghép. Cặp có độ chồng lấp lớn nhất được giữ lại.
+Bước co đỉnh rất gọn: xâu ghép được ghi đè vào vị trí idx_i, phần tử cuối mảng được chuyển vào vị trí idx_j, rồi giảm num đi một. Nhờ vậy xoá một phần tử chỉ tốn O(1), không phải dịch mảng. Nếu không còn cặp nào chồng lấp thì nối thẳng phần tử cuối vào arr[0].
+Độ phức tạp: find_max_overlap không dừng sớm, với mỗi độ dài i lại cắt bốn lát dài i, nên luôn Theta(l²). Có n-1 vòng, vòng có num xâu gọi num(num-1)/2 lần, tổng khoảng n³/6 lần, nên cả hàm Theta(n³l²) trong mọi trường hợp. Con số này cao hơn mô hình O(n³l) ở phần lý thuyết vì cách cắt lát của code.
+Thuật toán cũng nhạy với thứ tự đầu vào: cùng 5 xâu, thứ tự của test 1 cho kết quả 9 ký tự, còn thứ tự của test 2 cho 7 ký tự tối ưu.
+:::
+
 ## Từ Greedy co đỉnh sang Fast Greedy {.impl-slide}
 
 Vì sao `fast_greedy.py` không xoá và ghép chuỗi trực tiếp trên danh sách qua từng vòng như lúc trace tay?
